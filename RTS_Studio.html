@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RTS Studio 2.3 | Remote Ridicule Sound Editor</title>
+<style>
+:root{--phi:1.618;--bg:#0e1116;--surface:#171c24;--surface2:#1c232e;--line:#303945;--text:#e9edf4;--muted:#a1adbd;--accent:#e3b668;--accent2:#f7d59c;--good:#8bd4aa;--bad:#ff9e9e;--u:8px;--r:13px;--shadow:0 12px 32px #0003;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button,input,select{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text)}button{cursor:pointer;padding:9px 13px;font-weight:650;transition:background .15s,border .15s;white-space:normal}button:hover:not(:disabled){border-color:var(--accent);background:#30313a}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#16120c;border-color:var(--accent)}button.primary:hover:not(:disabled){background:var(--accent2)}button.quiet{background:transparent}button.danger{color:var(--bad)}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0;cursor:pointer}input[type=text],input[type=number],select{padding:9px 10px;width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle}label{font-size:.84rem;color:var(--muted)}output,.numeric{font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.118rem);letter-spacing:-.05em;line-height:1.1}h2{font-size:1.12rem;letter-spacing:-.02em}h3{font-size:.94rem}p,.hint{font-size:.82rem;color:var(--muted);line-height:1.6}.eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:750}.shell{max-width:1510px;margin:auto;padding:21px 21px 34px}.header{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;margin:0 0 21px}.brand{display:flex;gap:13px;align-items:center}.logo{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;color:var(--accent);background:#27251f;border:1px solid #635031}.logo svg{width:31px;height:31px}.actions{display:flex;flex-wrap:wrap;gap:8px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}.project{padding:21px;margin-bottom:13px}.project .spread{flex-wrap:wrap}.project .spread .hint{overflow-wrap:anywhere}.project-top{display:grid;grid-template-columns:1fr minmax(240px,.618fr);gap:21px;align-items:end}.field{display:grid;gap:5px}.field > span:first-child{color:var(--muted);font-size:.82rem}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{color:var(--good);font-size:.82rem;font-weight:700;white-space:nowrap}.progress{height:5px;border-radius:8px;background:#303945;overflow:hidden;margin-top:13px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:13px;align-items:start}.left,.right{display:grid;gap:13px;min-width:0}.cardhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cardbody{padding:18px}.slots{display:grid;gap:6px;padding:10px}.slot{display:grid;grid-template-columns:66px minmax(0,1fr) 38px;gap:8px;align-items:center;padding:9px;border:1px solid transparent;border-radius:9px;background:#11161e;cursor:pointer;min-width:0;text-align:left}.slot:hover{border-color:#536171}.slot.selected{border-color:var(--accent);background:#29271f}.slot.drop{border:2px dashed var(--accent);padding:8px}.key{font-size:.75rem;font-weight:750;letter-spacing:.02em;color:var(--accent);white-space:nowrap}.slottext{min-width:0}.slottext b,.slottext span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slottext b{font-size:.88rem}.slottext span{font-size:.72rem;color:var(--muted);margin-top:2px}.slot button{padding:7px;width:38px;height:35px;display:grid;place-items:center}.empty{color:#8490a0;font-weight:500!important}.dropzone{margin:0 10px 10px;padding:13px;border:1px dashed #536171;border-radius:9px;text-align:center;cursor:pointer}.dropzone:hover,.dropzone.drop{border-color:var(--accent);background:#29271f}.editor-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:13px;margin-bottom:13px}.wave{position:relative;height:194px;border:1px solid var(--line);border-radius:9px;background:#10151d;overflow:hidden}.wave canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none}.wave canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.wave-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}.wave-tools button{padding:7px 10px;font-size:.8rem}.wave-tools .spacer{flex:1}.selection-panel{background:#10151d;border:1px solid var(--line);border-radius:9px;padding:10px;display:grid;gap:9px;margin:0 0 13px}.selection-panel .field{min-width:0}.selection-panel input{font-variant-numeric:tabular-nums}.select-info{color:var(--accent2);font-size:.8rem;font-variant-numeric:tabular-nums}.navigation{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:4px 0}.navigation input{margin:0}.navigation button{padding:5px 10px}.timeline span{font-variant-numeric:tabular-nums;white-space:nowrap}.timeline .middle{color:var(--accent);text-align:center}.wave-hint{margin-bottom:8px}.small{font-size:.76rem}.memory-bar{margin-top:8px;font-size:.75rem;color:var(--muted)}.timeline{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:7px 0 13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}.metergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.metric{background:#10151d;border-radius:9px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:.73rem}.metric strong{display:block;font-size:clamp(.88rem,2vw,1.15rem);font-variant-numeric:tabular-nums;white-space:nowrap}.separator{height:1px;background:var(--line);margin:16px 0}.section{display:grid;gap:10px}.rowbuttons{display:flex;gap:7px;flex-wrap:wrap}.status{border-radius:9px;padding:11px 13px;border:1px solid var(--line);background:#151b24;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}.top-status{position:sticky;top:8px;z-index:9;margin-bottom:13px;box-shadow:0 4px 16px #0005;overflow-wrap:anywhere}.status.good{color:var(--good);border-color:#355947}.status.error{color:var(--bad);border-color:#764343}.status.warn{color:var(--accent2);border-color:#675333}.checkbox{display:flex;align-items:center;gap:7px;color:var(--text)}.footer{margin-top:13px;display:grid;gap:13px}.footer details{padding:13px 18px}.footer summary{cursor:pointer;font-size:.88rem;font-weight:650}.footer details p,.footer details ul{font-size:.82rem;line-height:1.65;color:var(--muted)}.footer details p{margin:8px 0}.footer details a{color:var(--accent2)}.footer details li{margin-bottom:4px}.mono{font-family:ui-monospace,Consolas,monospace}.hidden{display:none!important}.busy{cursor:progress}.badge{font-size:.72rem;color:var(--good);border:1px solid #355947;border-radius:99px;padding:4px 9px;white-space:nowrap}.badge.warn{color:var(--accent);border-color:#675333}
+@media(max-width:830px){.workspace{grid-template-columns:1fr}.project-top{grid-template-columns:1fr}.left{order:1}.right{order:2}.shell{padding:13px}.slot{grid-template-columns:66px minmax(0,1fr) 38px}.header{align-items:flex-start}}
+@media(max-width:460px){.controls,.editor-top{grid-template-columns:1fr}.project,.cardbody{padding:13px}.header .actions{width:100%}.header .actions button{flex:1}.metergrid{gap:5px}.metric{padding:7px}.rowbuttons button{flex:1}.wave{height:150px}.wave-tools button{flex:1}.wave-tools .spacer{display:none}.selection-panel .controls{grid-template-columns:1fr 1fr}.selection-panel .rowbuttons button{flex:1 1 44%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="header">
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 16h4m3-7v14m6-20v26m6-22v18m6-13v8"/></svg></div><div><div class="eyebrow">Remote Ridicule Sound</div><h1>RTS Studio</h1></div></div>
+  <div class="actions"><button id="newProject" class="quiet">New bank</button><button id="openRts">Open RTS</button><button id="saveRts" class="primary">Export RTS</button></div>
+</header>
+<input id="rtsFile" type="file" accept=".rts,.wad" hidden>
+<input id="audioFiles" type="file" accept="audio/*,.wav,.mp3,.voc" multiple hidden>
+<input id="singleFile" type="file" accept="audio/*,.wav,.mp3,.voc" hidden>
+<section class="card project" aria-label="Sound bank">
+  <div class="project-top"><div class="field"><label for="bankName">Bank filename</label><input type="text" id="bankName" value="custom.rts" maxlength="120" spellcheck="false"></div>
+  <div class="field"><label for="format">Export audio format</label><select id="format"><option value="44100:16">44,100 Hz · 16-bit mono — standard</option><option value="22050:16">22,050 Hz · 16-bit mono</option><option value="22050:8">22,050 Hz · 8-bit mono — legacy</option><option value="11025:8">11,025 Hz · 8-bit mono — compact</option></select></div></div>
+  <div class="spread" style="margin-top:13px"><span id="count" class="count">0 / 10 loaded</span><span class="hint" id="bankInfo">IWAD · No sounds loaded</span></div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div><div id="memoryInfo" class="memory-bar">Source memory: 0 MiB</div>
+</section>
+<div id="topStatus" class="status top-status" role="status" aria-live="polite">Open an RTS or add one to ten audio files.</div>
+<main class="workspace">
+  <div class="left">
+    <section class="card">
+      <div class="cardhead"><h2>Sound slots</h2><button id="importAudio">Add audio</button></div>
+      <div id="slots" class="slots" aria-label="Ten sound slots"></div><p id="mappingInfo" class="hint" style="padding:0 13px 10px">Add at least one sound. Empty slots export as silent WAVs; key positions stay fixed.</p>
+      <div id="dropzone" class="dropzone" role="button" tabindex="0"><b>Drop audio or an RTS file here</b><p>WAV, MP3, VOC · up to ten sounds</p></div>
+    </section>
+    <section class="card"><div class="cardhead"><h2>Bank processing</h2><span id="bankLevelBadge" class="badge">Peak protection on</span></div>
+      <div class="cardbody section">
+        <div class="spread"><label for="masterGain">Bank gain (export)</label><output id="masterValue">0.0 dB</output></div>
+        <input id="masterGain" type="range" min="-24" max="24" step=".5" value="0">
+        <div class="spread"><label for="previewVolume">Preview volume (speakers only)</label><output id="previewValue">80%</output></div>
+        <input id="previewVolume" type="range" min="0" max="100" value="80">
+        <div class="separator" style="margin:3px 0"></div>
+        <div class="controls"><div class="field"><label for="normMode">Match loudness using</label><select id="normMode"><option value="rms">RMS level (average)</option><option value="peak">Peak level</option></select></div><div class="field"><label for="target">Target level (dBFS)</label><input id="target" type="number" min="-40" max="-1" step=".5" value="-18"></div></div>
+        <div class="rowbuttons"><button class="primary" id="normalize">Match all sounds</button><button id="resetGains">Reset all gains</button></div>
+        <label class="checkbox"><input id="protect" type="checkbox" checked> Prevent clipping automatically</label>
+        <p>Matching adjusts individual gains without changing the original audio. Peak protection may reduce a sound below the requested average level.</p>
+      </div>
+    </section>
+  </div>
+  <div class="right">
+    <section class="card">
+      <div class="cardhead"><div><div class="eyebrow" id="selectedKey">ALT + F1</div><h2>Sound editor</h2></div><div class="inline"><button id="moveUp" aria-label="Move selected sound up" title="Move up">↑</button><button id="moveDown" aria-label="Move selected sound down" title="Move down">↓</button><button id="replace">Load / replace</button></div></div>
+      <div class="cardbody">
+        <div class="editor-top"><div class="field"><label for="lumpName">Lump name (up to 8 ASCII characters)</label><input id="lumpName" type="text" maxlength="8" spellcheck="false" value="RTS1"></div><span id="sourceFormat" class="hint">No audio loaded</span></div>
+        <div class="wave-tools"><button id="zoomOut" title="Zoom out">− Zoom</button><button id="zoomIn" title="Zoom in">+ Zoom</button><button id="fitSelection">Fit selection</button><button id="fitAll">Fit all</button><span class="spacer"></span><button id="undo" title="Undo last cut (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo last cut (Ctrl+Y)">↷ Redo</button></div>
+        <div class="wave"><canvas id="wave" tabindex="0" aria-label="Audio waveform. Drag to select audio; use arrow keys to move the cursor, Shift plus arrows to extend selection, Delete to delete selection." aria-describedby="waveHelp"></canvas></div>
+        <div class="timeline"><span id="timeStart">00:00.000</span><span class="middle" id="timeMiddle"></span><span id="timeEnd">00:00.000</span></div>
+        <div class="navigation"><button id="panLeft" aria-label="Scroll timeline left">◀</button><input id="pan" type="range" min="0" max="10000" step="1" value="0" aria-label="Timeline scroll position"><button id="panRight" aria-label="Scroll timeline right">▶</button></div>
+        <p class="wave-hint" id="waveHelp">Drag across the waveform to select a range. Shift-click extends it. For exact times, enter e.g. 17:00 and 20:00, then Set range.</p>
+        <div class="selection-panel">
+          <div class="spread"><h3>Selection</h3><output id="selectionInfo" class="select-info">No selection</output></div>
+          <div class="controls"><div class="field"><label for="trimStart">Start (mm:ss.ms)</label><input type="text" id="trimStart" inputmode="text" value="00:00.000" spellcheck="false"></div><div class="field"><label for="trimEnd">End (mm:ss.ms)</label><input type="text" id="trimEnd" inputmode="text" value="00:00.000" spellcheck="false"></div></div>
+          <div class="rowbuttons"><button id="applyRange">Set range</button><button id="selectAll">Select all</button><button id="playSelection">▶ Play selection / cursor</button></div>
+          <div class="rowbuttons"><button id="keepRange" class="primary">Keep selection</button><button id="deleteRange" class="danger">Delete selection</button><button id="clearRange">Clear selection</button></div>
+          <p class="small" id="editInfo">Cuts are non-destructive. Undo and redo preserve the original audio.</p>
+        </div>
+        <div class="rowbuttons"><button class="primary" id="play">▶ Play output</button><button id="stop">■ Stop</button><button id="exportWav">Extract WAV</button><button id="remove" class="danger">Remove sound</button></div>
+        <div class="metergrid"><div class="metric"><span>Output duration</span><strong id="duration">—</strong></div><div class="metric"><span>Peak</span><strong id="peak">—</strong></div><div class="metric"><span>RMS</span><strong id="rms">—</strong></div></div>
+        <div class="section"><div class="spread"><label for="gain">Sound gain</label><output id="gainValue">0.0 dB</output></div><input id="gain" type="range" min="-60" max="60" step=".1" value="0">
+        <div class="controls"><div class="field"><label for="fadeIn">Fade in (ms)</label><input type="number" id="fadeIn" min="0" max="60000" step="10" value="0"></div><div class="field"><label for="fadeOut">Fade out (ms)</label><input type="number" id="fadeOut" min="0" max="60000" step="10" value="0"></div></div>
+        <div class="rowbuttons"><button id="normalizeOne">Match this sound</button><button id="resetSound">Reset sound edits</button><button id="compactSource" title="Release audio outside the edited timeline">Compact source…</button></div>
+        <p id="soundHint">Load a sound to preview and edit it. This empty key will export as digital silence.</p></div>
+      </div>
+    </section>
+    <section class="card"><div class="cardhead"><h2>Compatibility check</h2><button id="validate">Validate bank</button></div><div class="cardbody section"><div id="status" class="status">Open an existing RTS or add one to ten audio files to build a new bank.</div><p>Export writes a little-endian IWAD with exactly ten canonical mono PCM WAV lumps between REMOSTRT and REMOSTOP. Empty slots receive a short, digitally silent WAV automatically. Every directory entry and silent filler is checked before download.</p></div></section>
+  </div>
+</main>
+<footer class="footer">
+<details class="card"><summary>Using your RTS in multiplayer</summary><p>Put the exported .rts file into the game directory, select it in the game's setup/configuration or use the source port's RTS option where supported. Back up the original bank before replacing it. Use the same RTS bank on every player's machine: the multiplayer message identifies the sound slot, not the audio data itself. The export always contains ten valid sound entries, so Alt+F1 through Alt+F10 retain their positions. Empty slots use 400 ms of digital silence instead of missing lumps; they contain no audible signal. A silent taunt may still trigger the game’s normal RTS cooldown.</p><p>44,100 Hz / 16-bit mono matches both supplied reference banks. For older sound drivers, try the 22,050 Hz / 8-bit mono legacy profile. Actual game playback depends on the engine version, sound configuration and installed bank.</p></details>
+<details class="card"><summary>Supported formats and limitations</summary><ul><li>WAV: uncompressed PCM (8/16/24/32-bit), IEEE float and standard extensible PCM; other formats depend on the browser decoder. MP3: decoded by the browser. Stereo inputs are mixed to mono.</li><li>VOC: common uncompressed 8/16-bit Creative Voice blocks, continuation, silence and extended format; compressed, repeating or unsupported blocks are rejected.</li><li>All export formats contain uncompressed PCM, never MP3 data. All processing takes place in memory on this device, without network access or dependencies.</li><li>RMS is an approximate loudness measure, not a psychoacoustic LUFS measurement. Clipping is prevented by reducing gain when enabled. Automatic silent fillers are generated only during export, ignored by normalization, and restored as empty slots when reopened. Earlier short RTS banks can still be opened and repaired by exporting again.</li><li>Files are not saved automatically. Export the bank before closing the page. Sources may be up to 120 minutes and 768 MiB per file. The 768 MiB decoded-memory budget is maintained by automatically releasing discarded PCM after substantial file-backed cuts. Undo and Reset reload original samples from the local source file when necessary. Keep source files accessible during editing. The editor limits each rendered excerpt to 128 MiB of float samples (about 12m 40s at 44.1 kHz) and the complete PCM RTS to 256 MiB. Use the selection tools to cut long tracks first. Compact source explicitly discards the original-file link and edit history if needed. If memory or file access prevents a reload, the current audio and undo history remain unchanged.</li></ul><p>Format references: <a href="https://moddingwiki.shikadi.net/wiki/RTS_Format" target="_blank" rel="noopener">RTS format</a> · <a href="https://github.com/videogamepreservation/dukenukem3d/blob/master/source/GAME.C" target="_blank" rel="noopener">Duke3D game source</a>. Links are optional; the editor works offline.</p></details>
+</footer>
+</div>
+<script>
+'use strict';
+/* RTS Studio — format codecs, audio processing, and UI are separated below.
+   Bytes stay local. No external code, assets, or network requests. */
+const MiB=1024*1024, MAX_SECONDS=7200, MAX_FILE=768*MiB, MAX_SOURCE_BYTES=768*MiB, MAX_RENDER_BYTES=128*MiB, MAX_BANK_BYTES=256*MiB, SLOT_COUNT=10, MAX_HISTORY=100, MAX_SEGMENTS=4096, AUTO_COMPACT_BYTES=8*MiB, MAX_TRANSIENT_SOURCE_BYTES=MAX_SOURCE_BYTES+256*MiB;
+function checkSource(frames,rate,budget=MAX_SOURCE_BYTES){
+  requireThat(Number.isSafeInteger(frames)&&frames>0&&Number.isFinite(rate)&&rate>0&&frames/rate<=MAX_SECONDS,'Audio must be nonempty and at most 120 minutes.');
+  requireThat(frames*4<=Math.min(budget,MAX_SOURCE_BYTES),'Decoded audio exceeds the 768 MiB source memory budget. Keep shorter selections in long sources, compact or remove other sources, or import a shorter file.');
+}
+const sourceBytes=slots=>slots.reduce((n,s)=>n+(s?s.samples.byteLength:0),0);
+/* Replacements keep the previous clip until decoding succeeds. Allow only a bounded
+   temporary overlap, while still requiring the finished project to fit the normal budget. */
+function transactionBudget(replacedBytes=0){
+  const current=sourceBytes(state.slots);
+  return Math.max(0,Math.min(MAX_SOURCE_BYTES-current+replacedBytes,MAX_TRANSIENT_SOURCE_BYTES-current));
+}
+const START='REMOSTRT', END='REMOSTOP', SILENCE_MS=400;
+const PCM_PROFILES=new Set(['44100:16','22050:16','22050:8','11025:8']);
+const $=id=>document.getElementById(id);
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+const dbGain=db=>10**(db/20);
+const toDb=v=>v>0?20*Math.log10(v):-Infinity;
+const fmtDb=v=>Number.isFinite(v)?v.toFixed(1)+' dBFS':'−∞ dBFS';
+const gainLabel=v=>(v>0?'+':'')+Number(v).toFixed(1)+' dB';
+const requireThat=(condition,message)=>{if(!condition)throw new Error(message)};
+const bytesOf=b=>b instanceof Uint8Array?b:new Uint8Array(b);
+const viewOf=b=>new DataView(b.buffer,b.byteOffset,b.byteLength);
+function getText(b,p,n){return String.fromCharCode(...b.subarray(p,p+n))}
+function putText(b,p,s,n=s.length){for(let i=0;i<Math.min(n,s.length);i++)b[p+i]=s.charCodeAt(i)}
+function validName(name){return /^[\x21-\x7e]{1,8}$/.test(name)&&![START,END].includes(name.toUpperCase())}
+function reservedSilenceName(name){return /^RTSIL00[1-9]$|^RTSIL010$/i.test(name)}
+function silenceName(index){return 'RTSIL'+String(index+1).padStart(3,'0')}
+function makeName(s,i){const name=s.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,8);return validName(name)&&!reservedSilenceName(name)?name:'RTS'+(i+1)}
+
+/* 1. RTS container: the engine addresses entries by ordinal, after REMOSTRT. */
+function parseRTS(input){
+  const b=bytesOf(input),v=viewOf(b);
+  requireThat(b.length>=12&&getText(b,0,4)==='IWAD','Not an IWAD RTS file.');
+  const count=v.getUint32(4,true),dir=v.getUint32(8,true);
+  requireThat(count>=3&&count<=SLOT_COUNT+2,'Expected 3–12 directory entries (1–10 audio sounds plus 2 markers).');
+  requireThat(dir>=12&&dir+count*16<=b.length,'RTS directory is outside the file.');
+  const ranges=[],entries=[];
+  for(let i=0;i<count;i++){
+    const at=dir+i*16,pos=v.getUint32(at,true),size=v.getUint32(at+4,true),name=getText(b,at+8,8).split('\0')[0];
+    if(i===0||i===count-1){requireThat(size===0&&name===(i===0?START:END),'Invalid RTS boundary marker.');continue}
+    requireThat(validName(name),'Invalid lump name in slot '+i+'.');
+    requireThat(size>0&&pos>=12&&pos+size<=b.length,'Invalid audio bounds in slot '+i+'.');
+    requireThat(pos+size<=dir||pos>=dir+count*16,'Audio overlaps the directory in slot '+i+'.');
+    ranges.push([pos,pos+size]);entries.push({name,bytes:b.subarray(pos,pos+size)});
+  }
+  ranges.sort((a,b)=>a[0]-b[0]);for(let i=1;i<ranges.length;i++)requireThat(ranges[i][0]>=ranges[i-1][1],'Overlapping sound ranges.');
+  return entries;
+}
+function buildRTS(entries){
+  requireThat(Array.isArray(entries)&&entries.length===SLOT_COUNT,'An exported RTS must contain exactly ten valid sound entries.');
+  const count=entries.length+2;
+  let dir=12;for(const e of entries){requireThat(validName(e.name),'Invalid lump name: '+e.name);requireThat(e.bytes.length>0,'Empty audio entry.');dir+=e.bytes.length}
+  const total=dir+count*16;requireThat(total<0x80000000,'RTS is too large.');
+  const b=new Uint8Array(total),v=viewOf(b);
+  putText(b,0,'IWAD');v.setUint32(4,count,true);v.setUint32(8,dir,true);
+  putText(b,dir+8,START,8);putText(b,dir+(count-1)*16+8,END,8);
+  let pos=12;
+  entries.forEach((e,i)=>{const at=dir+(i+1)*16;b.set(e.bytes,pos);v.setUint32(at,pos,true);v.setUint32(at+4,e.bytes.length,true);putText(b,at+8,e.name,8);pos+=e.bytes.length});
+  return b;
+}
+
+/* 2. Audio codecs. Native PCM parsing avoids browser resampling on round trips. */
+function parseWav(input,budget=MAX_SOURCE_BYTES,metadataOnly=false){
+  const b=bytesOf(input),v=viewOf(b);
+  requireThat(b.length>=12&&getText(b,0,4)==='RIFF'&&getText(b,8,4)==='WAVE','Not a RIFF WAVE file.');
+  const end=v.getUint32(4,true)+8;requireThat(end<=b.length&&end>=12,'Truncated WAV.');
+  let fmt=null,data=null;
+  for(let p=12;p+8<=end;){
+    const id=getText(b,p,4),n=v.getUint32(p+4,true),start=p+8;
+    requireThat(start+n<=end,'Truncated WAV chunk.');
+    if(id==='fmt '&&!fmt){
+      requireThat(n>=16,'Invalid WAV format chunk.');
+      let type=v.getUint16(start,true);
+      if(type===65534){requireThat(n>=40&&v.getUint16(start+16,true)>=22,'Invalid extensible WAV.');type=v.getUint16(start+24,true);requireThat(getText(b,start+26,2)==='\0\0'&&v.getUint32(start+28,true)===0x00100000&&v.getUint32(start+32,true)===0xAA000080&&v.getUint32(start+36,true)===0x719B3800,'Unsupported extensible subformat.')}
+      fmt={type,channels:v.getUint16(start+2,true),rate:v.getUint32(start+4,true),align:v.getUint16(start+12,true),bits:v.getUint16(start+14,true)};
+    }
+    if(id==='data'&&!data)data={start,n};
+    p=start+n+(n&1);
+  }
+  requireThat(fmt&&data,'WAV is missing format or data.');
+  const {type,channels,rate,align,bits}=fmt;
+  requireThat((type===1&&[8,16,24,32].includes(bits))||(type===3&&[32,64].includes(bits)),'Unsupported WAV encoding.');
+  requireThat(channels>=1&&channels<=32&&rate>=1000&&rate<=384000&&align===channels*bits/8,'Invalid WAV encoding parameters.');
+  const frames=Math.floor(data.n/align);checkSource(frames,rate,budget);
+  requireThat(data.n%align===0,'WAV data has an incomplete sample.');
+  if(metadataOnly)return {rate,channels,bits,frames,codec:type===1?'PCM WAV':'Float WAV'};
+  const out=new Float32Array(frames),width=bits/8;
+  for(let i=0;i<frames;i++){let sum=0;for(let c=0;c<channels;c++){
+    const p=data.start+i*align+c*width;let x;
+    if(type===3)x=bits===32?v.getFloat32(p,true):v.getFloat64(p,true);
+    else if(bits===8)x=(b[p]-128)/128;
+    else if(bits===16)x=v.getInt16(p,true)/32768;
+    else if(bits===24){let q=b[p]|b[p+1]<<8|b[p+2]<<16;if(q&0x800000)q-=0x1000000;x=q/8388608}
+    else x=v.getInt32(p,true)/2147483648;
+    sum+=Number.isFinite(x)?clamp(x,-1,1):0;
+  }out[i]=sum/channels}
+  return {samples:out,rate,channels,bits,codec:type===1?'PCM WAV':'Float WAV'};
+}
+function encodeWav(samples,rate,bits){
+  requireThat([8,16].includes(bits)&&Number.isInteger(rate)&&rate>0&&samples.length>0,'Invalid PCM output.');
+  const size=samples.length*(bits/8),pad=size&1,b=new Uint8Array(44+size+pad),v=viewOf(b);
+  putText(b,0,'RIFF');v.setUint32(4,b.length-8,true);putText(b,8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*bits/8,true);v.setUint16(32,bits/8,true);v.setUint16(34,bits,true);putText(b,36,'data');v.setUint32(40,size,true);
+  for(let i=0;i<samples.length;i++){const x=clamp(samples[i],-1,1);if(bits===8)b[44+i]=clamp(Math.round(x*128+128),0,255);else v.setInt16(44+2*i,clamp(Math.round(x*32768),-32768,32767),true)}
+  return b;
+}
+/* Silent compatibility entries are real, nonempty PCM WAV containers.
+   Silence is exactly the PCM midpoint: 0 (signed 16-bit) / 128 (unsigned 8-bit).
+   Use the same profile as the real entries; no dither, fades, amplification or noise. */
+function silenceFrames(rate){return Math.round(rate*SILENCE_MS/1000)}
+function silentEntry(index,rate,bits){
+  requireThat(Number.isInteger(index)&&index>=0&&index<SLOT_COUNT&&PCM_PROFILES.has(rate+':'+bits),'Invalid silent slot profile.');
+  return {name:silenceName(index),bytes:encodeWav(new Float32Array(silenceFrames(rate)),rate,bits),silent:true};
+}
+function isSilentPlaceholder(entry,index){
+  // Only our exact reserved name plus an exact canonical silent WAV is recognized.
+  // A quiet or even fully silent user recording with any other name stays an ordinary sound.
+  if(!entry||entry.name!==silenceName(index)||entry.bytes.length<44)return false;
+  const b=bytesOf(entry.bytes),v=viewOf(b),rate=v.getUint32(24,true),bits=v.getUint16(34,true);
+  if(!PCM_PROFILES.has(rate+':'+bits))return false;
+  const length=silenceFrames(rate)*bits/8;
+  if(b.length!==44+length+(length&1))return false;
+  const expected=silentEntry(index,rate,bits).bytes;
+  for(let j=0;j<b.length;j++)if(b[j]!==expected[j])return false;
+  return true;
+}
+/* VOC decoder: common uncompressed block formats only. Unsupported data is never guessed. */
+function parseVoc(input,budget=MAX_SOURCE_BYTES){
+  const b=bytesOf(input),v=viewOf(b);requireThat(b.length>=26&&getText(b,0,19)==='Creative Voice File'&&b[19]===26,'Invalid VOC header.');
+  let p=v.getUint16(20,true),fmt=null,extended=null,segments=[],total=0,firstChannels=1,firstBits=8;
+  requireThat(p>=26&&p<=b.length,'Invalid VOC data offset.');
+  const add=(samples,rate)=>{requireThat(rate>=1000&&rate<=192000,'Invalid VOC sample rate.');total+=samples.length/rate;requireThat(total<=MAX_SECONDS,'VOC exceeds 120 minutes.');requireThat(total*(segments[0]?.rate||rate)*4<=budget,'VOC exceeds the source memory budget.');if(samples.length)segments.push({samples,rate})};
+  function decodeBlock(start,len,f){requireThat(f&&[8,16].includes(f.bits)&&[1,2].includes(f.channels),'Unsupported VOC audio format.');const width=f.bits/8,step=width*f.channels;requireThat(len%step===0,'Incomplete VOC frame.');requireThat(total+len/step/f.rate<=MAX_SECONDS,'VOC exceeds 120 minutes.');requireThat((total+len/step/f.rate)*(segments[0]?.rate||f.rate)*4<=budget,'VOC exceeds the source memory budget.');const a=new Float32Array(len/step);for(let i=0;i<a.length;i++){let sum=0;for(let c=0;c<f.channels;c++){const k=start+i*step+c*width;sum+=f.bits===8?(b[k]-128)/128:v.getInt16(k,true)/32768}a[i]=sum/f.channels}if(!segments.length){firstBits=f.bits;firstChannels=f.channels}add(a,f.rate)}
+  while(p<b.length){const t=b[p++];if(t===0)break;requireThat(p+3<=b.length,'Truncated VOC block.');const n=b[p]|b[p+1]<<8|b[p+2]<<16;p+=3;requireThat(p+n<=b.length,'Truncated VOC payload.');
+    if(t===1){requireThat(n>=2&&b[p+1]===0,'Compressed VOC is unsupported.');fmt=extended||{rate:Math.round(1e6/(256-b[p])),bits:8,channels:1};extended=null;decodeBlock(p+2,n-2,fmt)}
+    else if(t===2)decodeBlock(p,n,fmt);
+    else if(t===3){requireThat(n>=3,'Invalid VOC silence block.');const rate=Math.round(1e6/(256-b[p+2]));add(new Float32Array(v.getUint16(p,true)+1),rate)}
+    else if(t===8){requireThat(n>=4&&b[p+2]===0&&b[p+3]<=1,'Unsupported extended VOC format.');const channels=b[p+3]+1;extended={rate:Math.round(256e6/(65536-v.getUint16(p,true))/channels),bits:8,channels}}
+    else if(t===9){requireThat(n>=12,'Invalid VOC sound block.');fmt={rate:v.getUint32(p,true),bits:b[p+4],channels:b[p+5]};const codec=v.getUint16(p+6,true);requireThat((codec===0&&fmt.bits===8)||(codec===4&&fmt.bits===16),'Compressed VOC is unsupported.');decodeBlock(p+12,n-12,fmt)}
+    else if(t!==4&&t!==5)throw new Error('Unsupported VOC block type '+t+'.');
+    p+=n;
+  }
+  requireThat(segments.length,'No playable VOC audio.');
+  const rate=segments[0].rate,parts=segments.map(s=>resample(s.samples,s.rate,rate)),frames=parts.reduce((n,s)=>n+s.length,0);checkSource(frames,rate,budget);const samples=new Float32Array(frames);let offset=0;for(const a of parts){samples.set(a,offset);offset+=a.length}return {samples,rate,channels:firstChannels,bits:firstBits,codec:'VOC'};
+}
+let audioContext=null;
+function context(){const C=window.AudioContext||window.webkitAudioContext;requireThat(C,'Web Audio is unavailable in this browser.');return audioContext||(audioContext=new C())}
+async function decodeAudio(input,budget=MAX_SOURCE_BYTES){
+  const b=bytesOf(input);requireThat(b.length>0&&b.length<=MAX_FILE,'Empty or oversized audio file.');
+  if(getText(b,0,19)==='Creative Voice File')return parseVoc(b,budget);
+  if(getText(b,0,4)==='RIFF'&&getText(b,8,4)==='WAVE'){try{return parseWav(b,budget)}catch(err){if(!err.message.includes('Unsupported WAV encoding'))throw err}}
+  let buffer;try{buffer=await context().decodeAudioData(b.slice().buffer)}catch{throw new Error('Audio could not be decoded. Use a supported WAV, MP3 or uncompressed VOC file.')}
+  checkSource(buffer.length,buffer.sampleRate,budget);requireThat(buffer.numberOfChannels>=1&&buffer.numberOfChannels<=32,'Unsupported channel count.');
+  const samples=new Float32Array(buffer.length);for(let c=0;c<buffer.numberOfChannels;c++){const a=buffer.getChannelData(c);for(let i=0;i<a.length;i++)samples[i]+=a[i]/buffer.numberOfChannels}
+  return {samples,rate:buffer.sampleRate,channels:buffer.numberOfChannels,bits:0,codec:'Browser decoder'};
+}
+/* For long PCM files, read only their headers and bounded PCM chunks.
+   Compressed files still use the browser's native decoder. */
+async function preflightCompressed(file,budget){
+  if(file.size<1*MiB||typeof Audio!=='function'||typeof URL.createObjectURL!=='function')return;
+  const url=URL.createObjectURL(file),media=new Audio();let timer;
+  try{
+    const duration=await new Promise(resolve=>{
+      const finish=()=>resolve(media.duration);
+      media.preload='metadata';media.onloadedmetadata=finish;media.onerror=()=>resolve(NaN);timer=setTimeout(()=>resolve(NaN),5000);media.src=url;
+    });
+    if(Number.isFinite(duration)&&duration>0){const rate=context().sampleRate;checkSource(Math.max(1,Math.round(duration*rate)),rate,budget)}
+  }finally{clearTimeout(timer);media.onloadedmetadata=media.onerror=null;media.removeAttribute('src');media.load();URL.revokeObjectURL(url)}
+}
+async function decodeFile(file,budget){
+  requireThat(file&&file.size>0&&file.size<=MAX_FILE,'File must be nonempty and no larger than 768 MiB.');
+  if(file.size<=32*MiB){if(/\.mp3$/i.test(file.name||''))await preflightCompressed(file,budget);return decodeAudio(await readFile(file),budget)}
+  const first=new Uint8Array(await file.slice(0,12).arrayBuffer());
+  if(getText(first,0,4)!=='RIFF'||getText(first,8,4)!=='WAVE'){if(/\.mp3$/i.test(file.name||''))await preflightCompressed(file,budget);return decodeAudio(await readFile(file),budget)}
+  const end=viewOf(first).getUint32(4,true)+8;requireThat(end<=file.size&&end>=12,'Truncated WAV.');
+  let fmt=null,data=null;
+  for(let pos=12,count=0;pos+8<=end;){
+    requireThat(++count<=10000,'Too many WAV chunks.');
+    const head=new Uint8Array(await file.slice(pos,pos+8).arrayBuffer()),id=getText(head,0,4),n=viewOf(head).getUint32(4,true),at=pos+8;
+    requireThat(at+n<=end,'Truncated WAV chunk.');
+    if(id==='fmt '&&!fmt){requireThat(n>=16&&n<=4096,'Invalid WAV format chunk.');fmt=new Uint8Array(await file.slice(at,at+n).arrayBuffer())}
+    if(id==='data'&&!data)data={at,n};
+    if(fmt&&data)break;
+    pos=at+n+(n&1);
+  }
+  requireThat(fmt&&data,'WAV is missing format or data.');
+  const fv=viewOf(fmt),align=fv.getUint16(12,true),rate=fv.getUint32(4,true);
+  requireThat(align>0&&data.n%align===0,'Invalid or incomplete WAV frame.');
+  const frames=data.n/align;checkSource(frames,rate,budget);
+  // A small synthetic container holds only each original PCM block; no samples are generated.
+  const fmtPad=fmt.length&1,header=12+8+fmt.length+fmtPad+8;
+  function chunkWav(bytes){const n=bytes.length,buf=new Uint8Array(header+n+(n&1)),v=viewOf(buf);putText(buf,0,'RIFF');v.setUint32(4,buf.length-8,true);putText(buf,8,'WAVEfmt ');v.setUint32(16,fmt.length,true);buf.set(fmt,20);putText(buf,header-8,'data');v.setUint32(header-4,n,true);buf.set(bytes,header);return buf}
+  let descriptor;
+  try{descriptor=parseWav(chunkWav(new Uint8Array(align)),budget,true)}catch(e){if(e.message.includes('Unsupported WAV encoding'))return decodeAudio(await readFile(file),budget);throw e}
+  const samples=new Float32Array(frames),step=Math.max(1,Math.floor(4*MiB/align));
+  for(let i=0;i<frames;i+=step){const stop=Math.min(frames,i+step),raw=new Uint8Array(await file.slice(data.at+i*align,data.at+stop*align).arrayBuffer());requireThat(raw.length===(stop-i)*align,'Truncated WAV data.');const a=parseWav(chunkWav(raw),budget);samples.set(a.samples,i)}
+  return {...descriptor,samples};
+}
+/* Windowed-sinc resampling: antialiasing when reducing sample rate. */
+function resample(a,from,to){
+  if(from===to)return a;
+  const n=Math.max(1,Math.round(a.length*to/from)),out=new Float32Array(n),cutoff=Math.min(1,to/from),radius=Math.min(256,Math.ceil(12/cutoff));
+  // Cache fractional-phase filter coefficients; common audio-rate ratios have few phases.
+  function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+  const g=gcd(from,to),numerator=from/g,denominator=to/g,phaseCount=Math.min(denominator,1024),taps=2*radius;
+  const kernels=Array.from({length:phaseCount+1},(_,phase)=>{
+    const frac=phase/phaseCount,kernel=new Float64Array(taps);
+    for(let k=0;k<taps;k++){const d=frac-(k-radius+1),z=d*cutoff;if(Math.abs(d)>=radius)continue;const sinc=Math.abs(z)<1e-8?1:Math.sin(Math.PI*z)/(Math.PI*z);kernel[k]=cutoff*sinc*(.5+.5*Math.cos(Math.PI*d/radius))}
+    return kernel;
+  });
+  for(let i=0;i<n;i++){
+    const loc=i*numerator,center=Math.floor(loc/denominator),phase=Math.round((loc%denominator)*phaseCount/denominator),kernel=kernels[phase];
+    const offset=center-radius+1,first=Math.max(0,-offset),last=Math.min(taps,a.length-offset);let sum=0,wSum=0;
+    for(let k=first;k<last;k++){const w=kernel[k];sum+=a[offset+k]*w;wSum+=w}
+    out[i]=wSum?sum/wSum:0;
+  }
+  return out;
+}
+
+/* 3. Non-destructive editing. All metrics describe the processed export signal. */
+function newSound(audio,name,source=null){
+  const length=audio.samples.length;
+  return {...audio,name,gain:0,segments:[[0,length]],frames:length,fadeIn:0,fadeOut:0,revision:0,undo:[],redo:[],selection:[0,0],view:[0,length],envelope:null,cache:null,
+    origin:source?{file:source,frames:length,rate:audio.rate,channels:audio.channels,bits:audio.bits}:null,
+    sourceMap:[[0,length]]};
+}
+const state={slots:Array(10).fill(null),selected:0,master:0,protect:true,preview:.8,format:'44100:16',busy:false,dirty:false};
+function profile(){const [rate,bits]=state.format.split(':').map(Number);return {rate,bits}}
+function audioDuration(s){return s.frames/s.rate}
+function clock(seconds){let ms=Math.max(0,Math.round(seconds*1000)),h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;const sec=Math.floor(ms/1000),pad=(x,n=2)=>String(x).padStart(n,'0');return (h?pad(h)+':':'')+pad(m)+':'+pad(sec)+'.'+pad(ms%1000,3)}
+function parseClock(raw){
+  const text=String(raw).trim();requireThat(text.length>0,'Enter a time.');
+  if(/^\d+(?:\.\d+)?$/.test(text))return Number(text);
+  const fields=text.split(':');requireThat((fields.length===2||fields.length===3)&&fields.slice(0,-1).every(x=>/^\d+$/.test(x))&&/^\d+(?:\.\d+)?$/.test(fields.at(-1)),'Use seconds, mm:ss.ms or hh:mm:ss.ms.');
+  const nums=fields.map(Number);requireThat(nums.at(-1)<60&&(nums.length===2||nums[1]<60),'Minutes and seconds must be below 60 in hh:mm:ss.');
+  return nums.reduce((a,b)=>a*60+b);
+}
+function limitFrames(s,rate,frames=s.frames){const n=Math.max(1,Math.round(frames*rate/s.rate));requireThat(n*4<=MAX_RENDER_BYTES&&frames*4<=MAX_RENDER_BYTES*4,'This excerpt is too long to render at the selected profile. Select a shorter range or lower the export sample rate.');return n}
+function canRender(s,rate,frames=s.frames){return Math.max(1,Math.round(frames*rate/s.rate))*4<=MAX_RENDER_BYTES&&frames*4<=MAX_RENDER_BYTES*4}
+function segmentRange(segments,start,end){
+  const out=[];let offset=0;
+  for(const [a,b] of segments){const length=b-a,l=Math.max(0,start-offset),r=Math.min(length,end-offset);if(r>l)out.push([a+l,a+r]);offset+=length;if(offset>=end)break}
+  return out;
+}
+function mergeSegments(segments){const out=[];for(const [a,b] of segments){if(b<=a)continue;const last=out.at(-1);if(last&&last[1]===a)last[1]=b;else out.push([a,b])}return out}
+function selectionRange(s,a,b){a=clamp(Math.round(a),0,s.frames);b=clamp(Math.round(b),0,s.frames);return [Math.min(a,b),Math.max(a,b)]}
+function currentSelection(s){return selectionRange(s,...s.selection)}
+/* File-backed history uses original frame coordinates. The resident PCM buffer may
+   contain only retained excerpts; snapshots never hold large sample arrays. */
+function originalRanges(s,segments=s.segments){
+  return mergeSegments(segments.flatMap(([a,b])=>segmentRange(s.sourceMap,a,b)));
+}
+function originalFrames(s){return s.origin?s.origin.frames:s.samples.length}
+function snapshot(s,all=false){
+  const snap={segments:s.segments.map(x=>x.slice()),frames:s.frames,selection:s.selection.slice(),view:s.view.slice()};
+  if(s.origin)snap.originSegments=originalRanges(s);
+  if(all)Object.assign(snap,{gain:s.gain,fadeIn:s.fadeIn,fadeOut:s.fadeOut});return snap;
+}
+function pushHistory(list,item){list.push(item);if(list.length>MAX_HISTORY)list.shift()}
+function clearCache(s){s.cache=null;s.revision++}
+/* Map original-coordinate ranges to contiguous chunks in a resident buffer.
+   All range lists are sorted, disjoint, and represent the same immutable source. */
+function residentRanges(map,ranges){
+  const out=[];let j=0,offset=0;
+  for(const [a,b] of ranges){
+    let pos=a;
+    while(pos<b){
+      while(j<map.length&&map[j][1]<=pos){offset+=map[j][1]-map[j][0];j++}
+      if(j>=map.length||map[j][0]>pos)return null;
+      const end=Math.min(b,map[j][1]);out.push([offset+pos-map[j][0],offset+end-map[j][0]]);pos=end;
+    }
+  }
+  return mergeSegments(out);
+}
+function resolveSnapshot(s,item,map=s.sourceMap){return item.originSegments?residentRanges(map,item.originSegments):item.segments.map(x=>x.slice())}
+function restoreSnapshot(s,item){
+  const mapped=resolveSnapshot(s,item);
+  requireThat(mapped!==null,'Original samples need to be reloaded.');
+  s.segments=mapped;s.frames=item.frames;s.selection=item.selection.slice();s.view=item.view.slice();
+  if('gain' in item){s.gain=item.gain;s.fadeIn=item.fadeIn;s.fadeOut=item.fadeOut}
+  clearCache(s);
+}
+function applyCut(s,keep){
+  const [a,b]=currentSelection(s);requireThat(b>a,'Select a nonempty range first.');
+  const segments=mergeSegments(keep?segmentRange(s.segments,a,b):[...segmentRange(s.segments,0,a),...segmentRange(s.segments,b,s.frames)]);
+  const length=segments.reduce((n,[x,y])=>n+y-x,0);requireThat(length>0,'Cannot delete the entire sound. Use Remove sound to empty the slot.');requireThat(segments.length<=MAX_SEGMENTS,'Too many cut segments. Compact source to continue.');
+  if(length===s.frames)return false;
+  pushHistory(s.undo,snapshot(s));s.redo=[];s.segments=segments;s.frames=length;s.selection=keep?[0,length]:[Math.min(a,length),Math.min(a,length)];s.view=[0,length];clearCache(s);return true;
+}
+function historyStep(s,redo=false){
+  const from=redo?s.redo:s.undo,to=redo?s.undo:s.redo;if(!from.length)return false;
+  const item=from.at(-1);requireThat(resolveSnapshot(s,item)!==null,'Original samples need to be reloaded.');
+  const current=snapshot(s,'gain' in item);restoreSnapshot(s,item);from.pop();pushHistory(to,current);return true;
+}
+function materializeRange(s,a=0,b=s.frames){
+  const parts=segmentRange(s.segments,a,b);requireThat(parts.length&&b>a,'No playable audio in this range.');
+  if(parts.length===1)return s.samples.subarray(parts[0][0],parts[0][1]);
+  const out=new Float32Array(b-a);let p=0;for(const [x,y] of parts){out.set(s.samples.subarray(x,y),p);p+=y-x}requireThat(p===out.length,'Invalid timeline range.');return out;
+}
+function copyRanges(samples,ranges){
+  const frames=ranges.reduce((n,[a,b])=>n+b-a,0),out=new Float32Array(frames);let offset=0;
+  for(const [a,b] of ranges){requireThat(a>=0&&b>a&&b<=samples.length,'Invalid original range.');out.set(samples.subarray(a,b),offset);offset+=b-a}
+  return out;
+}
+function installResident(s,data,map){
+  s.samples=data;s.sourceMap=map;s.envelope=null;clearCache(s);
+}
+function reclaimableBytes(s){return (s.samples.length-s.frames)*4}
+function autoCompactSound(s,force=false){
+  if(!s.origin||reclaimableBytes(s)<=0||(!force&&reclaimableBytes(s)<AUTO_COMPACT_BYTES))return 0;
+  const saved=reclaimableBytes(s),map=originalRanges(s),current=materializeRange(s),data=current.buffer===s.samples.buffer?current.slice():current;
+  // Only commit after all data has been copied. No audio or history is lost on allocation failure.
+  installResident(s,data,map);s.segments=[[0,data.length]];return saved;
+}
+function reclaimSources(force=false){
+  let saved=0;for(const s of state.slots)if(s){s.cache=null;saved+=autoCompactSound(s,force)}return saved;
+}
+function compactSound(s){
+  if(s.frames===s.samples.length&&!s.origin)return false;
+  const current=materializeRange(s),data=current.buffer===s.samples.buffer&&current.length===s.samples.length&&current.byteOffset===s.samples.byteOffset?s.samples:(current.buffer===s.samples.buffer?current.slice():current);
+  installResident(s,data,[[0,data.length]]);s.segments=[[0,data.length]];s.frames=data.length;s.origin=null;s.undo=[];s.redo=[];return true;
+}
+/* Reload a snapshot only when its samples were dropped from RAM. The original File
+   is immutable from the page's perspective. A failed read or budget check does not
+   mutate the current clip or consume its undo/redo entry. */
+async function loadResidentFor(s,item){
+  if(resolveSnapshot(s,item)!==null)return null;
+  requireThat(s.origin&&item.originSegments,'The original source is no longer available. Current edits were preserved.');
+  for(const other of state.slots)if(other&&other!==s)autoCompactSound(other,true);
+  const budget=transactionBudget(s.samples.byteLength);
+  try{
+    const raw=await decodeFile(s.origin.file,budget);
+    requireThat(raw.rate===s.origin.rate&&raw.samples.length===s.origin.frames&&raw.channels===s.origin.channels&&raw.bits===s.origin.bits,'Original source format or length changed.');
+    const map=item.originSegments.map(x=>x.slice());
+    if(raw.samples.length*4-item.frames*4>=AUTO_COMPACT_BYTES){const data=copyRanges(raw.samples,map);requireThat(data.length===item.frames,'Original selection length mismatch.');return {data,map}}
+    return {data:raw.samples,map:[[0,raw.samples.length]]};
+  }catch(e){throw new Error('Could not reload the original source: '+(e.message||e)+'. Current audio and history were preserved. Keep the original file accessible or free memory from other slots.')}
+}
+async function historyStepBacked(s,redo=false){
+  const from=redo?s.redo:s.undo,to=redo?s.undo:s.redo;if(!from.length)return false;
+  const item=from.at(-1),current=snapshot(s,'gain' in item),resident=await loadResidentFor(s,item);
+  if(resident){requireThat(resolveSnapshot(s,item,resident.map)!==null,'Unable to restore this cut.');installResident(s,resident.data,resident.map)}
+  restoreSnapshot(s,item);from.pop();pushHistory(to,current);
+  try{autoCompactSound(s)}catch(e){console.warn('[RTS Studio] Undo restored; automatic compaction deferred:',e.message||e)}return true;
+}
+function resetTarget(s){
+  const n=originalFrames(s),item={segments:[[0,n]],frames:n,selection:[0,0],view:[0,n],gain:0,fadeIn:0,fadeOut:0};
+  if(s.origin)item.originSegments=[[0,n]];return item;
+}
+async function resetBacked(s){
+  const current=snapshot(s,true),target=resetTarget(s),resident=await loadResidentFor(s,target);
+  if(resident){requireThat(resolveSnapshot(s,target,resident.map)!==null,'Unable to restore this source.');installResident(s,resident.data,resident.map)}
+  restoreSnapshot(s,target);pushHistory(s.undo,current);s.redo=[];
+}
+function prepare(s,rate,a=0,b=s.frames){
+  limitFrames(s,rate,b-a);const key=[rate,s.revision,a,b,s.fadeIn,s.fadeOut].join(':');if(s.cache&&s.cache.key===key)return s.cache;
+  // Retain only one prepared excerpt across all slots; long originals are never duplicated by a full-view render.
+  for(const slot of state.slots)if(slot&&slot!==s)slot.cache=null;
+  const span=b-a;requireThat(span*4<=MAX_RENDER_BYTES*4,'Source excerpt exceeds the working memory limit.');
+  let data=resample(materializeRange(s,a,b),s.rate,rate);
+  const fi=Math.round(s.fadeIn*rate/1000),fo=Math.round(s.fadeOut*rate/1000),offset=Math.round(a*rate/s.rate),full=Math.max(1,Math.round(s.frames*rate/s.rate));
+  if(fi||fo){data=data.slice();for(let i=0;i<data.length;i++){let w=1;if(fi)w=Math.min(w,(i+offset)/fi);if(fo)w=Math.min(w,Math.max(0,(full-1-i-offset)/fo));data[i]*=w}}
+  let peak=0,positive=0,negative=0,power=0;for(const x of data){positive=Math.max(positive,x);negative=Math.max(negative,-x);peak=Math.max(peak,Math.abs(x));power+=x*x}
+  return s.cache={key,data,peak,positive,negative,rms:Math.sqrt(power/data.length)};
+}
+function levels(s,rate,a=0,b=s.frames){
+  const p=prepare(s,rate,a,b),requested=dbGain(s.gain+state.master),ceiling=profile().bits===8?127/128:32767/32768;
+  const factor=state.protect?Math.min(requested,p.positive>0?ceiling/p.positive:Infinity,p.negative>0?1/p.negative:Infinity):requested;
+  return {p,factor,limited:factor<requested-1e-9,clipping:p.positive*factor>1||p.negative*factor>1};
+}
+function processSound(s,rate,a=0,b=s.frames){
+  const l=levels(s,rate,a,b),out=new Float32Array(l.p.data.length);let peak=0,power=0;
+  for(let i=0;i<out.length;i++){const x=clamp(l.p.data[i]*l.factor,-1,1);out[i]=x;peak=Math.max(peak,Math.abs(x));power+=x*x}
+  return {...l,out,peak,rms:Math.sqrt(power/out.length)};
+}
+function measureSound(s,rate){
+  const l=levels(s,rate);
+  if(!l.clipping)return {...l,peak:l.p.peak*l.factor,rms:l.p.rms*l.factor};
+  let peak=0,power=0;for(const x of l.p.data){const v=clamp(x*l.factor,-1,1);peak=Math.max(peak,Math.abs(v));power+=v*v}return {...l,peak,rms:Math.sqrt(power/l.p.data.length)};
+}
+function matchSound(s,mode,target){const p=prepare(s,profile().rate),metric=mode==='peak'?p.peak:p.rms;if(metric<1e-8)return false;s.gain=clamp(target-toDb(metric)-state.master,-60,60);return true}
+function verifyOutput(b,expected,rate,bits){
+  const entries=parseRTS(b);requireThat(entries.length===SLOT_COUNT,'Compatibility check failed: expected ten audio entries.');
+  if(expected)requireThat(entries.length===expected.length,'Output sound count mismatch.');
+  const v=viewOf(b),count=v.getUint32(4,true);requireThat(count===entries.length+2&&v.getUint32(8,true)+count*16===b.length,'Output directory size mismatch.');let next=12;
+  entries.forEach((e,i)=>{
+    const dir=v.getUint32(8,true),at=dir+16*(i+1);requireThat(v.getUint32(at,true)===next,'Output audio offset mismatch.');next+=e.bytes.length;
+    const a=parseWav(e.bytes,MAX_SOURCE_BYTES,true);requireThat(a.codec==='PCM WAV'&&a.rate===rate&&a.channels===1&&a.bits===bits,'Output PCM profile mismatch.');
+    if(expected){requireThat(e.name===expected[i].name&&e.bytes.length===expected[i].bytes.length,'Output entry mismatch.');for(let j=0;j<e.bytes.length;j++)requireThat(e.bytes[j]===expected[i].bytes[j],'Output byte mismatch.');if(expected[i].silent)requireThat(isSilentPlaceholder(e,i),'Silent slot validation failed for Alt+F'+(i+1)+'.')}
+    if(e.name===silenceName(i))requireThat(isSilentPlaceholder(e,i),'Invalid reserved silent entry for Alt+F'+(i+1)+'.');
+  });
+  requireThat(next===v.getUint32(8,true),'Output payload length mismatch.');return entries;
+}
+/* The exported directory always follows all ten workspace positions.
+   Placeholders are not editor audio objects; they never affect gain matching or source memory. */
+function filledSlots(){return state.slots.map((sound,index)=>({sound,index})).filter(e=>e.sound!=null)}
+function exportKey(index){return index+1}
+function keyLabel(index){return 'ALT + F'+exportKey(index)}
+function exportBank(){
+  const filled=filledSlots();requireThat(state.slots.length===SLOT_COUNT&&filled.length>=1,'Add at least one sound (maximum ten) before exporting.');
+  const {rate,bits}=profile();requireThat(PCM_PROFILES.has(state.format),'Invalid PCM profile.');
+  let total=12+(SLOT_COUNT+2)*16;
+  // Preflight real and silent payloads before rendering any large clip.
+  for(let i=0;i<SLOT_COUNT;i++){const s=state.slots[i];try{const n=s?limitFrames(s,rate):silenceFrames(rate),size=n*bits/8;total+=44+size+(size&1)}catch(e){throw new Error('Slot '+(i+1)+': '+e.message)}}
+  requireThat(total<=MAX_BANK_BYTES,'The PCM bank exceeds 256 MiB. Shorten the clips or choose a compact profile.');
+  const entries=Array.from({length:SLOT_COUNT},(_,i)=>{const s=state.slots[i];if(!s)return silentEntry(i,rate,bits);
+    // Reserved auto-filler names must not collide with user audio.
+    const name=reservedSilenceName(s.name)?'RTS'+(i+1):s.name;
+    return {name,bytes:encodeWav(processSound(s,rate).out,rate,bits),silent:false};
+  });
+  const b=buildRTS(entries);requireThat(b.length===total,'Output size estimate mismatch.');verifyOutput(b,entries,rate,bits);return b;
+}
+
+/* 4. Browser interface and file transactions. */
+let player=null,monitor=null,playingSlot=-1,playToken=0,playStarted=0,playingDuration=0,playingOffset=0,playingSelection=false,frameId=0;
+function stopPlayback(){playToken++;if(player){try{player.stop()}catch{}player.disconnect();player=null}if(monitor){monitor.disconnect();monitor=null}playingSlot=-1;cancelAnimationFrame(frameId);updatePlayButtons();drawWave()}
+async function playSound(i,selection=false){
+  if(state.busy||!state.slots[i])return;
+  if(playingSlot===i&&playingSelection===selection){stopPlayback();return}
+  stopPlayback();const token=playToken,s=state.slots[i];
+  try{
+    const ctx=context();await ctx.resume();if(token!==playToken)return;
+    const {rate,bits}=profile();let a=0,b=s.frames;if(selection){[a,b]=currentSelection(s);if(a===b){requireThat(a<s.frames,'The cursor is at the end. Move it earlier to preview.');b=Math.min(s.frames,a+60*s.rate)}} const raw=processSound(s,rate,a,b).out;
+    // Preview the same PCM quantization that will be placed in the RTS.
+    const rendered=raw;for(let j=0;j<rendered.length;j++)rendered[j]=bits===8?(clamp(Math.round(rendered[j]*128+128),0,255)-128)/128:clamp(Math.round(rendered[j]*32768),-32768,32767)/32768;
+    const buffer=ctx.createBuffer(1,rendered.length,rate);buffer.copyToChannel(rendered,0);
+    player=ctx.createBufferSource();player.buffer=buffer;monitor=ctx.createGain();monitor.gain.value=state.preview;player.connect(monitor);monitor.connect(ctx.destination);
+    playingSlot=i;playingSelection=selection;playingOffset=a/s.rate;playStarted=ctx.currentTime;playingDuration=buffer.duration;
+    player.onended=()=>{if(token===playToken)stopPlayback()};player.start();updatePlayButtons();
+    const tick=()=>{if(token!==playToken||playingSlot<0)return;drawWave();frameId=requestAnimationFrame(tick)};tick();
+  }catch(e){stopPlayback();status(e.message,'error')}
+}
+function updatePlayButtons(){
+  $('play').textContent=playingSlot===state.selected&&!playingSelection?'■ Stop':'▶ Play output';$('playSelection').textContent=playingSlot===state.selected&&playingSelection?'■ Stop selection':'▶ Play selection / cursor';
+  $('stop').disabled=playingSlot<0;
+  document.querySelectorAll('[data-play]').forEach(b=>{b.textContent=Number(b.dataset.play)===playingSlot?'■':'▶';b.setAttribute('aria-label',(Number(b.dataset.play)===playingSlot?'Stop':'Play')+' slot '+(Number(b.dataset.play)+1))})
+}
+function status(message,kind=''){for(const id of ['status','topStatus']){const el=$(id);if(!el)continue;el.textContent=message;el.className='status'+(id==='topStatus'?' top-status':'')+(kind?' '+kind:'')}if(kind==='error')console.warn('[RTS Studio]',message)}
+function markDirty(){state.dirty=true}
+function selectSlot(i){state.selected=clamp(i,0,9);render()}
+function changeSelection(i){stopPlayback();selectSlot(i)}
+function setBusy(b){state.busy=b;document.body.classList.toggle('busy',b);render()}
+async function operation(fn){if(state.busy){status('Please wait for the current audio operation to finish.','warn');return}try{stopPlayback();setBusy(true);await new Promise(r=>setTimeout(r,0));await fn()}catch(e){status(e.message||String(e),'error')}finally{state.busy=false;try{setBusy(false)}catch(e){status('The interface could not refresh: '+(e.message||e)+'. Your current audio remains in memory.','error')}}}
+function download(bytes,name,type){const url=URL.createObjectURL(new Blob([bytes],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function bankFilename(){let name=$('bankName').value.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/\.rts$/i,'').replace(/[. ]+$/,'');if(!name)name='custom';return name+'.rts'}
+function confirmDiscard(){return !state.dirty||window.confirm('Discard unsaved changes to the current sound bank?')}
+async function readFile(file){requireThat(file&&file.size>0&&file.size<=MAX_FILE,'File must be nonempty and no larger than 768 MiB.');return new Uint8Array(await file.arrayBuffer())}
+async function openBank(file){
+  if(!file||!confirmDiscard())return;
+  await operation(async()=>{
+    status('Reading and decoding '+file.name+'…');
+    reclaimSources(true);const archive=await readFile(file),entries=parseRTS(archive),sounds=Array(SLOT_COUNT).fill(null);let budget=transactionBudget(sourceBytes(state.slots)),fillers=0,fillerProfile=null,renamed=0;
+    for(const [i,e] of entries.entries()){
+      if(isSilentPlaceholder(e,i)){fillers++;const v=viewOf(e.bytes);fillerProfile=fillerProfile||v.getUint32(24,true)+':'+v.getUint16(34,true);continue}
+      try{const name=reservedSilenceName(e.name)?'RTS'+(i+1):e.name;if(name!==e.name)renamed++;const offset=e.bytes.byteOffset-archive.byteOffset,backing=typeof file.slice==='function'?file.slice(offset,offset+e.bytes.length):null;const sound=newSound(await decodeAudio(e.bytes,budget),name,backing);sounds[i]=sound;budget-=sound.samples.byteLength}catch(err){throw new Error('Slot '+(i+1)+' ('+e.name+'): '+err.message)}
+    }
+    state.slots=sounds;state.selected=Math.max(0,sounds.findIndex(Boolean));state.master=0;state.protect=true;state.dirty=false;
+    $('bankName').value=file.name.replace(/\.wad$/i,'.rts');$('masterGain').value=0;$('protect').checked=true;
+    const real=sounds.filter(Boolean),first=real[0],format=first?first.rate+':'+first.bits:(fillerProfile||'44100:16');
+    state.format=PCM_PROFILES.has(format)&&real.every(s=>s.rate+':'+s.bits===format)?format:'44100:16';$('format').value=state.format;
+    status('Opened '+file.name+': '+real.length+' loaded '+(real.length===1?'sound':'sounds')+', '+(SLOT_COUNT-real.length)+' empty slots.'+(fillers?' Restored '+fillers+' silent filler'+(fillers===1?'':'s')+' to empty slots.':'')+(entries.length<SLOT_COUNT?' Short bank detected; export again to add compatibility fillers.':'')+(renamed?' Renamed '+renamed+' reserved sound name(s).':''),'good');
+  })
+}
+async function importSounds(files,replaceIndex=null){
+  if(state.busy){status('Please wait for the current audio operation to finish.','warn');return}const incoming=Array.from(files||[]);if(!incoming.length){status('No audio files were selected.','warn');return}
+  if(incoming.length===1&&/\.(rts|wad)$/i.test(incoming[0].name)){await openBank(incoming[0]);return}
+  if(replaceIndex!==null&&(!Number.isInteger(replaceIndex)||replaceIndex<0||replaceIndex>=SLOT_COUNT)){status('Invalid destination sound slot.','error');return}
+  let destinations=replaceIndex!==null?[replaceIndex]:state.slots.map((s,i)=>s?null:i).filter(i=>i!==null);
+  if(incoming.length>destinations.length){status('Not enough empty slots. Remove sounds first or use Load / replace on one slot.','error');return}
+  await operation(async()=>{
+    const saved=reclaimSources(true);const sounds=[];let budget=transactionBudget(destinations.reduce((sum,i)=>sum+(state.slots[i]?.samples.byteLength||0),0));
+    for(const [n,f] of incoming.entries()){status('Decoding '+(n+1)+' / '+incoming.length+': '+f.name+'…');try{const sound=newSound(await decodeFile(f,budget),makeName(f.name,destinations[n]),f);sounds.push(sound);budget-=sound.samples.byteLength}catch(e){throw new Error(f.name+': '+e.message)}}
+    for(let i=0;i<sounds.length;i++)state.slots[destinations[i]]=sounds[i];
+    state.selected=destinations[0];markDirty();status('Imported '+sounds.length+' sound'+(sounds.length===1?'':'s')+'. '+state.slots.filter(Boolean).length+' / 10 slots filled.'+(saved?' Automatically released '+(saved/MiB).toFixed(1)+' MiB of discarded PCM; Undo remains available.':''),'good')
+  })
+}
+function swapSlots(a,b){if(state.busy||!Number.isInteger(a)||!Number.isInteger(b)||a===b||a<0||b<0||a>=SLOT_COUNT||b>=SLOT_COUNT)return;stopPlayback();[state.slots[a],state.slots[b]]=[state.slots[b],state.slots[a]];state.selected=b;markDirty();render()}
+function createSlot(i,s){
+  const row=document.createElement('div');row.className='slot'+(i===state.selected?' selected':'');row.tabIndex=0;row.setAttribute('role','group');row.setAttribute('aria-label',keyLabel(i)+', '+(s?s.name:'empty'));row.draggable=!!s&&!state.busy;
+  const key=document.createElement('span');key.className='key';key.textContent=keyLabel(i);
+  const info=document.createElement('div');info.className='slottext';const title=document.createElement('b');title.textContent=s?s.name:'Empty slot';if(!s)title.className='empty';const sub=document.createElement('span');sub.textContent=s?clock(audioDuration(s))+' · '+gainLabel(s.gain):'Silent on export · 0.4 s';info.append(title,sub);
+  const play=document.createElement('button');play.type='button';play.dataset.play=String(i);play.disabled=!s||state.busy;play.textContent=playingSlot===i?'■':'▶';play.setAttribute('aria-label','Play slot '+(i+1));play.addEventListener('click',e=>{e.stopPropagation();if(s&&!canRender(s,profile().rate)){if(state.selected!==i)changeSelection(i);playSound(i,true)}else playSound(i)});
+  row.append(key,info,play);row.addEventListener('click',()=>{if(!state.busy){if(state.selected!==i)changeSelection(i)}});row.addEventListener('keydown',e=>{if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!state.busy)changeSelection(i)}});
+  row.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/x-rts-slot',String(i));e.dataTransfer.effectAllowed='move'});
+  row.addEventListener('dragover',e=>{e.preventDefault();row.classList.add('drop')});row.addEventListener('dragleave',()=>row.classList.remove('drop'));
+  row.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();row.classList.remove('drop');if(state.busy){status('Please wait for the current audio operation to finish.','warn');return}const slot=e.dataTransfer.getData('text/x-rts-slot');if(slot!=='')swapSlots(Number(slot),i);else if(e.dataTransfer.files.length===1)return importSounds(e.dataTransfer.files,i);else return importSounds(e.dataTransfer.files)});
+  return row;
+}
+/* 5. Timeline drawing: cached multiresolution peak envelope and separate overlays.
+   Dragging and playback never rescan the original PCM or allocate a rendered clip. */
+const PEAK_BLOCK=256;
+function buildEnvelope(s){
+  if(s.envelope)return s.envelope;const data=s.samples,n=Math.ceil(data.length/PEAK_BLOCK),lo=new Float32Array(n),hi=new Float32Array(n);
+  for(let i=0;i<n;i++){let min=0,max=0;for(let j=i*PEAK_BLOCK;j<Math.min(data.length,(i+1)*PEAK_BLOCK);j++){const x=data[j];if(x<min)min=x;if(x>max)max=x}lo[i]=min;hi[i]=max}
+  const levels=[{lo,hi}];let prev=levels[0];
+  while(prev.lo.length>1){const size=Math.ceil(prev.lo.length/2),l=new Float32Array(size),h=new Float32Array(size);for(let i=0;i<size;i++){l[i]=Math.min(prev.lo[i*2],prev.lo[i*2+1]??0);h[i]=Math.max(prev.hi[i*2],prev.hi[i*2+1]??0)}prev={lo:l,hi:h};levels.push(prev)}
+  return s.envelope=levels;
+}
+function sourcePeak(s,a,b){
+  a=clamp(a,0,s.samples.length);b=clamp(b,a,s.samples.length);let min=0,max=0;
+  const data=s.samples,left=Math.min(b,Math.ceil(a/PEAK_BLOCK)*PEAK_BLOCK),right=Math.max(left,Math.floor(b/PEAK_BLOCK)*PEAK_BLOCK);
+  for(let i=a;i<left;i++){const x=data[i];if(x<min)min=x;if(x>max)max=x}
+  for(let i=right;i<b;i++){const x=data[i];if(x<min)min=x;if(x>max)max=x}
+  let x=left/PEAK_BLOCK,stop=right/PEAK_BLOCK;
+  if(left<right){const levels=buildEnvelope(s);while(x<stop){let level=0,size=1;while(level+1<levels.length&&x%(size*2)===0&&x+size*2<=stop){level++;size*=2}const i=x/size,entry=levels[level];min=Math.min(min,entry.lo[i]);max=Math.max(max,entry.hi[i]);x+=size}}
+  return [min,max];
+}
+function timelinePeak(s,a,b){let min=0,max=0;for(const [from,to] of segmentRange(s.segments,a,b)){const [l,h]=sourcePeak(s,from,to);min=Math.min(min,l);max=Math.max(max,h)}return [min,max]}
+let waveCache=null,drag=null;
+function setView(s,start,length){length=clamp(Math.round(length),Math.min(s.frames,Math.max(1,Math.round(s.rate*.025))),s.frames);start=clamp(Math.round(start),0,s.frames-length);s.view=[start,start+length];updateTimeline()}
+function ensureVisible(s){const [a,b]=currentSelection(s),len=s.view[1]-s.view[0];if(a<s.view[0]||b>s.view[1])setView(s,a,Math.max(len,b-a))}
+function updateTimeline(){
+  const s=state.slots[state.selected],busy=state.busy,controls=['trimStart','trimEnd','applyRange','selectAll','clearRange','playSelection','fitAll','fitSelection','zoomIn','zoomOut','panLeft','panRight','pan','undo','redo','keepRange','deleteRange','compactSource'];
+  for(const id of controls)$(id).disabled=!s||busy;
+  if(!s){$('timeStart').textContent=$('timeEnd').textContent='00:00.000';$('timeMiddle').textContent='';$('trimStart').value=$('trimEnd').value='00:00.000';$('selectionInfo').textContent='No selection';$('editInfo').textContent='Cuts are non-destructive. Undo and redo preserve the original audio.';$('pan').value=0;drawWave();return}
+  const [a,b]=currentSelection(s),[v0,v1]=s.view,len=v1-v0,canCut=b>a,panMax=s.frames-len;
+  $('timeStart').textContent=clock(v0/s.rate);$('timeEnd').textContent=clock(v1/s.rate);$('timeMiddle').textContent=clock((v0+v1)/2/s.rate);
+  $('trimStart').value=clock(a/s.rate);$('trimEnd').value=clock(b/s.rate);
+  $('selectionInfo').textContent=canCut?clock((b-a)/s.rate)+' selected':'Cursor '+clock(a/s.rate);
+  $('pan').value=panMax?Math.round(10000*v0/panMax):0;
+  $('keepRange').disabled=busy||!canCut||b-a===s.frames;$('deleteRange').disabled=busy||!canCut||b-a===s.frames;$('fitSelection').disabled=busy||!canCut;
+  $('undo').disabled=busy||!s.undo.length;$('redo').disabled=busy||!s.redo.length;$('compactSource').disabled=busy||(s.frames===s.samples.length&&(!s.origin||s.origin.frames===s.frames));
+  $('pan').disabled=busy||!panMax;$('panLeft').disabled=busy||v0===0;$('panRight').disabled=busy||v1===s.frames;$('zoomOut').disabled=busy||len===s.frames;$('fitAll').disabled=busy||len===s.frames;
+  $('zoomIn').disabled=busy||len<=Math.min(s.frames,Math.max(1,Math.round(s.rate*.025)));
+  const ranges=s.origin?originalRanges(s):s.segments; $('editInfo').textContent='Output '+clock(audioDuration(s))+' · Original '+clock(originalFrames(s)/s.rate)+' · '+ranges.length+' segment'+(ranges.length===1?'':'s')+'. '+(s.origin?'File-backed Undo / Reset; discarded PCM can leave memory.':'Cuts are reversible until source compaction.');
+  drawWave();
+}
+function drawWave(){
+  const canvas=$('wave'),rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const c=canvas.getContext('2d');if(!c)return;
+  const s=state.slots[state.selected];if(!s){waveCache=null;c.clearRect(0,0,w,h);c.font=(12*dpr)+'px system-ui';c.fillStyle='#8895a6';c.textAlign='center';c.fillText('No sound loaded',w/2,h/2);return}
+  const [v0,v1]=s.view,len=v1-v0;
+  if(!waveCache||waveCache.sound!==s||waveCache.revision!==s.revision||waveCache.v0!==v0||waveCache.v1!==v1||waveCache.w!==w||waveCache.h!==h){
+    const base=document.createElement('canvas');base.width=w;base.height=h;const bc=base.getContext('2d');bc.fillStyle='#10151d';bc.fillRect(0,0,w,h);
+    bc.strokeStyle='#303945';bc.lineWidth=dpr;bc.beginPath();for(let k=0;k<=4;k++){const x=k*w/4;bc.moveTo(x,0);bc.lineTo(x,h)}bc.moveTo(0,h/2);bc.lineTo(w,h/2);bc.stroke();
+    bc.strokeStyle='#e3b668';bc.lineWidth=Math.max(1,dpr*.7);bc.beginPath();
+    for(let x=0;x<w;x++){const a=Math.min(v1-1,Math.floor(v0+x*len/w)),b=Math.min(v1,Math.max(a+1,Math.ceil(v0+(x+1)*len/w))),[min,max]=timelinePeak(s,a,b);bc.moveTo(x,(1-max*.9)*h/2);bc.lineTo(x,(1-min*.9)*h/2)}bc.stroke();
+    let offset=0;bc.strokeStyle='#8bd4aa';bc.setLineDash([3*dpr,4*dpr]);bc.beginPath();for(const [a,b] of (s.origin?originalRanges(s):s.segments)){offset+=b-a;if(offset>v0&&offset<v1){const x=(offset-v0)*w/len;bc.moveTo(x,0);bc.lineTo(x,h)}}bc.stroke();bc.setLineDash([]);
+    waveCache={sound:s,revision:s.revision,v0,v1,w,h,base};
+  }
+  c.clearRect(0,0,w,h);c.drawImage(waveCache.base,0,0);
+  const [a,b]=currentSelection(s),left=(a-v0)*w/len,right=(b-v0)*w/len;
+  if(b>a&&right>=0&&left<=w){c.fillStyle='#e3b66836';c.fillRect(Math.max(0,left),0,Math.min(w,right)-Math.max(0,left),h)}
+  c.fillStyle='#f7d59c';if(left>=0&&left<=w)c.fillRect(Math.min(w-2*dpr,left),0,2*dpr,h);if(b>a&&right>=0&&right<=w)c.fillRect(Math.min(w-2*dpr,right),0,2*dpr,h);
+  if(playingSlot===state.selected&&audioContext&&playingDuration){const elapsed=clamp(audioContext.currentTime-playStarted,0,playingDuration),x=(Math.round((playingOffset+elapsed)*s.rate)-v0)*w/len;if(x>=0&&x<=w){c.fillStyle='#f5f7fa';c.fillRect(Math.min(x,w-2*dpr),0,2*dpr,h)}}
+}
+function updateEditor(){
+  const i=state.selected,s=state.slots[i],busy=state.busy;
+  $('selectedKey').textContent=keyLabel(i);$('lumpName').value=s?s.name:'RTS'+(i+1);
+  $('sourceFormat').textContent=s?s.rate.toLocaleString('en-US')+' Hz · '+(s.bits?s.bits+'-bit · ':'')+(s.channels===1?'mono':s.channels+' ch → mono'):'No audio loaded';
+  for(const id of ['lumpName','play','exportWav','remove','gain','fadeIn','fadeOut','normalizeOne','resetSound'])$(id).disabled=!s||busy;
+  $('replace').disabled=busy;$('moveUp').disabled=busy||i===0;$('moveDown').disabled=busy||i===9;
+  $('gain').value=s?s.gain:0;$('gainValue').textContent=gainLabel(s?s.gain:0);
+  $('fadeIn').value=s?s.fadeIn:0;$('fadeOut').value=s?s.fadeOut:0;
+  if(s){
+    const rate=profile().rate;$('duration').textContent=clock(audioDuration(s));
+    if(!canRender(s,rate)){
+      $('peak').textContent=$('rms').textContent='—';$('soundHint').textContent='Long source: select and keep a shorter excerpt before export or normalization. You can preview a marked range or up to 60 seconds from the cursor.';$('normalizeOne').disabled=$('exportWav').disabled=$('play').disabled=true;
+    }else{
+      let r;try{r=measureSound(s,rate)}catch(e){$('peak').textContent=$('rms').textContent='—';$('soundHint').textContent='Unable to calculate levels: '+e.message;updateTimeline();updatePlayButtons();return}$('peak').textContent=fmtDb(r.peak);$('rms').textContent=fmtDb(r.rms);
+      $('soundHint').textContent=r.limited?'Peak protection reduced effective gain by '+(toDb(dbGain(s.gain+state.master))-toDb(r.factor)).toFixed(1)+' dB.':r.clipping?'Warning: output exceeds full scale and will clip.':'Edits affect the exported audio. Green dashed lines indicate cut joins.';
+    }
+  }else{$('duration').textContent=$('peak').textContent=$('rms').textContent='—';$('soundHint').textContent='Load a sound to preview it and adjust its level.'}
+  updateTimeline();updatePlayButtons()
+}
+function render(){
+  if(waveCache&&!state.slots.includes(waveCache.sound))waveCache=null;drag=null;$('memoryInfo').textContent='Source memory: '+(sourceBytes(state.slots)/MiB).toFixed(1)+' / 768 MiB · file-backed cuts automatically free discarded PCM';
+  const count=state.slots.filter(Boolean).length;$('slots').replaceChildren(...state.slots.map((s,i)=>createSlot(i,s)));$('count').textContent=count+' / 10 loaded';$('progress').style.width=count*10+'%';
+  const {rate,bits}=profile();$('bankInfo').textContent='IWAD · '+(count?12:0)+' entries · PCM '+rate.toLocaleString('en-US')+' Hz / '+bits+'-bit';
+  $('mappingInfo').textContent=count===0?'Add at least one sound. Empty slots export as silent WAVs; key positions stay fixed.':('Export: '+count+' loaded + '+(SLOT_COUNT-count)+' silent = 10 WAV entries. Alt+F1–F10 positions stay fixed.');
+  $('masterValue').textContent=gainLabel(state.master);$('previewValue').textContent=Math.round(state.preview*100)+'%';
+  $('bankLevelBadge').textContent=state.protect?'Peak protection on':'Peak protection off';$('bankLevelBadge').classList.toggle('warn',!state.protect);
+  for(const id of ['newProject','openRts','importAudio','format','bankName','masterGain','previewVolume','normMode','target','protect'])$(id).disabled=state.busy;
+  for(const id of ['saveRts','validate'])$(id).disabled=state.busy||count===0;
+  for(const id of ['normalize','resetGains'])$(id).disabled=state.busy||count===0;$('normalize').disabled=state.busy||count===0||state.slots.some(s=>s&&!canRender(s,profile().rate));
+  updateEditor();
+}
+function editSelected(fn){const s=state.slots[state.selected];if(!s||state.busy)return;stopPlayback();try{fn(s);markDirty()}catch(e){status(e.message,'error')}render()}
+function match(mode){const target=Number($('target').value);requireThat($('target').value.trim()!==''&&Number.isFinite(target)&&target>=-40&&target<=-1,'Enter a target between -40 and -1 dBFS.');return {mode:$('normMode').value,target}}
+function normalizeSlots(all){if(state.busy)return;try{const {mode,target}=match(),{rate,bits}=profile(),candidates=(all?state.slots:[state.slots[state.selected]]).filter(Boolean);for(const s of candidates)limitFrames(s,rate);stopPlayback();const plan=[];let silent=0,limited=0;for(const s of candidates){const p=prepare(s,rate),metric=mode==='peak'?p.peak:p.rms;if(metric<1e-8){silent++;continue}const gain=clamp(target-toDb(metric)-state.master,-60,60),requested=dbGain(gain+state.master),ceiling=bits===8?127/128:32767/32768,factor=state.protect?Math.min(requested,p.positive>0?ceiling/p.positive:Infinity,p.negative>0?1/p.negative:Infinity):requested;if(factor<requested-1e-9||Math.abs(toDb(metric*factor)-target)>.15)limited++;plan.push([s,gain])}for(const [s,gain] of plan)s.gain=gain;const changed=plan.length;if(changed)markDirty();render();status('Matched '+changed+' sound'+(changed===1?'':'s')+' to '+target+' dBFS ('+mode.toUpperCase()+').'+(silent?' '+silent+' silent sound(s) skipped.':'')+(limited?' '+limited+' sound(s) could not reach the exact target because of gain limits or peak protection.':''),limited||silent?'warn':'good')}catch(e){status(e.message,'error')}}
+function resetEdits(s){const target=resetTarget(s);requireThat(resolveSnapshot(s,target)!==null,'Original samples need to be reloaded.');const before=snapshot(s,true);restoreSnapshot(s,target);pushHistory(s.undo,before);s.redo=[]}
+$('newProject').onclick=()=>{if(!confirmDiscard())return;stopPlayback();state.slots=Array(10).fill(null);state.selected=0;state.master=0;state.format='44100:16';state.protect=true;state.dirty=false;$('bankName').value='custom.rts';$('masterGain').value=0;$('format').value=state.format;$('protect').checked=true;render();status('New empty bank. Add one to ten audio files to get started.')};
+$('openRts').onclick=()=>$('rtsFile').click();$('rtsFile').onchange=e=>{const f=e.target.files[0];e.target.value='';return openBank(f)};
+$('importAudio').onclick=()=>$('audioFiles').click();$('audioFiles').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';return importSounds(files)};
+let replaceTarget=null;$('replace').onclick=()=>{replaceTarget=state.selected;$('singleFile').click()};$('singleFile').onchange=e=>{const files=Array.from(e.target.files),index=replaceTarget??state.selected;replaceTarget=null;e.target.value='';return importSounds(files,index)};$('singleFile').addEventListener('cancel',()=>{replaceTarget=null});
+$('dropzone').onclick=()=>$('audioFiles').click();$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('audioFiles').click()}};
+for(const id of ['dropzone']){const d=$(id);d.ondragover=e=>{e.preventDefault();d.classList.add('drop')};d.ondragleave=()=>d.classList.remove('drop');d.ondrop=e=>{e.preventDefault();e.stopPropagation();d.classList.remove('drop');return importSounds(e.dataTransfer.files)}}
+window.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files'))e.preventDefault()});window.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();return importSounds(e.dataTransfer.files)}});
+$('format').onchange=e=>{stopPlayback();state.format=e.target.value;markDirty();render()};
+$('bankName').oninput=markDirty;
+$('masterGain').oninput=e=>{stopPlayback();state.master=Number(e.target.value);markDirty();$('masterValue').textContent=gainLabel(state.master);updateEditor()};
+$('previewVolume').oninput=e=>{state.preview=Number(e.target.value)/100;if(monitor)monitor.gain.setTargetAtTime(state.preview,audioContext.currentTime,.01);$('previewValue').textContent=e.target.value+'%'};
+$('protect').onchange=e=>{stopPlayback();state.protect=e.target.checked;markDirty();render()};
+$('normalize').onclick=()=>normalizeSlots(true);$('normalizeOne').onclick=()=>normalizeSlots(false);
+$('resetGains').onclick=()=>{stopPlayback();for(const s of state.slots)if(s)s.gain=0;state.master=0;$('masterGain').value=0;markDirty();render();status('Individual and bank gains reset.','good')};
+$('lumpName').onchange=e=>editSelected(s=>{const name=e.target.value.trim();requireThat(validName(name)&&!reservedSilenceName(name),'Use 1–8 printable ASCII characters; boundary and silent filler names are reserved.');s.name=name});
+$('gain').oninput=e=>{const s=state.slots[state.selected];if(!s)return;stopPlayback();s.gain=Number(e.target.value);markDirty();$('gainValue').textContent=gainLabel(s.gain);updateEditor();const row=$('slots').children[state.selected];row.querySelector('.slottext span').textContent=clock(audioDuration(s))+' · '+gainLabel(s.gain)};
+for(const [id,prop] of [['fadeIn','fadeIn'],['fadeOut','fadeOut']])$(id).onchange=e=>editSelected(s=>{const v=Number(e.target.value);requireThat(e.target.value!==''&&Number.isFinite(v)&&v>=0&&v<=60000,'Fade must be between 0 and 60,000 ms.');s[prop]=v;s.cache=null});
+function selectedSound(){return state.busy?null:state.slots[state.selected]}
+function selectTimeFields(){
+  const s=selectedSound();if(!s)return false;
+  try{const start=parseClock($('trimStart').value),end=parseClock($('trimEnd').value),dur=audioDuration(s);
+    requireThat(Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&end>=start&&end<=dur+.0005,'Enter an ordered range within the edited timeline.');
+    const a=clamp(Math.round(start*s.rate),0,s.frames),b=clamp(Math.round(end*s.rate),0,s.frames);s.selection=[a,b];ensureVisible(s);updateTimeline();return true
+  }catch(e){status(e.message,'error');return false}
+}
+function rangeFieldsChanged(s){const [a,b]=currentSelection(s);return $('trimStart').value!==clock(a/s.rate)||$('trimEnd').value!==clock(b/s.rate)}
+function changeCut(keep){const s=selectedSound();if(!s)return;if(rangeFieldsChanged(s)&&!selectTimeFields())return;stopPlayback();try{if(applyCut(s,keep)){markDirty();let released=0,packWarning='';try{released=autoCompactSound(s)}catch(e){packWarning=' Memory could not be released yet; the cut is intact. '+(e.message||e)}render();status((keep?'Kept the selected range. Undo and Reset remain available.':'Deleted the selected range and joined the remaining audio. Undo is available.')+(released?' Released '+(released/MiB).toFixed(1)+' MiB of discarded PCM; history is file-backed.':'')+packWarning,packWarning?'warn':'good')}}catch(e){status(e.message,'error')}}
+function undoCut(redo=false){const s=selectedSound();if(!s)return;const item=(redo?s.redo:s.undo).at(-1);if(!item)return;const message=redo?'Redo applied.':'Previous edit restored.';if(resolveSnapshot(s,item)===null)return operation(async()=>{status('Reloading original samples for '+(redo?'Redo':'Undo')+'…');await historyStepBacked(s,redo);markDirty();status(message,'good')});try{stopPlayback();if(historyStep(s,redo)){let warning='';try{autoCompactSound(s)}catch(e){warning=' Automatic memory compaction deferred: '+(e.message||e)}markDirty();render();status(message+warning,warning?'warn':'good')}}catch(e){status(e.message||String(e),'error')}}
+$('applyRange').onclick=selectTimeFields;for(const id of ['trimStart','trimEnd'])$(id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();selectTimeFields()}};
+$('selectAll').onclick=()=>{const s=selectedSound();if(s){s.selection=[0,s.frames];updateTimeline()}};
+$('clearRange').onclick=()=>{const s=selectedSound();if(s){const a=currentSelection(s)[0];s.selection=[a,a];updateTimeline()}};
+$('keepRange').onclick=()=>changeCut(true);$('deleteRange').onclick=()=>changeCut(false);$('undo').onclick=()=>undoCut();$('redo').onclick=()=>undoCut(true);
+$('fitAll').onclick=()=>{const s=selectedSound();if(s)setView(s,0,s.frames)};
+$('fitSelection').onclick=()=>{const s=selectedSound();if(s){const [a,b]=currentSelection(s);if(b>a)setView(s,a,b-a)}};
+function zoomTimeline(factor){const s=selectedSound();if(!s)return;const [a,b]=currentSelection(s),[v0,v1]=s.view,len=v1-v0,focus=clamp((a+b)/2,v0,v1),next=len*factor;setView(s,focus-(focus-v0)*next/len,next)}
+$('zoomIn').onclick=()=>zoomTimeline(.5);$('zoomOut').onclick=()=>zoomTimeline(2);
+$('panLeft').onclick=()=>{const s=selectedSound();if(s){const len=s.view[1]-s.view[0];setView(s,s.view[0]-len*.75,len)}};
+$('panRight').onclick=()=>{const s=selectedSound();if(s){const len=s.view[1]-s.view[0];setView(s,s.view[0]+len*.75,len)}};
+$('pan').oninput=e=>{const s=selectedSound();if(s){const len=s.view[1]-s.view[0];setView(s,(s.frames-len)*Number(e.target.value)/10000,len)}};
+function wavePosition(e,s){const r=$('wave').getBoundingClientRect(),[a,b]=s.view;return clamp(Math.round(a+(clamp((e.clientX-r.left)/r.width,0,1))*(b-a)),0,s.frames)}
+$('wave').addEventListener('pointerdown',e=>{const s=selectedSound();if(!s||e.button!==0||drag)return;e.preventDefault();$('wave').focus({preventScroll:true});const pos=wavePosition(e,s),anchor=e.shiftKey?currentSelection(s)[0]:pos;drag={id:e.pointerId,s,anchor,previous:s.selection.slice()};$('wave').setPointerCapture(e.pointerId);s.selection=selectionRange(s,anchor,pos);updateTimeline()});
+$('wave').addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||selectedSound()!==drag.s)return;drag.s.selection=selectionRange(drag.s,drag.anchor,wavePosition(e,drag.s));updateTimeline()});
+$('wave').addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;if(selectedSound()===d.s){d.s.selection=selectionRange(d.s,d.anchor,wavePosition(e,d.s));updateTimeline()}if($('wave').hasPointerCapture(e.pointerId))$('wave').releasePointerCapture(e.pointerId)});
+function cancelDrag(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;if(selectedSound()===d.s){d.s.selection=d.previous;updateTimeline()}}
+$('wave').addEventListener('pointercancel',cancelDrag);$('wave').addEventListener('lostpointercapture',cancelDrag);
+$('wave').addEventListener('keydown',e=>{const s=selectedSound();if(!s)return;const [a,b]=currentSelection(s);if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();changeCut(false)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const step=Math.max(1,Math.round((s.view[1]-s.view[0])/100)),d=e.key==='ArrowLeft'?-step:step;const target=clamp((e.shiftKey?b:(d<0?a:b))+d,0,s.frames);s.selection=e.shiftKey?selectionRange(s,a,target):[target,target];ensureVisible(s);updateTimeline()}else if(e.key===' '){e.preventDefault();playSound(state.selected,true)}});
+window.addEventListener('keydown',e=>{if(!selectedSound()||!(e.ctrlKey||e.metaKey)||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(e.key.toLowerCase()==='z'){e.preventDefault();undoCut(e.shiftKey)}else if(e.key.toLowerCase()==='y'){e.preventDefault();undoCut(true)}else if(e.key.toLowerCase()==='a'&&e.target===$('wave')){e.preventDefault();$('selectAll').click()}});
+$('compactSource').onclick=()=>{const s=selectedSound();if(!s||!window.confirm('Compact this source? Discard the original source link and cut history? The current output is unchanged, but earlier cuts cannot be undone afterward. Your original file on disk is not changed.'))return;stopPlayback();try{if(compactSound(s)){waveCache=null;markDirty();render();status('Source compacted. Current output preserved; old cut history released.','good')}}catch(e){status(e.message,'error')}};
+$('resetSound').onclick=()=>{const s=selectedSound();if(!s)return;if(resolveSnapshot(s,resetTarget(s))===null)return operation(async()=>{status('Reloading original source…');await resetBacked(s);markDirty();status('Original source and default sound settings restored. Undo is available.','good')});return editSelected(resetEdits)};
+$('play').onclick=()=>playSound(state.selected);$('playSelection').onclick=()=>{const s=selectedSound();if(s&&(!rangeFieldsChanged(s)||selectTimeFields()))playSound(state.selected,true)};$('stop').onclick=stopPlayback;
+$('remove').onclick=()=>{if(!state.slots[state.selected])return;stopPlayback();state.slots[state.selected]=null;markDirty();render();status('Sound removed. This key will contain a valid silent WAV on export.')};
+$('moveUp').onclick=()=>swapSlots(state.selected,state.selected-1);$('moveDown').onclick=()=>swapSlots(state.selected,state.selected+1);
+$('exportWav').onclick=()=>operation(async()=>{const s=state.slots[state.selected],{rate,bits}=profile();download(encodeWav(processSound(s,rate).out,rate,bits),s.name.replace(/[^A-Za-z0-9_-]/g,'_')+'.wav','audio/wav');status('Processed WAV exported.','good')});
+$('validate').onclick=()=>operation(async()=>{status('Validating the generated archive…');const b=exportBank(),count=filledSlots().length;status('PASS — 10 WAVs ('+count+' loaded, '+(SLOT_COUNT-count)+' silent), 2 boundary markers, valid IWAD offsets, PCM profile and exact digital silence. '+b.length.toLocaleString('en-US')+' bytes. In-game playback is not tested here.','good')});
+$('saveRts').onclick=()=>operation(async()=>{status('Building and validating the RTS…');const b=exportBank(),name=bankFilename(),count=filledSlots().length;download(b,name,'application/octet-stream');$('bankName').value=name;state.dirty=false;status('Exported '+name+' — 10 valid WAV entries ('+count+' loaded, '+(SLOT_COUNT-count)+' silent). All key positions preserved. '+b.length.toLocaleString('en-US')+' bytes.','good')});
+window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue=''}});
+if(window.ResizeObserver)new ResizeObserver(drawWave).observe($('wave'));else window.addEventListener('resize',drawWave);
+render();
+</script>
+</body>
+</html>
