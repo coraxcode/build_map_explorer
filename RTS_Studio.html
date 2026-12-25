@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>RTS Studio 2.7 | Remote Ridicule Sound Editor</title>
+<title>RTS Studio 2.8 | Remote Ridicule Sound Editor</title>
 <style>
 :root{--phi:1.618;--bg:#0e1116;--surface:#171c24;--surface2:#1c232e;--line:#303945;--text:#e9edf4;--muted:#a1adbd;--accent:#e3b668;--accent2:#f7d59c;--good:#8bd4aa;--bad:#ff9e9e;--u:8px;--r:13px;--shadow:0 12px 32px #0003;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button,input,select{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text)}button{cursor:pointer;padding:9px 13px;font-weight:650;transition:background .15s,border .15s;white-space:normal}button:hover:not(:disabled){border-color:var(--accent);background:#30313a}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#16120c;border-color:var(--accent)}button.primary:hover:not(:disabled){background:var(--accent2)}button.quiet{background:transparent}button.danger{color:var(--bad)}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0;cursor:pointer}input[type=text],input[type=number],select{padding:9px 10px;width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle}label{font-size:.84rem;color:var(--muted)}output,.numeric{font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.118rem);letter-spacing:-.05em;line-height:1.1}h2{font-size:1.12rem;letter-spacing:-.02em}h3{font-size:.94rem}p,.hint{font-size:.82rem;color:var(--muted);line-height:1.6}.eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:750}.shell{max-width:1510px;margin:auto;padding:21px 21px 34px}.header{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;margin:0 0 21px}.brand{display:flex;gap:13px;align-items:center}.logo{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;color:var(--accent);background:#27251f;border:1px solid #635031}.logo svg{width:31px;height:31px}.actions{display:flex;flex-wrap:wrap;gap:8px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}.project{padding:21px;margin-bottom:13px}.project .spread{flex-wrap:wrap}.project .spread .hint{overflow-wrap:anywhere}.project-top{display:grid;grid-template-columns:1fr minmax(240px,.618fr);gap:21px;align-items:end}.field{display:grid;gap:5px}.field > span:first-child{color:var(--muted);font-size:.82rem}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{color:var(--good);font-size:.82rem;font-weight:700;white-space:nowrap}.progress{height:5px;border-radius:8px;background:#303945;overflow:hidden;margin-top:13px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:13px;align-items:start}.left,.right{display:grid;gap:13px;min-width:0}.cardhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cardbody{padding:18px}.slots{display:grid;gap:6px;padding:10px}.slot{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid transparent;border-radius:9px;background:#11161e;cursor:pointer;min-width:0;text-align:left}.slot:hover{border-color:#536171}.slot.selected{border-color:var(--accent);background:#29271f}.slot.drop{border:2px dashed var(--accent);padding:8px}.key{font-size:.75rem;font-weight:750;letter-spacing:.02em;color:var(--accent);white-space:nowrap}.slottext{min-width:0}.slottext b,.slottext span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slottext b{font-size:.88rem}.slottext span{font-size:.72rem;color:var(--muted);margin-top:2px}.slot button{padding:4px;width:34px;height:35px;display:grid;place-items:center}.slot-actions{display:flex;gap:4px}.slot-actions button{flex:none}.transport-options{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}.transport-time{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}.transport-time.active{color:var(--text)}.transport-time.paused{color:var(--accent2)}.empty{color:#8490a0;font-weight:500!important}.dropzone{margin:0 10px 10px;padding:13px;border:1px dashed #536171;border-radius:9px;text-align:center;cursor:pointer}.dropzone:hover,.dropzone.drop{border-color:var(--accent);background:#29271f}.editor-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:13px;margin-bottom:13px}.wave{position:relative;height:194px;border:1px solid var(--line);border-radius:9px;background:#10151d;overflow:hidden}.wave canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none}.wave canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.wave-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}.wave-tools button{padding:7px 10px;font-size:.8rem}.wave-tools .spacer{flex:1}.selection-panel{background:#10151d;border:1px solid var(--line);border-radius:9px;padding:10px;display:grid;gap:9px;margin:0 0 13px}.selection-panel .field{min-width:0}.selection-panel input{font-variant-numeric:tabular-nums}.select-info{color:var(--accent2);font-size:.8rem;font-variant-numeric:tabular-nums}.navigation{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:4px 0}.navigation input{margin:0}.navigation button{padding:5px 10px}.timeline span{font-variant-numeric:tabular-nums;white-space:nowrap}.timeline .middle{color:var(--accent);text-align:center}.wave-hint{margin-bottom:8px}.small{font-size:.76rem}.memory-bar{margin-top:8px;font-size:.75rem;color:var(--muted)}.timeline{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:7px 0 13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}.metergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.metric{background:#10151d;border-radius:9px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:.73rem}.metric strong{display:block;font-size:clamp(.88rem,2vw,1.15rem);font-variant-numeric:tabular-nums;white-space:nowrap}.separator{height:1px;background:var(--line);margin:16px 0}.section{display:grid;gap:10px}.rowbuttons{display:flex;gap:7px;flex-wrap:wrap}.status{border-radius:9px;padding:11px 13px;border:1px solid var(--line);background:#151b24;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}.top-status{position:sticky;top:8px;z-index:9;margin-bottom:13px;box-shadow:0 4px 16px #0005;overflow-wrap:anywhere}.status.good{color:var(--good);border-color:#355947}.status.error{color:var(--bad);border-color:#764343}.status.warn{color:var(--accent2);border-color:#675333}.checkbox{display:flex;align-items:center;gap:7px;color:var(--text)}.footer{margin-top:13px;display:grid;gap:13px}.footer details{padding:13px 18px}.footer summary{cursor:pointer;font-size:.88rem;font-weight:650}.footer details p,.footer details ul{font-size:.82rem;line-height:1.65;color:var(--muted)}.footer details p{margin:8px 0}.footer details a{color:var(--accent2)}.footer details li{margin-bottom:4px}.mono{font-family:ui-monospace,Consolas,monospace}.hidden{display:none!important}.busy{cursor:progress}.badge{font-size:.72rem;color:var(--good);border:1px solid #355947;border-radius:99px;padding:4px 9px;white-space:nowrap}.badge.warn{color:var(--accent);border-color:#675333}
@@ -12,6 +12,46 @@
 @media(max-width:830px){.workspace{grid-template-columns:1fr}.project-top{grid-template-columns:1fr}.left{order:1}.right{order:2}.shell{padding:13px}.slot{grid-template-columns:66px minmax(0,1fr) auto}.header{align-items:flex-start}}
 @media(max-width:460px){.controls,.editor-top{grid-template-columns:1fr}.project,.cardbody{padding:13px}.header .actions{width:100%}.header .actions button{flex:1}.metergrid{gap:5px}.metric{padding:7px}.rowbuttons button{flex:1}.wave{height:150px}.wave-tools button{flex:1}.wave-tools .spacer{display:none}.selection-panel .controls{grid-template-columns:1fr 1fr}.selection-panel .rowbuttons button{flex:1 1 44%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Touch targets, narrow layouts and safe navigation. Desktop keeps the 1:1.618 grid. */
+.wave canvas{touch-action:pan-y pinch-zoom;-webkit-user-select:none}
+.field,.navigation input{min-width:0}
+.mobile-jump{display:none}
+.prepared{margin-bottom:13px;padding:13px;scroll-margin-top:12px}
+.prepared p{overflow-wrap:anywhere}
+.prepared[hidden],.prepared button[hidden]{display:none!important}
+@media(max-width:830px),(pointer:coarse){
+  button{min-height:44px;touch-action:manipulation}
+  .slot button{width:44px;height:44px}
+  input[type=range]{min-height:44px}
+  input[type=text],input[type=number],select{font-size:16px;min-height:44px}
+  .checkbox{min-height:44px}
+  .checkbox input{width:20px;height:20px;flex:none}
+  .metric strong{white-space:normal;overflow-wrap:anywhere}
+  .mobile-jump{display:inline-flex;align-items:center;min-height:44px;color:var(--accent2);font-size:.82rem;padding:0 6px}
+  .top-status{top:0;max-height:5rem;overflow-y:auto}
+  #soundEditor,#soundSlots,.prepared{scroll-margin-top:5.5rem}
+  .timeline{gap:4px;font-size:.7rem}
+  .timeline span{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:460px){
+  .cardhead{padding:12px}
+  .selection-panel .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .metergrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:first-child{grid-column:1/-1}
+  .navigation{grid-template-columns:auto minmax(0,1fr) auto}
+  .header .actions button{flex:1 1 85px}
+  .rowbuttons button{max-width:100%}
+  .spread{flex-wrap:wrap}
+  .logo{flex:none}
+}
+@media(max-height:460px) and (orientation:landscape){.top-status{position:static}#soundEditor,#soundSlots,.prepared{scroll-margin-top:12px}}
+@media(max-width:360px){
+  .slot{grid-template-columns:54px minmax(0,1fr) auto;gap:5px;padding:6px}
+  .slots{padding:6px}
+  .key{font-size:.68rem}
+  .selection-panel{padding:8px}
+  .selection-panel .controls{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -24,17 +64,22 @@
 <input id="audioFiles" type="file" accept="audio/*,.wav,.mp3,.voc" multiple hidden>
 <input id="singleFile" type="file" accept="audio/*,.wav,.mp3,.voc" hidden>
 <section class="card project" aria-label="Sound bank">
-  <div class="project-top"><div class="field"><label for="bankName">Bank filename</label><input type="text" id="bankName" value="custom.rts" maxlength="120" spellcheck="false"></div>
+  <div class="project-top"><div class="field"><label for="bankName">Bank filename</label><input type="text" id="bankName" autocapitalize="off" autocorrect="off" autocomplete="off" value="custom.rts" maxlength="120" spellcheck="false"></div>
   <div class="field"><label for="format">Export audio format</label><select id="format"><option value="44100:16">44,100 Hz · 16-bit mono — standard</option><option value="22050:16">22,050 Hz · 16-bit mono</option><option value="22050:8">22,050 Hz · 8-bit mono — legacy</option><option value="11025:8">11,025 Hz · 8-bit mono — compact</option></select></div></div>
   <div class="spread" style="margin-top:13px"><span id="count" class="count">0 / 10 loaded</span><span class="hint" id="bankInfo">IWAD · No sounds loaded</span></div>
   <div class="progress" aria-hidden="true"><i id="progress"></i></div><div id="memoryInfo" class="memory-bar">Source memory: 0 MiB</div>
   <div id="matchStatus" class="match-status" role="status" aria-live="polite">Normalization: add audio to get started.</div>
 </section>
 <div id="topStatus" class="status top-status" role="status" aria-live="polite">Open an RTS or add one to ten audio files.</div>
+<section class="card prepared section" id="preparedPanel" hidden aria-label="Prepared export">
+  <h2>File ready to save</h2><p id="preparedInfo" role="status"></p><p id="preparedFeedback" class="small" role="status"></p>
+  <div class="rowbuttons"><button class="primary" id="savePrepared">Save file</button><button id="sharePrepared" hidden>Share file</button><button id="discardPrepared" class="quiet">Discard file</button></div>
+  <p>Save or share the prepared file with your device. The bank stays in the editor.</p>
+</section>
 <main class="workspace">
   <div class="left">
-    <section class="card">
-      <div class="cardhead"><h2>Sound slots</h2><button id="importAudio">Add audio</button></div>
+    <section class="card" id="soundSlots">
+      <div class="cardhead"><h2>Sound slots</h2><a class="mobile-jump" href="#soundEditor">Go to editor ↓</a><button id="importAudio">Add audio</button></div>
       <div id="slots" class="slots" aria-label="Ten sound slots"></div><p id="mappingInfo" class="hint" style="padding:0 13px 10px">Add at least one sound. Empty slots export as silent WAVs; key positions stay fixed.</p>
       <div id="dropzone" class="dropzone" role="button" tabindex="0"><b>Drop audio or an RTS file here</b><p>WAV, MP3, VOC · up to ten sounds</p></div>
     </section>
@@ -45,7 +90,7 @@
         <div class="spread"><label for="previewVolume">Preview volume (speakers only)</label><output id="previewValue">80%</output></div>
         <input id="previewVolume" type="range" min="0" max="100" value="80">
         <div class="separator" style="margin:3px 0"></div>
-        <div class="controls"><div class="field"><label for="normMode">Match loudness using</label><select id="normMode"><option value="rms">RMS level (average)</option><option value="peak">Peak level</option></select></div><div class="field"><label for="target">Target level (dBFS)</label><input id="target" type="number" min="-40" max="-1" step=".5" value="-10"></div></div>
+        <div class="controls"><div class="field"><label for="normMode">Match loudness using</label><select id="normMode"><option value="rms">RMS level (average)</option><option value="peak">Peak level</option></select></div><div class="field"><label for="target">Target level (dBFS)</label><input id="target" inputmode="text" type="number" min="-40" max="-1" step=".5" value="-10"></div></div>
         <div class="rowbuttons"><button class="primary" id="normalize">Match all sounds</button><button id="resetGains">Reset all gains</button></div>
         <label class="checkbox"><input id="protect" type="checkbox" checked> Prevent clipping automatically</label>
         <p>Matching adjusts individual gains without changing the original audio. Peak protection may reduce a sound below the requested average level.</p>
@@ -53,19 +98,19 @@
     </section>
   </div>
   <div class="right">
-    <section class="card">
-      <div class="cardhead"><div><div class="eyebrow" id="selectedKey">ALT + F1</div><h2>Sound editor</h2></div><div class="inline"><button id="moveUp" aria-label="Move selected sound up" title="Move up">↑</button><button id="moveDown" aria-label="Move selected sound down" title="Move down">↓</button><button id="replace">Load / replace</button></div></div>
+    <section class="card" id="soundEditor">
+      <div class="cardhead"><a class="mobile-jump" href="#soundSlots">↑ Sound slots</a><div><div class="eyebrow" id="selectedKey">ALT + F1</div><h2>Sound editor</h2></div><div class="inline"><button id="moveUp" aria-label="Move selected sound up" title="Move up">↑</button><button id="moveDown" aria-label="Move selected sound down" title="Move down">↓</button><button id="replace">Load / replace</button></div></div>
       <div class="cardbody">
-        <div class="editor-top"><div class="field"><label for="lumpName">Lump name (up to 8 ASCII characters)</label><input id="lumpName" type="text" maxlength="8" spellcheck="false" value="RTS1"></div><span id="sourceFormat" class="hint">No audio loaded</span></div>
+        <div class="editor-top"><div class="field"><label for="lumpName">Lump name (up to 8 ASCII characters)</label><input id="lumpName" autocapitalize="off" autocorrect="off" autocomplete="off" type="text" maxlength="8" spellcheck="false" value="RTS1"></div><span id="sourceFormat" class="hint">No audio loaded</span></div>
         <div class="wave-tools"><button id="zoomOut" title="Zoom out">− Zoom</button><button id="zoomIn" title="Zoom in">+ Zoom</button><button id="fitSelection">Fit selection</button><button id="fitAll">Fit all</button><span class="spacer"></span><button id="undo" title="Undo last cut (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo last cut (Ctrl+Y)">↷ Redo</button></div>
         <div class="wave"><canvas id="wave" tabindex="0" aria-label="Audio waveform. Drag to select audio; use arrow keys to move the cursor, Shift plus arrows to extend selection, Delete to delete selection." aria-describedby="waveHelp"></canvas></div>
         <div class="timeline"><span id="timeStart">00:00.000</span><span class="middle" id="timeMiddle"></span><span id="timeEnd">00:00.000</span></div>
         <div class="navigation"><button id="panLeft" aria-label="Scroll timeline left">◀</button><input id="pan" type="range" min="0" max="10000" step="1" value="0" aria-label="Timeline scroll position"><button id="panRight" aria-label="Scroll timeline right">▶</button></div>
         <div class="transport-options"><label class="checkbox" title="Keep the playback position in view while playing or paused"><input id="followPlayhead" type="checkbox" checked autocomplete="off"> Follow playhead</label><span id="transportTime" class="transport-time" aria-live="off">Stopped</span></div>
-        <p class="wave-hint" id="waveHelp">Click to play from the gold cursor, or drag to mark a range. Play stops at the end of a marked range. Shift-click extends the range; use Set range for exact times.</p>
+        <p class="wave-hint" id="waveHelp">Tap or click to place the gold cursor. Drag horizontally to select a range; swipe vertically to scroll on touchscreens. Play stops at the end of a marked range. Use Set range for exact times.</p>
         <div class="selection-panel">
           <div class="spread"><h3>Selection</h3><output id="selectionInfo" class="select-info">No selection</output></div>
-          <div class="controls"><div class="field"><label for="trimStart">Start (mm:ss.ms)</label><input type="text" id="trimStart" inputmode="text" value="00:00.000" spellcheck="false"></div><div class="field"><label for="trimEnd">End (mm:ss.ms)</label><input type="text" id="trimEnd" inputmode="text" value="00:00.000" spellcheck="false"></div></div>
+          <div class="controls"><div class="field"><label for="trimStart">Start (mm:ss.ms)</label><input type="text" id="trimStart" autocapitalize="off" autocorrect="off" autocomplete="off" inputmode="text" value="00:00.000" spellcheck="false"></div><div class="field"><label for="trimEnd">End (mm:ss.ms)</label><input type="text" id="trimEnd" autocapitalize="off" autocorrect="off" autocomplete="off" inputmode="text" value="00:00.000" spellcheck="false"></div></div>
           <div class="rowbuttons"><button id="applyRange">Set range</button><button id="selectAll">Select all</button><button id="playSelection">Preview selection</button></div>
           <div class="rowbuttons"><button id="keepRange" class="primary">Keep selection</button><button id="deleteRange" class="danger">Delete selection</button><button id="clearRange">Clear selection</button></div>
           <p class="small" id="editInfo">Cuts are non-destructive. Undo and redo preserve the original audio.</p>
@@ -73,7 +118,7 @@
         <div class="rowbuttons"><button class="primary" id="play" title="Play the selected range or start at the gold cursor">▶ Play</button><button id="pause" title="Pause playback; use Play to resume">Ⅱ Pause</button><button id="stop">■ Stop</button><button id="exportWav">Extract WAV</button><button id="remove" class="danger">Remove sound</button></div>
         <div class="metergrid"><div class="metric"><span>Output duration</span><strong id="duration">—</strong></div><div class="metric"><span>Peak</span><strong id="peak">—</strong></div><div class="metric"><span>RMS</span><strong id="rms">—</strong></div></div>
         <div class="section"><div class="spread"><label for="gain">Sound gain</label><output id="gainValue">0.0 dB</output></div><input id="gain" type="range" min="-60" max="60" step=".1" value="0">
-        <div class="controls"><div class="field"><label for="fadeIn">Fade in (ms)</label><input type="number" id="fadeIn" min="0" max="60000" step="10" value="0" aria-describedby="fadeHelp"></div><div class="field"><label for="fadeOut">Fade out (ms)</label><input type="number" id="fadeOut" min="0" max="60000" step="10" value="0" aria-describedby="fadeHelp"></div></div>
+        <div class="controls"><div class="field"><label for="fadeIn">Fade in (ms)</label><input type="number" id="fadeIn" inputmode="decimal" min="0" max="60000" step="10" value="0" aria-describedby="fadeHelp"></div><div class="field"><label for="fadeOut">Fade out (ms)</label><input type="number" id="fadeOut" inputmode="decimal" min="0" max="60000" step="10" value="0" aria-describedby="fadeHelp"></div></div>
         <p class="small" id="fadeHelp">1,000 ms = 1 second. Fades apply to the start and end of the edited sound; the blue guide shows the fade envelope. To fade a selected excerpt, use Keep selection first.</p>
         <div class="rowbuttons"><button id="normalizeOne">Match this sound</button><button id="resetSound">Reset sound edits</button><button id="compactSource" title="Release audio outside the edited timeline">Compact source…</button></div>
         <p id="soundHint">Load a sound to preview and edit it. This empty key will export as digital silence.</p></div>
@@ -84,17 +129,27 @@
 </main>
 <footer class="footer">
 <details class="card"><summary>Using your RTS in multiplayer</summary><p>Put the exported .rts file into the game directory, select it in the game's setup/configuration or use the source port's RTS option where supported. Back up the original bank before replacing it. Use the same RTS bank on every player's machine: the multiplayer message identifies the sound slot, not the audio data itself. The export always contains ten valid sound entries, so Alt+F1 through Alt+F10 retain their positions. Empty slots use 400 ms of digital silence instead of missing lumps; they contain no audible signal. A silent taunt may still trigger the game’s normal RTS cooldown.</p><p>44,100 Hz / 16-bit mono matches both supplied reference banks. For older sound drivers, try the 22,050 Hz / 8-bit mono legacy profile. Actual game playback depends on the engine version, sound configuration and installed bank.</p></details>
-<details class="card"><summary>Supported formats and limitations</summary><ul><li>WAV: uncompressed PCM (8/16/24/32-bit), IEEE float and standard extensible PCM; other formats depend on the browser decoder. MP3: decoded by the browser. Stereo inputs are mixed to mono.</li><li>VOC: common uncompressed 8/16-bit Creative Voice blocks, continuation, silence and extended format; compressed, repeating or unsupported blocks are rejected.</li><li>All export formats contain uncompressed PCM, never MP3 data. All processing takes place in memory on this device, without network access or dependencies.</li><li>RMS is an approximate loudness measure, not a psychoacoustic LUFS measurement. Clipping is prevented by reducing gain when enabled. Automatic silent fillers are generated only during export, ignored by normalization, and restored as empty slots when reopened. Earlier short RTS banks can still be opened and repaired by exporting again.</li><li>Files are not saved automatically. Export the bank before closing the page. Sources may be up to 120 minutes and 768 MiB per file. The 768 MiB decoded-memory budget is maintained by automatically releasing discarded PCM after substantial file-backed cuts. Undo and Reset reload original samples from the local source file when necessary. Keep source files accessible during editing. The editor limits each rendered excerpt to 128 MiB of float samples (about 12m 40s at 44.1 kHz) and the complete PCM RTS to 256 MiB. Use the selection tools to cut long tracks first. Compact source explicitly discards the original-file link and edit history if needed. If memory or file access prevents a reload, the current audio and undo history remain unchanged.</li></ul><p>Format references: <a href="https://moddingwiki.shikadi.net/wiki/RTS_Format" target="_blank" rel="noopener">RTS format</a> · <a href="https://github.com/videogamepreservation/dukenukem3d/blob/master/source/GAME.C" target="_blank" rel="noopener">Duke3D game source</a>. Links are optional; the editor works offline.</p></details>
+<details class="card"><summary>Supported formats and limitations</summary><ul><li>WAV: uncompressed PCM (8/16/24/32-bit), IEEE float and standard extensible PCM; other formats depend on the browser decoder. MP3: decoded by the browser. Stereo inputs are mixed to mono.</li><li>VOC: common uncompressed 8/16-bit Creative Voice blocks, continuation, silence and extended format; compressed, repeating or unsupported blocks are rejected.</li><li>All export formats contain uncompressed PCM, never MP3 data. All processing takes place in memory on this device, without network access or dependencies.</li><li>RMS is an approximate loudness measure, not a psychoacoustic LUFS measurement. Clipping is prevented by reducing gain when enabled. Automatic silent fillers are generated only during export, ignored by normalization, and restored as empty slots when reopened. Earlier short RTS banks can still be opened and repaired by exporting again.</li><li>Files are not saved automatically. Export the bank before closing the page. Sources may be up to 120 minutes, subject to the device memory limits. <span id="memoryLimits"></span> Discarded PCM is automatically released after substantial file-backed cuts. Undo and Reset reload original samples from the local source file when necessary. Keep source files accessible during editing. The editor bounds rendered excerpts and complete PCM banks. Mobile limits are conservative to reduce memory pressure; browser decoders may still require temporary memory. Use the selection tools to cut long tracks first. Compact source explicitly discards the original-file link and edit history if needed. If memory or file access prevents a reload, the current audio and undo history remain unchanged.</li></ul><p>Format references: <a href="https://moddingwiki.shikadi.net/wiki/RTS_Format" target="_blank" rel="noopener">RTS format</a> · <a href="https://github.com/videogamepreservation/dukenukem3d/blob/master/source/GAME.C" target="_blank" rel="noopener">Duke3D game source</a>. Links are optional; the editor works offline.</p></details>
 </footer>
 </div>
 <script>
 'use strict';
 /* RTS Studio — format codecs, audio processing, and UI are separated below.
    Bytes stay local. No external code, assets, or network requests. */
-const MiB=1024*1024, MAX_SECONDS=7200, MAX_FILE=768*MiB, MAX_SOURCE_BYTES=768*MiB, MAX_RENDER_BYTES=128*MiB, MAX_BANK_BYTES=256*MiB, SLOT_COUNT=10, MAX_HISTORY=100, MAX_SEGMENTS=4096, AUTO_COMPACT_BYTES=8*MiB, MAX_TRANSIENT_SOURCE_BYTES=MAX_SOURCE_BYTES+256*MiB, MAX_CODEC_CHUNKS=10000, MAX_HISTORY_RANGES=32768, MAX_PENDING_DOWNLOAD_BYTES=512*MiB, MAX_PENDING_DOWNLOADS=128;
+const MiB=1024*1024, MAX_SECONDS=7200;
+function devicePolicy(n=typeof navigator==='object'?navigator:{}) {
+  const mobile=!!(n.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(n.userAgent||'')||(n.platform==='MacIntel'&&n.maxTouchPoints>1));
+  // Values are MiB ceilings, not promises of available RAM. Do not infer RAM from viewport size.
+  if(!mobile)return {mobile,file:768,source:768,render:128,bank:256,transient:256,downloads:512,count:128};
+  const mem=Number(n.deviceMemory);
+  if(mem>0&&mem<=2)return {mobile,file:192,source:128,render:24,bank:48,transient:32,downloads:64,count:8};
+  if(mem>=8)return {mobile,file:512,source:384,render:64,bank:128,transient:96,downloads:192,count:32};
+  return {mobile,file:384,source:256,render:48,bank:96,transient:64,downloads:128,count:16};
+}
+const DEVICE=devicePolicy(), MAX_FILE=DEVICE.file*MiB, MAX_SOURCE_BYTES=DEVICE.source*MiB, MAX_RENDER_BYTES=DEVICE.render*MiB, MAX_BANK_BYTES=DEVICE.bank*MiB, SLOT_COUNT=10, MAX_HISTORY=100, MAX_SEGMENTS=4096, AUTO_COMPACT_BYTES=8*MiB, MAX_TRANSIENT_SOURCE_BYTES=MAX_SOURCE_BYTES+DEVICE.transient*MiB, MAX_CODEC_CHUNKS=10000, MAX_HISTORY_RANGES=32768, MAX_PENDING_DOWNLOAD_BYTES=DEVICE.downloads*MiB, MAX_PENDING_DOWNLOADS=DEVICE.count;
 function checkSource(frames,rate,budget=MAX_SOURCE_BYTES){
   requireThat(Number.isSafeInteger(frames)&&frames>0&&Number.isInteger(rate)&&rate>=1000&&rate<=384000&&frames/rate<=MAX_SECONDS,'Audio must be nonempty and at most 120 minutes.');
-  requireThat(frames*4<=Math.min(budget,MAX_SOURCE_BYTES),'Decoded audio exceeds the 768 MiB source memory budget. Keep shorter selections in long sources, compact or remove other sources, or import a shorter file.');
+  requireThat(frames*4<=Math.min(budget,MAX_SOURCE_BYTES),'Decoded audio exceeds the '+DEVICE.source+' MiB source memory budget. Keep shorter selections in loaded sources, compact or remove other sources, or import a shorter file. For very long audio on a mobile device, use a lower source sample rate or the desktop editor.');
 }
 const sourceBytes=slots=>slots.reduce((n,s)=>n+(s?s.samples.byteLength:0),0);
 /* Replacements keep the previous clip until decoding succeeds. Allow only a bounded
@@ -103,6 +158,7 @@ function transactionBudget(replacedBytes=0){
   const current=sourceBytes(state.slots);
   return Math.max(0,Math.min(MAX_SOURCE_BYTES-current+replacedBytes,MAX_TRANSIENT_SOURCE_BYTES-current));
 }
+const SYNC_PROCESS_COST=DEVICE.mobile?750000:3000000;
 const START='REMOSTRT', END='REMOSTOP', SILENCE_MS=400;
 const PCM_PROFILES=new Set(['44100:16','22050:16','22050:8','11025:8']);
 const $=id=>document.getElementById(id);
@@ -124,7 +180,7 @@ async function runSliced(iterator,job=null){
     for(;;){
       requireThat(!job?.cancelled,'Operation cancelled.');
       const r=iterator.next();if(r.done)return r.value;
-      if(performance.now()-slice>=10){await yieldTask();slice=performance.now()}
+      if(performance.now()-slice>=(DEVICE.mobile?6:10)){await yieldTask();slice=performance.now()}
     }
   }finally{if(job&&job.iterator===iterator)job.iterator=null;iterator.return()}
 }
@@ -259,7 +315,7 @@ function* parseVocSteps(input,budget=MAX_SOURCE_BYTES){
     const outRate=outputRate||rate,out=Math.max(1,Math.round(frames*outRate/rate));
     requireThat(total+frames/rate<=MAX_SECONDS,'VOC exceeds 120 minutes.');
     requireThat((rawFrames+frames)*4<=cap&&(outputFrames+out)*4<=cap,'VOC exceeds the source memory budget.');
-    requireThat((rawFrames+frames+outputFrames+out)*4<=cap+128*MiB,'VOC exceeds the temporary working memory budget.');
+    requireThat((rawFrames+frames+outputFrames+out)*4<=cap+Math.min(128,DEVICE.transient)*MiB,'VOC exceeds the temporary working memory budget.');
     outputRate=outRate;rawFrames+=frames;outputFrames+=out;total+=frames/rate;return true;
   }
   function* decodeBlock(start,len,f){
@@ -285,7 +341,14 @@ function* parseVocSteps(input,budget=MAX_SOURCE_BYTES){
 }
 function parseVoc(input,budget=MAX_SOURCE_BYTES){return runSteps(parseVocSteps(input,budget))}
 let audioContext=null;
-function context(){const C=window.AudioContext||window.webkitAudioContext;requireThat(C,'Web Audio is unavailable in this browser.');return audioContext||(audioContext=new C())}
+function context(){
+  const C=window.AudioContext||window.webkitAudioContext;requireThat(C,'Web Audio is unavailable in this browser.');
+  if(!audioContext||audioContext.state==='closed'){
+    const ctx=audioContext=new C();
+    ctx.addEventListener?.('statechange',()=>{if(audioContext===ctx&&['suspended','interrupted','closed'].includes(ctx.state)&&transport?.phase==='playing')pauseForInterruption('Audio interrupted. Tap Play to resume.')});
+  }
+  return audioContext;
+}
 async function decodeAudio(input,budget=MAX_SOURCE_BYTES){
   const b=bytesOf(input);requireThat(b.length>0&&b.length<=MAX_FILE,'Empty or oversized audio file.');
   if(getText(b,0,19)==='Creative Voice File')return runSliced(parseVocSteps(b,budget));
@@ -321,7 +384,7 @@ async function readSlice(file,start,end){
   requireThat(b.length===end-start,'File changed or was truncated during reading.');return b;
 }
 async function decodeFile(file,budget){
-  requireThat(file&&file.size>0&&file.size<=MAX_FILE,'File must be nonempty and no larger than 768 MiB.');
+  requireThat(file&&file.size>0&&file.size<=MAX_FILE,'File must be nonempty and no larger than '+DEVICE.file+' MiB.');
   const first=await readSlice(file,0,Math.min(file.size,20)),wav=getText(first,0,4)==='RIFF'&&getText(first,8,4)==='WAVE',voc=getText(first,0,19)==='Creative Voice File';
   if(!wav&&!voc)await preflightCompressed(file,budget);
   if(file.size<=4*MiB||!wav)return decodeAudio(await readFile(file),budget);
@@ -361,7 +424,7 @@ function* resampleSteps(a,from,to){
     return kernel;
   });
   for(let i=0;i<n;i++){
-    if(i&&!(i&8191))yield;
+    if(i&&!(i&(DEVICE.mobile?2047:8191)))yield;
     const loc=i*numerator,center=Math.floor(loc/denominator),phase=Math.round((loc%denominator)*phaseCount/denominator),kernel=kernels[phase];
     const offset=center-radius+1,first=Math.max(0,-offset),last=Math.min(taps,a.length-offset);let sum=0,wSum=0;
     for(let k=first;k<last;k++){const w=kernel[k];sum+=a[offset+k]*w;wSum+=w}
@@ -628,7 +691,7 @@ function estimateBankSize(){
   let total=12+(SLOT_COUNT+2)*16;
   // Preflight real and silent payloads before rendering any large clip.
   for(let i=0;i<SLOT_COUNT;i++){const s=state.slots[i];try{const n=s?limitFrames(s,rate):silenceFrames(rate),size=n*bits/8;total+=44+size+(size&1)}catch(e){throw new Error('Slot '+(i+1)+': '+e.message)}}
-  requireThat(total<=MAX_BANK_BYTES,'The PCM bank exceeds 256 MiB. Shorten the clips or choose a compact profile.');return total;
+  requireThat(total<=MAX_BANK_BYTES,'The PCM bank exceeds '+DEVICE.bank+' MiB. Shorten the clips or choose a compact profile.');return total;
 }
 function* exportBankSteps(){
   const total=estimateBankSize(),{rate,bits}=profile();
@@ -681,25 +744,37 @@ function transportFrame(t){
 }
 function stopPlayback(refreshMeter=true){
   ++playToken;cancelPlaybackFrame();releasePlaybackNodes();
-  const previous=transport;if(previous){cancelWork(previous.job);previous.buffer=null}transport=null;
+  const previous=transport;if(previous){previous.cancelResume?.();cancelWork(previous.job);previous.buffer=null}transport=null;
   updatePlayButtons();drawWave();if(previous&&refreshMeter&&!state.busy)updateMeter(state.slots[state.selected]);
 }
 function playbackFailed(t,token,e){
   if(!activeTransport(t)||token!==playToken)return;
   stopPlayback();status('Preview failed: '+(e.message||String(e)),'error');
 }
+function resumeForPreview(ctx,t){
+  // Invoke resume directly from the user's gesture, before yielding or rendering PCM.
+  return new Promise((resolve,reject)=>{
+    let settled=false,timer,owner=t;t=null;
+    const finish=(error)=>{if(settled)return;settled=true;clearTimeout(timer);if(owner)owner.cancelResume=null;owner=null;error?reject(error):resolve()};
+    owner.cancelResume=()=>finish();
+    timer=setTimeout(()=>finish(new Error('Audio output is unavailable. Tap Play again after returning to the app.')),8000);
+    try{Promise.resolve(ctx.resume()).then(()=>finish(),finish)}catch(e){finish(e)}
+  });
+}
 async function startTransport(t){
   const token=++playToken;
   try{
-    updatePlayButtons();drawWave();
-    const ctx=context();await ctx.resume();
+    const ctx=context();updatePlayButtons();drawWave();
+    await resumeForPreview(ctx,t);
     if(!activeTransport(t)||token!==playToken)return;
+    requireThat(!ctx.state||ctx.state==='running','Audio output is interrupted. Tap Play to retry.');
     if(!t.buffer){
       const {rate,bits}=profile();cancelMeter();$('soundHint').textContent='Preparing preview…';const job={cancelled:false,iterator:null};t.job=job;
       const rendered=await runSliced(previewSteps(t.sound,rate,bits,t.start,t.end),job);
       t.job=null;if(!activeTransport(t)||token!==playToken)return;
       const buffer=ctx.createBuffer(1,rendered.length,rate);buffer.copyToChannel(rendered,0);t.buffer=buffer;
     }
+    requireThat(!ctx.state||ctx.state==='running','Audio output was interrupted. Tap Play to retry.');
     if(t.position>=t.buffer.length){stopPlayback();return}
     const node=ctx.createBufferSource();player=node;node.buffer=t.buffer;
     monitor=ctx.createGain();monitor.gain.value=state.preview;node.connect(monitor);monitor.connect(ctx.destination);
@@ -724,6 +799,13 @@ function togglePause(i=state.selected){
   ++playToken;cancelPlaybackFrame();t.position=position;t.phase='paused';releasePlaybackNodes();
   // Keep the edit selection intact. The paused playhead is a separate gold overlay.
   updatePlayButtons();drawWave();
+}
+function pauseForInterruption(message){
+  if(!activeTransport())return;
+  if(transport.phase==='playing')togglePause(transport.slot);
+  else if(transport.phase!=='paused')stopPlayback();
+  else return;
+  status(message,'warn');
 }
 async function playSound(i,selection=false){
   if(state.busy||!state.slots[i])return;
@@ -774,7 +856,7 @@ function updatePlayButtons(){
   });
 }
 function status(message,kind=''){for(const id of ['status','topStatus']){const el=$(id);if(!el)continue;el.textContent=message;el.className='status'+(id==='topStatus'?' top-status':'')+(kind?' '+kind:'')}if(kind==='error')console.warn('[RTS Studio]',message)}
-function markDirty(){state.dirty=true}
+function markDirty(){state.dirty=true;clearPreparedDownload()}
 function selectSlot(i){state.selected=clamp(i,0,9);render()}
 function changeSelection(i){stopPlayback(false);cancelMeter();selectSlot(i)}
 function setBusy(b){state.busy=b;document.body.classList.toggle('busy',b);render()}
@@ -787,16 +869,57 @@ function releaseDownload(url){
 function assertDownloadCapacity(bytes){
   requireThat(pendingDownloads.size<MAX_PENDING_DOWNLOADS&&pendingDownloadBytes+bytes<=MAX_PENDING_DOWNLOAD_BYTES,'Recent downloads are still being retained by the browser. Wait a few seconds and try again; the current bank is unchanged.');
 }
-function download(bytes,name,type){
-  assertDownloadCapacity(bytes.byteLength);
-  const url=URL.createObjectURL(new Blob([bytes],{type}));let a=null,clicked=false,entry={bytes:bytes.byteLength,timer:null};
+function downloadBlob(blob,name){
+  assertDownloadCapacity(blob.size);
+  const url=URL.createObjectURL(blob);let a=null,clicked=false,entry={bytes:blob.size,timer:null};
   pendingDownloads.set(url,entry);pendingDownloadBytes+=entry.bytes;
   try{a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();clicked=true}
   finally{try{if(a)a.remove()}finally{if(clicked){try{entry.timer=setTimeout(()=>releaseDownload(url),30000)}catch(e){releaseDownload(url);throw e}}else releaseDownload(url)}}
 }
+function download(bytes,name,type){downloadBlob(new Blob([bytes],{type}),name)}
+let preparedDownload=null, sharingPrepared=false;
+function refreshPrepared(){
+  const item=preparedDownload; $('preparedPanel').hidden=!item;
+  if(!item)return;
+  $('preparedInfo').textContent=item.name+' · '+(item.blob.size/MiB).toFixed(2)+' MiB';
+  $('sharePrepared').hidden=!item.shareable;
+  $('savePrepared').disabled=$('discardPrepared').disabled=state.busy;
+  $('sharePrepared').disabled=state.busy||sharingPrepared;
+}
+function clearPreparedDownload(){if(preparedDownload){preparedDownload=null;refreshPrepared()}}
+function stageDownload(bytes,name,type,kind,count=0){
+  const blob=new Blob([bytes],{type});
+  let shareable=false;try{shareable=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[new File([blob],name,{type})]})}catch{}
+  preparedDownload={blob,name,kind,count,shareable};$('preparedFeedback').textContent='';refreshPrepared();
+  status('File validated and ready. Tap Save file or Share file to finish exporting.','good');
+  try{$('preparedPanel').scrollIntoView({block:'start'})}catch{}
+}
+function finishPrepared(item){
+  if(preparedDownload!==item)return;
+  if(item.kind==='rts'){$('bankName').value=item.name;state.dirty=false}
+  clearPreparedDownload();
+  status('Export requested for '+item.name+'. Check your device to confirm the file was saved.','good');
+}
+$('savePrepared').onclick=()=>{
+  const item=preparedDownload;if(!item||state.busy)return;
+  try{
+    requireThat('download' in document.createElement('a'),'This browser cannot download files directly. Use Share file or open the editor in a browser that supports downloads.');
+    downloadBlob(item.blob,item.name);finishPrepared(item);
+  }catch(e){$('preparedFeedback').textContent=e.message||String(e);status(e.message||String(e),'error')}
+};
+$('sharePrepared').onclick=async()=>{
+  const item=preparedDownload;if(!item||state.busy||sharingPrepared)return;
+  try{
+    const file=new File([item.blob],item.name,{type:item.blob.type});
+    requireThat(navigator.canShare?.({files:[file]}),'File sharing is unavailable in this browser.');
+    $('preparedFeedback').textContent='';sharingPrepared=true;const result=navigator.share({files:[file]});refreshPrepared();await result;finishPrepared(item);
+  }catch(e){if(preparedDownload===item){const message=e.name==='AbortError'?'Share cancelled. The file is still ready to save.':'Share failed: '+(e.message||e);$('preparedFeedback').textContent=message;status(message,e.name==='AbortError'?'warn':'error')}}
+  finally{sharingPrepared=false;refreshPrepared()}
+};
+$('discardPrepared').onclick=()=>{if(!state.busy){clearPreparedDownload();status('Prepared file discarded. Your bank is unchanged.')}};
 function bankFilename(){let name=$('bankName').value.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/\.rts$/i,'').replace(/[. ]+$/,'');if(!name)name='custom';return name+'.rts'}
 function confirmDiscard(){return !state.dirty||window.confirm('Discard unsaved changes to the current sound bank?')}
-async function readFile(file){requireThat(file&&file.size>0&&file.size<=MAX_FILE,'File must be nonempty and no larger than 768 MiB.');const b=new Uint8Array(await file.arrayBuffer());requireThat(b.length===file.size,'File changed or was truncated during reading.');return b}
+async function readFile(file){requireThat(file&&file.size>0&&file.size<=MAX_FILE,'File must be nonempty and no larger than '+DEVICE.file+' MiB.');const b=new Uint8Array(await file.arrayBuffer());requireThat(b.length===file.size,'File changed or was truncated during reading.');return b}
 async function openBank(file){
   if(state.busy){status('Please wait for the current audio operation to finish.','warn');return}if(!file||!confirmDiscard())return;
   await operation(async()=>{
@@ -809,7 +932,7 @@ async function openBank(file){
         const sound=newSound(await decodeFile(backing,budget),name,backing);sounds[i]=sound;budget-=sound.samples.byteLength
       }catch(err){throw new Error('Slot '+(i+1)+' ('+e.name+'): '+err.message)}
     }
-    state.slots=sounds;state.selected=Math.max(0,sounds.findIndex(Boolean));state.master=0;state.protect=true;state.dirty=false;
+    clearPreparedDownload();state.slots=sounds;state.selected=Math.max(0,sounds.findIndex(Boolean));state.master=0;state.protect=true;state.dirty=false;
     $('bankName').value=file.name.replace(/\.wad$/i,'.rts');$('masterGain').value=0;$('protect').checked=true;
     const real=sounds.filter(Boolean),first=real[0],format=first?first.rate+':'+first.bits:(fillerProfile||'44100:16');
     state.format=PCM_PROFILES.has(format)&&real.every(s=>s.rate+':'+s.bits===format)?format:'44100:16';$('format').value=state.format;
@@ -831,7 +954,7 @@ async function importSounds(files,replaceIndex=null){
 }
 function swapSlots(a,b){if(state.busy||!Number.isInteger(a)||!Number.isInteger(b)||a===b||a<0||b<0||a>=SLOT_COUNT||b>=SLOT_COUNT)return;stopPlayback(false);cancelMeter();[state.slots[a],state.slots[b]]=[state.slots[b],state.slots[a]];state.selected=b;markDirty();render()}
 function createSlot(i,s){
-  const row=document.createElement('div');row.className='slot'+(i===state.selected?' selected':'');row.tabIndex=0;row.setAttribute('role','group');row.setAttribute('aria-label',keyLabel(i)+', '+(s?s.name:'empty'));row.draggable=!!s&&!state.busy;
+  const row=document.createElement('div');row.className='slot'+(i===state.selected?' selected':'');row.tabIndex=0;row.setAttribute('role','group');row.setAttribute('aria-label',keyLabel(i)+', '+(s?s.name:'empty'));row.draggable=!!s&&!state.busy&&!DEVICE.mobile;
   const key=document.createElement('span');key.className='key';key.textContent=keyLabel(i);
   const info=document.createElement('div');info.className='slottext';const title=document.createElement('b');title.textContent=s?s.name:'Empty slot';if(!s)title.className='empty';const sub=document.createElement('span');sub.textContent=s?clock(audioDuration(s))+' · '+gainLabel(s.gain):'Silent on export · 0.4 s';info.append(title,sub);
   const actions=document.createElement('div');actions.className='slot-actions';
@@ -965,7 +1088,7 @@ function drawWave(){
   const {fi,fo,full}=fadeSpec(s,rate),fadeKey=rate+':'+fi+':'+fo;
   // A wide view of a long PCM source may need millions of samples. Show a
   // truthful temporary label rather than blocking the main thread or faking peaks.
-  const needsEnvelope=s.samples.length>2000000&&Math.ceil(len/w)+1>=PEAK_BLOCK;
+  const needsEnvelope=s.samples.length>(DEVICE.mobile?750000:2000000)&&Math.ceil(len/w)+1>=PEAK_BLOCK;
   const waiting=needsEnvelope&&!s.envelope&&(state.busy||!prepareEnvelope(s));
   if(!waveCache||waveCache.waiting!==waiting||waveCache.sound!==s||waveCache.revision!==s.revision||waveCache.fadeKey!==fadeKey||waveCache.v0!==v0||waveCache.v1!==v1||waveCache.w!==w||waveCache.h!==h){
     const base=document.createElement('canvas');base.width=w;base.height=h;const bc=base.getContext('2d');bc.fillStyle='#10151d';bc.fillRect(0,0,w,h);
@@ -1001,7 +1124,7 @@ function updateMeter(s){
   if(!canRender(s,rate)){$('soundHint').textContent='Long source: select and keep a shorter excerpt before export or normalization. Preview a marked range or an excerpt from the cursor; long-range peak protection applies to the preview.';return}
   if(state.busy){$('soundHint').textContent='Audio operation in progress…';return}
   if(activeTransport()){$('soundHint').textContent='Preview active. Output levels refresh after Stop.';return}
-  if(processingCost(s,rate)<=3000000){try{showMeasuredLevels(measureSound(s,rate),s)}catch(e){$('soundHint').textContent='Unable to calculate levels: '+e.message}return}
+  if(processingCost(s,rate)<=SYNC_PROCESS_COST){try{showMeasuredLevels(measureSound(s,rate),s)}catch(e){$('soundHint').textContent='Unable to calculate levels: '+e.message}return}
   $('soundHint').textContent='Calculating output levels…';const job={cancelled:false,iterator:null};meterJob=job;
   runSliced(measureSoundSteps(s,rate),job).then(r=>{if(meterJob===job&&!job.cancelled){meterJob=null;showMeasuredLevels(r,s)}},e=>{if(meterJob===job){meterJob=null;$('soundHint').textContent='Unable to calculate levels: '+e.message}});
 }
@@ -1041,7 +1164,10 @@ function updateMatchStatus(){
   el.className=cls;
 }
 function render(){
-  if(waveCache&&!state.slots.includes(waveCache.sound))waveCache=null;if(drag){const id=drag.id;drag=null;try{if($('wave').hasPointerCapture(id))$('wave').releasePointerCapture(id)}catch{}};$('memoryInfo').textContent='Source memory: '+(sourceBytes(state.slots)/MiB).toFixed(1)+' / 768 MiB · file-backed cuts automatically free discarded PCM';
+  if(waveCache&&!state.slots.includes(waveCache.sound))waveCache=null;
+  if(drag)discardWaveDrag(false);
+  $('memoryInfo').textContent='Source memory: '+(sourceBytes(state.slots)/MiB).toFixed(1)+' / '+DEVICE.source+' MiB · file-backed cuts automatically free discarded PCM';
+  refreshPrepared();
   const count=state.slots.filter(Boolean).length;$('slots').replaceChildren(...state.slots.map((s,i)=>createSlot(i,s)));$('count').textContent=count+' / 10 loaded';$('progress').style.width=count*10+'%';
   const {rate,bits}=profile();$('bankInfo').textContent='IWAD · '+(count?12:0)+' entries · PCM '+rate.toLocaleString('en-US')+' Hz / '+bits+'-bit';
   $('mappingInfo').textContent=count===0?'Add at least one sound. Empty slots export as silent WAVs; key positions stay fixed.':('Export: '+count+' loaded + '+(SLOT_COUNT-count)+' silent = 10 WAV entries. Alt+F1–F10 positions stay fixed.');
@@ -1076,12 +1202,12 @@ function normalizeSlots(all){
     const {mode,target,key}=match(),{rate,bits}=profile(),candidates=(all?state.slots:[state.slots[state.selected]]).filter(Boolean);
     for(const s of candidates)limitFrames(s,rate);stopPlayback(false);cancelMeter();
     const iterator=normalizationSteps(candidates,mode,target,rate,bits);
-    if(candidates.reduce((n,s)=>n+processingCost(s,rate),0)>3000000)return operation(async()=>{status('Matching sound levels…');commitNormalization(await runSliced(iterator),candidates,all,key,mode,target)});
+    if(candidates.reduce((n,s)=>n+processingCost(s,rate),0)>SYNC_PROCESS_COST)return operation(async()=>{status('Matching sound levels…');commitNormalization(await runSliced(iterator),candidates,all,key,mode,target)});
     commitNormalization(runSteps(iterator),candidates,all,key,mode,target);
   }catch(e){status(e.message,'error')}
 }
 function resetEdits(s){const target=resetTarget(s);requireThat(resolveSnapshot(s,target)!==null,'Original samples need to be reloaded.');const before=snapshot(s,true);restoreSnapshot(s,target);pushHistory(s.undo,before);s.redo=[]}
-$('newProject').onclick=()=>{if(state.busy||!confirmDiscard())return;stopPlayback(false);cancelMeter();state.slots=Array(10).fill(null);state.selected=0;state.master=0;state.format='44100:16';state.protect=true;state.dirty=false;$('bankName').value='custom.rts';$('masterGain').value=0;$('format').value=state.format;$('protect').checked=true;render();status('New empty bank. Add one to ten audio files to get started.')};
+$('newProject').onclick=()=>{if(state.busy||!confirmDiscard())return;stopPlayback(false);cancelMeter();clearPreparedDownload();state.slots=Array(10).fill(null);state.selected=0;state.master=0;state.format='44100:16';state.protect=true;state.dirty=false;$('bankName').value='custom.rts';$('masterGain').value=0;$('format').value=state.format;$('protect').checked=true;render();status('New empty bank. Add one to ten audio files to get started.')};
 $('openRts').onclick=()=>$('rtsFile').click();$('rtsFile').onchange=e=>{const f=e.target.files[0];e.target.value='';return openBank(f)};
 $('importAudio').onclick=()=>$('audioFiles').click();$('audioFiles').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';return importSounds(files)};
 let replaceTarget=null;$('replace').onclick=()=>{replaceTarget=state.selected;$('singleFile').click()};$('singleFile').onchange=e=>{const files=Array.from(e.target.files),index=replaceTarget??state.selected;replaceTarget=null;e.target.value='';return importSounds(files,index)};$('singleFile').addEventListener('cancel',()=>{replaceTarget=null});
@@ -1193,12 +1319,61 @@ $('zoomIn').onclick=()=>zoomTimeline(.5);$('zoomOut').onclick=()=>zoomTimeline(2
 $('panLeft').onclick=()=>{const s=selectedSound();if(s){const len=s.view[1]-s.view[0];setView(s,s.view[0]-len*.75,len)}};
 $('panRight').onclick=()=>{const s=selectedSound();if(s){const len=s.view[1]-s.view[0];setView(s,s.view[0]+len*.75,len)}};
 $('pan').oninput=e=>{const s=selectedSound();if(s){const len=s.view[1]-s.view[0];setView(s,(s.frames-len)*Number(e.target.value)/10000,len)}};
-function wavePosition(e,s){const r=$('wave').getBoundingClientRect(),[a,b]=s.view;if(!(r.width>0)||!Number.isFinite(e.clientX))return null;return clamp(Math.round(a+(clamp((e.clientX-r.left)/r.width,0,1))*(b-a)),0,s.frames)}
-$('wave').addEventListener('pointerdown',e=>{const s=selectedSound();if(!s||e.button!==0||drag||!$('wave').getBoundingClientRect().width)return;e.preventDefault();$('wave').focus({preventScroll:true});const pos=wavePosition(e,s);if(pos===null)return;const anchor=e.shiftKey?currentSelection(s)[0]:pos;try{$('wave').setPointerCapture(e.pointerId)}catch{return}drag={id:e.pointerId,s,anchor,previous:s.selection.slice()};s.selection=selectionRange(s,anchor,pos);updateTimeline()});
-$('wave').addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||selectedSound()!==drag.s)return;const pos=wavePosition(e,drag.s);if(pos===null)return;drag.s.selection=selectionRange(drag.s,drag.anchor,pos);updateTimeline()});
-$('wave').addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;if(selectedSound()===d.s){const pos=wavePosition(e,d.s);if(pos!==null){d.s.selection=selectionRange(d.s,d.anchor,pos);commitEditCursor(d.s)}else d.s.selection=d.previous;updateTimeline()}try{if($('wave').hasPointerCapture(e.pointerId))$('wave').releasePointerCapture(e.pointerId)}catch{}});
-function cancelDrag(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;if(selectedSound()===d.s){d.s.selection=d.previous;updateTimeline()}}
-$('wave').addEventListener('pointercancel',cancelDrag);$('wave').addEventListener('lostpointercapture',cancelDrag);
+function wavePosition(e,s,r=$('wave').getBoundingClientRect(),view=s.view){
+  const [a,b]=view;if(!(r.width>0)||!Number.isFinite(e.clientX))return null;
+  return clamp(Math.round(a+clamp((e.clientX-r.left)/r.width,0,1)*(b-a)),0,s.frames);
+}
+function releaseWavePointer(id){try{if($('wave').hasPointerCapture(id))$('wave').releasePointerCapture(id)}catch{}}
+function discardWaveDrag(redraw=true){
+  if(!drag)return;const d=drag;drag=null;d.s.selection=d.previous;releaseWavePointer(d.id);
+  if(redraw&&selectedSound()===d.s){updateTimeline();$('trimStart').value=d.fields[0];$('trimEnd').value=d.fields[1]}
+}
+function waveGeometryChanged(d){
+  const r=$('wave').getBoundingClientRect();
+  return Math.abs(r.width-d.rect.width)>1||Math.abs(r.left-d.rect.left)>1||d.s.view[0]!==d.view[0]||d.s.view[1]!==d.view[1];
+}
+function beginWavePointer(e){
+  if(e.isPrimary===false){if(drag?.touch)discardWaveDrag();return}
+  const s=selectedSound(),r=$('wave').getBoundingClientRect();
+  if(!s||e.button!==0||drag||!r.width)return;
+  const touch=e.pointerType==='touch',pos=wavePosition(e,s,r);if(pos===null)return;
+  if(!touch){e.preventDefault();$('wave').focus({preventScroll:true})}
+  const anchor=e.shiftKey?currentSelection(s)[0]:pos;
+  drag={id:e.pointerId,s,touch,anchor,previous:s.selection.slice(),fields:[$('trimStart').value,$('trimEnd').value],rect:{width:r.width,left:r.left},view:s.view.slice(),x:e.clientX,y:e.clientY,moved:!touch};
+  try{$('wave').setPointerCapture(e.pointerId)}catch{} // Window listeners cover failed capture.
+  if(!touch){s.selection=selectionRange(s,anchor,pos);updateTimeline()}
+}
+function moveWavePointer(e){
+  const d=drag;if(!d||d.id!==e.pointerId)return;
+  if(selectedSound()!==d.s||waveGeometryChanged(d)){discardWaveDrag();return}
+  if(d.touch&&!d.moved){
+    const dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);
+    if(dy>=7&&dy>dx){discardWaveDrag();return}
+    if(dx<7||dx<dy)return;d.moved=true;
+  }
+  const pos=wavePosition(e,d.s,d.rect,d.view);if(pos===null)return;
+  d.s.selection=selectionRange(d.s,d.anchor,pos);updateTimeline();
+}
+function endWavePointer(e){
+  const d=drag;if(!d||d.id!==e.pointerId)return;
+  if(selectedSound()!==d.s||waveGeometryChanged(d)){discardWaveDrag();return}
+  if(d.touch&&!d.moved&&Math.abs(e.clientY-d.y)>=7&&Math.abs(e.clientY-d.y)>Math.abs(e.clientX-d.x)){discardWaveDrag();return}
+  const pos=wavePosition(e,d.s,d.rect,d.view);if(pos===null){discardWaveDrag();return}
+  drag=null;releaseWavePointer(d.id);
+  // Small finger jitter is a tap, not a tiny accidental selection.
+  d.s.selection=selectionRange(d.s,d.anchor,d.touch&&!d.moved&&Math.abs(e.clientX-d.x)<7?d.anchor:pos);
+  commitEditCursor(d.s);updateTimeline();
+}
+function cancelDrag(e){if(drag&&drag.id===e.pointerId)discardWaveDrag()}
+const waveElement=$('wave');
+waveElement.addEventListener('pointerdown',beginWavePointer);
+window.addEventListener('pointerdown',e=>{if(e.target!==waveElement&&drag?.touch&&e.pointerType==='touch'&&e.pointerId!==drag.id)discardWaveDrag()});
+for(const [type,handler] of [['pointermove',moveWavePointer],['pointerup',endWavePointer],['pointercancel',cancelDrag]]){
+  waveElement.addEventListener(type,handler);
+  window.addEventListener(type,e=>{if(e.target!==waveElement)handler(e)});
+}
+waveElement.addEventListener('lostpointercapture',cancelDrag);
+function handleWaveResize(){if(drag&&waveGeometryChanged(drag))discardWaveDrag();else drawWave()}
 $('wave').addEventListener('keydown',e=>{const s=selectedSound();if(!s)return;const [a,b]=currentSelection(s);if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();changeCut(false)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const step=Math.max(1,Math.round((s.view[1]-s.view[0])/100)),d=e.key==='ArrowLeft'?-step:step;const target=clamp((e.shiftKey?b:(d<0?a:b))+d,0,s.frames);s.selection=e.shiftKey?selectionRange(s,a,target):[target,target];commitEditCursor(s);ensureVisible(s);updateTimeline()}else if(e.key===' '){e.preventDefault();if(!e.repeat)playSound(state.selected)}});
 window.addEventListener('keydown',e=>{if(!selectedSound()||!(e.ctrlKey||e.metaKey)||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(e.key.toLowerCase()==='z'){e.preventDefault();undoCut(e.shiftKey)}else if(e.key.toLowerCase()==='y'){e.preventDefault();undoCut(true)}else if(e.key.toLowerCase()==='a'&&e.target===$('wave')){e.preventDefault();$('selectAll').click()}});
 $('compactSource').onclick=()=>{const s=selectedSound();if(!s||!window.confirm('Compact this source? Discard the original source link and cut history? The current output is unchanged, but earlier cuts cannot be undone afterward. Your original file on disk is not changed.'))return;return operation(async()=>{status('Compacting source…');if(await runSliced(compactSoundSteps(s))){waveCache=null;markDirty();status('Source compacted. Current output preserved; old cut history released.','good')}})};
@@ -1210,7 +1385,11 @@ $('playSelection').onclick=()=>{const s=selectedSound(),t=transportHere(s);if(s&
 $('pause').onclick=()=>togglePause();$('stop').onclick=stopPlayback;
 $('remove').onclick=()=>{if(state.busy||!state.slots[state.selected])return;stopPlayback(false);cancelMeter();state.slots[state.selected]=null;markDirty();render();status('Sound removed. This key will contain a valid silent WAV on export.')};
 $('moveUp').onclick=()=>swapSlots(state.selected,state.selected-1);$('moveDown').onclick=()=>swapSlots(state.selected,state.selected+1);
-$('exportWav').onclick=()=>operation(async()=>{const s=state.slots[state.selected],{rate,bits}=profile(),size=limitFrames(s,rate)*bits/8;assertDownloadCapacity(44+size+(size&1));const bytes=await runSliced(encodeProcessedSteps(s,rate,bits));download(bytes,s.name.replace(/[^A-Za-z0-9_-]/g,'_')+'.wav','audio/wav');status('Processed WAV exported.','good')});
+$('exportWav').onclick=()=>operation(async()=>{
+  clearPreparedDownload();const s=state.slots[state.selected],{rate,bits}=profile(),size=limitFrames(s,rate)*bits/8;
+  assertDownloadCapacity(44+size+(size&1));const bytes=await runSliced(encodeProcessedSteps(s,rate,bits)),name=s.name.replace(/[^A-Za-z0-9_-]/g,'_')+'.wav';
+  if(DEVICE.mobile)stageDownload(bytes,name,'audio/wav','wav');else{download(bytes,name,'audio/wav');status('Processed WAV exported.','good')}
+});
 $('validate').onclick=()=>operation(async()=>{status('Validating the generated archive…');const b=await runSliced(exportBankSteps()),count=filledSlots().length;status('PASS — 10 WAVs ('+count+' loaded, '+(SLOT_COUNT-count)+' silent), 2 boundary markers, valid IWAD offsets, PCM profile and exact digital silence. '+b.length.toLocaleString('en-US')+' bytes. In-game playback is not tested here.','good')});
 /* A warning is advisory: cancelling never starts export, stops preview,
    changes gains, or marks the bank saved. Accepting does not clear the
@@ -1223,11 +1402,17 @@ function requestRTSExport(){
     const message='You have not run Match all sounds for the current audio and settings in '+pending.length+' '+(pending.length===1?'slot':'slots')+' ('+keys+').\n\nIf you are sure the levels are even, click OK to export as they are. Otherwise click Cancel, then use Match all sounds and export again.';
     if(!window.confirm(message)){status('Export cancelled. Use Match all sounds to review levels, then export again.','warn');return;}
   }
-  return operation(async()=>{status('Building and validating the RTS…');assertDownloadCapacity(estimateBankSize());const b=await runSliced(exportBankSteps()),name=bankFilename(),count=filledSlots().length;download(b,name,'application/octet-stream');$('bankName').value=name;state.dirty=false;status('Exported '+name+' — 10 valid WAV entries ('+count+' loaded, '+(SLOT_COUNT-count)+' silent). All key positions preserved. '+b.length.toLocaleString('en-US')+' bytes.','good')});
+  return operation(async()=>{clearPreparedDownload();status('Building and validating the RTS…');assertDownloadCapacity(estimateBankSize());const b=await runSliced(exportBankSteps()),name=bankFilename(),count=filledSlots().length;if(DEVICE.mobile){stageDownload(b,name,'application/octet-stream','rts',count);return}download(b,name,'application/octet-stream');$('bankName').value=name;state.dirty=false;status('Exported '+name+' — 10 valid WAV entries ('+count+' loaded, '+(SLOT_COUNT-count)+' silent). All key positions preserved. '+b.length.toLocaleString('en-US')+' bytes.','good')});
 }
 $('saveRts').onclick=requestRTSExport;
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue=''}});
-if(window.ResizeObserver)new ResizeObserver(drawWave).observe($('wave'));else window.addEventListener('resize',drawWave);
+if(window.ResizeObserver)new ResizeObserver(handleWaveResize).observe($('wave'));
+window.addEventListener('resize',handleWaveResize);
+window.addEventListener('orientationchange',()=>{if(drag)discardWaveDrag();drawWave()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(drag)discardWaveDrag();pauseForInterruption('Preview paused while the app was in the background. Tap Play to resume.')}else drawWave()});
+window.addEventListener('pagehide',()=>{if(drag)discardWaveDrag();pauseForInterruption('Preview paused. Tap Play to resume.')});
+window.addEventListener('pageshow',drawWave);
+$('memoryLimits').textContent='This device: '+DEVICE.file+' MiB per file, '+DEVICE.source+' MiB decoded source memory, '+DEVICE.render+' MiB per rendered excerpt, '+DEVICE.bank+' MiB per RTS.';
 render();
 </script>
 </body>
