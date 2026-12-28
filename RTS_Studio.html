@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>RTS Studio 2.8.5 | Remote Ridicule Sound Editor</title>
+<title>RTS Studio 2.9.1 | Remote Ridicule Sound Editor</title>
 <style>
 :root{--phi:1.618;--bg:#0e1116;--surface:#171c24;--surface2:#1c232e;--line:#303945;--text:#e9edf4;--muted:#a1adbd;--accent:#e3b668;--accent2:#f7d59c;--good:#8bd4aa;--bad:#ff9e9e;--u:8px;--r:13px;--shadow:0 12px 32px #0003;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button,input,select{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text)}button{cursor:pointer;padding:9px 13px;font-weight:650;transition:background .15s,border .15s;white-space:normal}button:hover:not(:disabled){border-color:var(--accent);background:#30313a}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#16120c;border-color:var(--accent)}button.primary:hover:not(:disabled){background:var(--accent2)}button.quiet{background:transparent}button.danger{color:var(--bad)}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0;cursor:pointer}input[type=text],input[type=number],select{padding:9px 10px;width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle}label{font-size:.84rem;color:var(--muted)}output,.numeric{font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.118rem);letter-spacing:-.05em;line-height:1.1}h2{font-size:1.12rem;letter-spacing:-.02em}h3{font-size:.94rem}p,.hint{font-size:.82rem;color:var(--muted);line-height:1.6}.eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:750}.shell{max-width:1510px;margin:auto;padding:21px 21px 34px}.header{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;margin:0 0 21px}.brand{display:flex;gap:13px;align-items:center}.logo{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;color:var(--accent);background:#27251f;border:1px solid #635031}.logo svg{width:31px;height:31px}.actions{display:flex;flex-wrap:wrap;gap:8px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}.project{padding:21px;margin-bottom:13px}.project .spread{flex-wrap:wrap}.project .spread .hint{overflow-wrap:anywhere}.project-top{display:grid;grid-template-columns:1fr minmax(240px,.618fr);gap:21px;align-items:end}.field{display:grid;gap:5px}.field > span:first-child{color:var(--muted);font-size:.82rem}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{color:var(--good);font-size:.82rem;font-weight:700;white-space:nowrap}.progress{height:5px;border-radius:8px;background:#303945;overflow:hidden;margin-top:13px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:13px;align-items:start}.left,.right{display:grid;gap:13px;min-width:0}.cardhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cardbody{padding:18px}.slots{display:grid;gap:6px;padding:10px}.slot{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid transparent;border-radius:9px;background:#11161e;cursor:pointer;min-width:0;text-align:left}.slot:hover{border-color:#536171}.slot.selected{border-color:var(--accent);background:#29271f}.slot.drop{border:2px dashed var(--accent);padding:8px}.key{font-size:.75rem;font-weight:750;letter-spacing:.02em;color:var(--accent);white-space:nowrap}.slottext{min-width:0}.slottext b,.slottext span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slottext b{font-size:.88rem}.slottext span{font-size:.72rem;color:var(--muted);margin-top:2px}.slot button{padding:4px;width:34px;height:35px;display:grid;place-items:center}.slot-actions{display:flex;gap:4px}.slot-actions button{flex:none}.transport-options{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}.transport-time{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}.transport-time.active{color:var(--text)}.transport-time.paused{color:var(--accent2)}.empty{color:#8490a0;font-weight:500!important}.dropzone{margin:0 10px 10px;padding:13px;border:1px dashed #536171;border-radius:9px;text-align:center;cursor:pointer}.dropzone:hover,.dropzone.drop{border-color:var(--accent);background:#29271f}.editor-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:13px;margin-bottom:13px}.wave{position:relative;height:194px;border:1px solid var(--line);border-radius:9px;background:#10151d;overflow:hidden}.wave canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none}.wave canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.wave-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}.wave-tools button{padding:7px 10px;font-size:.8rem}.wave-tools .spacer{flex:1}.selection-panel{background:#10151d;border:1px solid var(--line);border-radius:9px;padding:10px;display:grid;gap:9px;margin:0 0 13px}.selection-panel .field{min-width:0}.selection-panel input{font-variant-numeric:tabular-nums}.select-info{color:var(--accent2);font-size:.8rem;font-variant-numeric:tabular-nums}.navigation{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:4px 0}.navigation input{margin:0}.navigation button{padding:5px 10px}.timeline span{font-variant-numeric:tabular-nums;white-space:nowrap}.timeline .middle{color:var(--accent);text-align:center}.wave-hint{margin-bottom:8px}.small{font-size:.76rem}.memory-bar{margin-top:8px;font-size:.75rem;color:var(--muted)}.timeline{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:7px 0 13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}.metergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.metric{background:#10151d;border-radius:9px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:.73rem}.metric strong{display:block;font-size:clamp(.88rem,2vw,1.15rem);font-variant-numeric:tabular-nums;white-space:nowrap}.separator{height:1px;background:var(--line);margin:16px 0}.section{display:grid;gap:10px}.rowbuttons{display:flex;gap:7px;flex-wrap:wrap}.status{border-radius:9px;padding:11px 13px;border:1px solid var(--line);background:#151b24;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}.top-status{position:sticky;top:8px;z-index:9;margin-bottom:13px;box-shadow:0 4px 16px #0005;overflow-wrap:anywhere}.status.good{color:var(--good);border-color:#355947}.status.error{color:var(--bad);border-color:#764343}.status.warn{color:var(--accent2);border-color:#675333}.checkbox{display:flex;align-items:center;gap:7px;color:var(--text)}.footer{margin-top:13px;display:grid;gap:13px}.footer details{padding:13px 18px}.footer summary{cursor:pointer;font-size:.88rem;font-weight:650}.footer details p,.footer details ul{font-size:.82rem;line-height:1.65;color:var(--muted)}.footer details p{margin:8px 0}.footer details a{color:var(--accent2)}.footer details li{margin-bottom:4px}.mono{font-family:ui-monospace,Consolas,monospace}.hidden{display:none!important}.busy{cursor:progress}.badge{font-size:.72rem;color:var(--good);border:1px solid #355947;border-radius:99px;padding:4px 9px;white-space:nowrap}.badge.warn{color:var(--accent);border-color:#675333}
@@ -89,12 +89,80 @@
 .shortcut-row[hidden],.shortcut-group[hidden]{display:none!important}
 .shortcut-capturing{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:460px){.shortcut-panel{padding:12px}.shortcut-row{grid-template-columns:minmax(0,1fr) auto;gap:5px}.shortcut-row label{grid-column:1/-1}.shortcut-row input{font-size:16px}.shortcut-groups{max-height:55vh}.shortcut-summary{display:block;margin:3px 0 0}}
+
+/* Studio workbench · high-frequency controls grouped beside the waveform.
+   The base layout is small-screen safe; container queries optimize for the
+   actual editor width (rather than the viewport or device model). */
+#soundEditor .cardbody{padding:clamp(13px,1.25vw,18px)}
+#soundEditor .editor-top{margin-bottom:13px}
+#soundEditor .wave-tools{gap:5px;margin-bottom:8px}
+#soundEditor .wave-tools button{min-width:0}
+#soundEditor .wave{border-radius:9px 9px 5px 5px}
+#soundEditor .timeline{margin:5px 0 0;gap:5px}
+.studio-deck{container-name:studio;container-type:inline-size;min-width:0;display:grid;gap:8px;margin-top:3px}
+.studio-navigation{display:grid;min-width:0;gap:0}
+.studio-navigation .navigation{margin:0;min-width:0}
+.studio-navigation .transport-options{margin:0;gap:5px 8px;min-width:0}
+.studio-navigation .transport-time{overflow-wrap:anywhere;min-width:0}
+.studio-transport{display:grid;gap:8px;min-width:0;padding:8px;background:#10151d;border:1px solid var(--line);border-radius:9px}
+.studio-playback,.studio-file-actions,.studio-cut,.studio-clipboard,.studio-range-actions,.studio-fades,.studio-gain,.studio-effect-grid{display:grid;gap:6px;min-width:0}
+.studio-playback,.studio-range-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-file-actions,.studio-cut,.studio-clipboard,.studio-fades{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio-deck button{min-width:0;max-width:100%;min-height:38px;font-size:.83rem;line-height:1.3;padding:8px 9px;text-align:center;overflow-wrap:anywhere}
+.studio-transport #play.primary{color:var(--accent2);background:var(--surface2);border-color:var(--accent)}
+.studio-transport #play.primary:hover:not(:disabled){color:var(--accent2);background:#30313a}
+.studio-selection{padding:13px;gap:8px;margin:0;border-radius:9px;background:#10151d}
+.studio-selection .spread{min-width:0;flex-wrap:wrap;gap:5px 8px}
+.studio-selection .select-info{min-width:0;overflow-wrap:anywhere;text-align:right}
+.studio-selection #keepRange{grid-column:1/-1;font-size:.92rem;font-weight:750;min-height:44px}
+.studio-selection #keepRange:not(:disabled){box-shadow:0 2px 10px #e3b66818}
+.studio-selection #clearClipboard{grid-column:1/-1}
+.studio-selection #clipboardInfo{overflow-wrap:anywhere;line-height:1.45}
+.studio-section{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.studio-section .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studio-effects h3{font-size:.85rem}
+.studio-effect-grid{gap:8px}
+.studio-gain{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+.studio-gain input{min-width:0}
+.studio-gain button{align-self:end;min-height:40px}
+.studio-gain .field label{overflow-wrap:anywhere}
+.studio-wave-help .wave-hint{margin:0;font-size:.75rem;line-height:1.5}
+.studio-selection .small{line-height:1.5}
+#soundEditor .metergrid{margin:13px 0}
+@container studio (min-width: 380px){
+  .studio-clipboard{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .studio-selection #clearClipboard{grid-column:auto}
+  .studio-playback{grid-template-columns:minmax(0,1.618fr) repeat(2,minmax(0,1fr))}
+  .studio-gain{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)}
+}
+@container studio (min-width: 520px){
+  .studio-navigation{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:13px;align-items:center}
+  .studio-transport{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)}
+  .studio-file-actions{padding-left:8px;border-left:1px solid var(--line)}
+  .studio-cut{grid-template-columns:minmax(0,1.618fr) repeat(2,minmax(0,1fr))}
+  .studio-selection #keepRange{grid-column:auto}
+}
+@container studio (min-width: 660px){
+  .studio-effect-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);align-items:end;gap:13px}
+  .studio-fades{align-items:end}
+  .studio-fades button,.studio-gain button{min-height:40px}
+  .studio-gain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:830px),(pointer:coarse){
+  .studio-deck button,.studio-gain button{min-height:44px}
+  .studio-navigation .transport-options .checkbox{min-height:44px}
+}
+@media(max-width:360px){
+  .studio-selection{padding:8px}
+  .studio-deck button{padding:7px 5px;font-size:.8rem}
+  .studio-section .controls{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="header">
-  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 16h4m3-7v14m6-20v26m6-22v18m6-13v8"/></svg></div><div><div class="eyebrow">Remote Ridicule Sound</div><h1>RTS Studio</h1><div class="hint" style="font-size:.72rem">Version 2.8.5</div></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 16h4m3-7v14m6-20v26m6-22v18m6-13v8"/></svg></div><div><div class="eyebrow">Remote Ridicule Sound</div><h1>RTS Studio</h1><div class="hint" style="font-size:.72rem">Version 2.9.1</div></div></div>
   <div class="actions"><button id="newProject" class="quiet">New bank</button><button id="openShortcuts" class="quiet" aria-controls="shortcutPanel">Shortcuts</button><label id="openRts" class="file-pick" for="rtsFile"><span>Open RTS</span><input id="rtsFile" type="file" aria-label="Open RTS bank"></label><button id="saveRts" class="primary">Export RTS</button></div>
 </header>
 <section class="card project" aria-label="Sound bank">
@@ -166,23 +234,42 @@
         <div class="wave-tools"><button id="zoomOut" title="Zoom out">− Zoom</button><button id="zoomIn" title="Zoom in">+ Zoom</button><button id="fitSelection">Fit selection</button><button id="fitAll">Fit all</button><span class="spacer"></span><button id="undo" title="Undo last cut">↶ Undo</button><button id="redo" title="Redo last cut">↷ Redo</button></div>
         <div class="wave"><canvas id="wave" tabindex="0" aria-label="Audio waveform. Click and scroll to zoom at the pointer. Drag to select audio. Playback and keyboard editing commands are configurable in Keyboard shortcuts." aria-describedby="waveHelp"></canvas></div>
         <div class="timeline"><span id="timeStart">00:00.000</span><span class="middle" id="timeMiddle"></span><span id="timeEnd">00:00.000</span></div>
-        <div class="navigation"><button id="panLeft" aria-label="Scroll timeline left">◀</button><input id="pan" type="range" min="0" max="10000" step="1" value="0" aria-label="Timeline scroll position"><button id="panRight" aria-label="Scroll timeline right">▶</button></div>
-        <div class="transport-options"><label class="checkbox" title="Keep the playback position in view while playing or paused"><input id="followPlayhead" type="checkbox" checked autocomplete="off"> Follow playhead</label><span id="transportTime" class="transport-time" aria-live="off">Stopped</span></div>
-        <p class="wave-hint" id="waveHelp">Tap or click to place the gold cursor. Click the waveform, then scroll up/down to zoom at the pointer. Drag horizontally to select a range; swipe vertically to scroll on touchscreens. The Play shortcut plays, stops or resumes. Play stops at the end of a marked range. Use Set range for exact times.</p>
-        <div class="selection-panel">
-          <div class="spread"><h3>Selection</h3><output id="selectionInfo" class="select-info">No selection</output></div>
-          <div class="controls"><div class="field"><label for="trimStart">Start (mm:ss.ms)</label><input type="text" id="trimStart" autocapitalize="off" autocorrect="off" autocomplete="off" inputmode="text" value="00:00.000" spellcheck="false"></div><div class="field"><label for="trimEnd">End (mm:ss.ms)</label><input type="text" id="trimEnd" autocapitalize="off" autocorrect="off" autocomplete="off" inputmode="text" value="00:00.000" spellcheck="false"></div></div>
-          <div class="rowbuttons"><button id="applyRange">Set range</button><button id="selectAll">Select all</button><button id="playSelection">Preview selection</button></div>
-          <div class="rowbuttons"><button id="keepRange" class="primary">Keep selection</button><button id="deleteRange" class="danger">Delete selection</button><button id="clearRange">Clear selection</button></div>
-          <p class="small" id="editInfo">Cuts are non-destructive. Undo and redo preserve the original audio.</p>
+        <div class="studio-deck">
+          <div class="studio-navigation">
+            <div class="navigation"><button id="panLeft" aria-label="Scroll timeline left">◀</button><input id="pan" type="range" min="0" max="10000" step="1" value="0" aria-label="Timeline scroll position"><button id="panRight" aria-label="Scroll timeline right">▶</button></div>
+            <div class="transport-options"><label class="checkbox" title="Keep the playback position in view while playing or paused"><input id="followPlayhead" type="checkbox" checked autocomplete="off"> Follow playhead</label><span id="transportTime" class="transport-time" aria-live="off">Stopped</span></div>
+          </div>
+          <div class="studio-transport" aria-label="Playback and sound actions" role="group">
+            <div class="studio-playback" role="group" aria-label="Playback"><button class="primary" id="play" title="Play the selected range or start at the gold cursor">▶ Play</button><button id="pause" title="Pause playback; use Play to resume">Ⅱ Pause</button><button id="stop">■ Stop</button></div>
+            <div class="studio-file-actions" role="group" aria-label="Sound actions"><button id="exportWav">Extract WAV</button><button id="remove" class="danger">Remove sound</button></div>
+          </div>
+          <div class="selection-panel studio-selection">
+            <div class="spread"><h3>Selection</h3><output id="selectionInfo" class="select-info">No selection</output></div>
+            <div class="studio-cut" role="group" aria-label="Selection editing"><button id="keepRange" class="primary">Keep selection</button><button id="deleteRange" class="danger">Delete selection</button><button id="clearRange">Clear selection</button></div>
+            <div class="studio-clipboard" role="group" aria-label="Audio clipboard"><button id="copyRange">Copy selection</button><button id="pasteRange">Paste at cursor</button><button id="clearClipboard" class="quiet">Clear clipboard</button></div>
+            <p class="small" id="clipboardInfo" role="status">Audio clipboard is empty.</p>
+            <div class="studio-section studio-exact-range" role="group" aria-label="Exact selection range">
+              <div class="controls"><div class="field"><label for="trimStart">Start (mm:ss.ms)</label><input type="text" id="trimStart" autocapitalize="off" autocorrect="off" autocomplete="off" inputmode="text" value="00:00.000" spellcheck="false"></div><div class="field"><label for="trimEnd">End (mm:ss.ms)</label><input type="text" id="trimEnd" autocapitalize="off" autocorrect="off" autocomplete="off" inputmode="text" value="00:00.000" spellcheck="false"></div></div>
+              <div class="studio-range-actions" role="group" aria-label="Range actions"><button id="applyRange">Set range</button><button id="selectAll">Select all</button><button id="playSelection">Preview selection</button></div>
+            </div>
+            <div class="studio-section studio-effects" role="group" aria-labelledby="effectsTitle">
+              <h3 id="effectsTitle">Selection effects</h3>
+              <div class="studio-effect-grid">
+                <div class="studio-fades" role="group" aria-label="Selection fades"><button id="rangeFadeIn">Fade in selection</button><button id="rangeFadeOut">Fade out selection</button></div>
+                <div class="studio-gain"><div class="field"><label for="rangeGain">Selection gain (dB)</label><input id="rangeGain" type="number" inputmode="text" min="-60" max="60" step="0.1" value="0"></div><button id="applyRangeGain">Apply gain</button></div>
+              </div>
+              <p class="small">Effects modify only the marked samples. Copy includes selection effects, not bank or sound-wide gain/fades. Paste inserts at the gold cursor (start of a marked range) without deleting audio. Undo and redo are available.</p>
+            </div>
+            <p class="small" id="editInfo">Cuts are non-destructive. Undo and redo preserve the original audio.</p>
+          </div>
+          <div class="studio-wave-help"><p class="wave-hint" id="waveHelp">Tap or click to place the gold cursor. Click the waveform, then scroll up/down to zoom at the pointer. Drag horizontally to select a range; swipe vertically to scroll on touchscreens. The Play shortcut plays, stops or resumes. Play stops at the end of a marked range. Use Set range for exact times.</p></div>
         </div>
-        <div class="rowbuttons"><button class="primary" id="play" title="Play the selected range or start at the gold cursor">▶ Play</button><button id="pause" title="Pause playback; use Play to resume">Ⅱ Pause</button><button id="stop">■ Stop</button><button id="exportWav">Extract WAV</button><button id="remove" class="danger">Remove sound</button></div>
         <div class="metergrid"><div class="metric"><span>Output duration</span><strong id="duration">—</strong></div><div class="metric"><span>Peak</span><strong id="peak">—</strong></div><div class="metric"><span>RMS</span><strong id="rms">—</strong></div></div>
         <div class="section"><div class="spread"><label for="gain">Sound gain</label><output id="gainValue">0.0 dB</output></div><input id="gain" type="range" min="-60" max="60" step=".1" value="0">
         <div class="controls"><div class="field"><label for="fadeIn">Fade in (ms)</label><input type="number" id="fadeIn" inputmode="decimal" min="0" max="60000" step="10" value="0" aria-describedby="fadeHelp"></div><div class="field"><label for="fadeOut">Fade out (ms)</label><input type="number" id="fadeOut" inputmode="decimal" min="0" max="60000" step="10" value="0" aria-describedby="fadeHelp"></div></div>
         <label class="checkbox"><input id="linkFades" type="checkbox" aria-describedby="fadeDefaultsInfo"> Apply the same fades to all slots</label>
         <p class="small" id="fadeDefaultsInfo" role="status"></p>
-        <p class="small" id="fadeHelp">1,000 ms = 1 second. Fades apply to the start and end of the edited sound; the blue guide shows the fade envelope. To fade a selected excerpt, use Keep selection first.</p>
+        <p class="small" id="fadeHelp">1,000 ms = 1 second. Fades apply to the start and end of the edited sound; the blue guide shows the fade envelope. For a local fade, use Fade in/out selection above.</p>
         <div class="rowbuttons"><button id="normalizeOne">Match this sound</button><button id="resetSound">Reset sound edits</button><button id="compactSource" title="Release audio outside the edited timeline">Compact source…</button></div>
         <p id="soundHint">Load a sound to preview and edit it. This empty key will export as digital silence.</p></div>
       </div>
@@ -214,11 +301,17 @@ function checkSource(frames,rate,budget=MAX_SOURCE_BYTES){
   requireThat(Number.isSafeInteger(frames)&&frames>0&&Number.isInteger(rate)&&rate>=1000&&rate<=384000&&frames/rate<=MAX_SECONDS,'Audio must be nonempty and at most 120 minutes.');
   requireThat(frames*4<=Math.min(budget,MAX_SOURCE_BYTES),'Decoded audio exceeds the '+DEVICE.source+' MiB source memory budget. Keep shorter selections in loaded sources, compact or remove other sources, or import a shorter file. For very long audio on a mobile device, use a lower source sample rate or the desktop editor.');
 }
-const sourceBytes=slots=>slots.reduce((n,s)=>n+(s?s.samples.byteLength:0),0);
+const PATCH_BASE=2**32,PATCH_STRIDE=2**28,MAX_LOCAL_AMPLITUDE=1e6;
+const isPatch=a=>a>=PATCH_BASE;
+const patchKey=a=>PATCH_BASE+Math.floor((a-PATCH_BASE)/PATCH_STRIDE)*PATCH_STRIDE;
+function soundBytes(s){if(!s)return 0;let n=s.samples.byteLength;for(const block of s.patches?.values()||[])n+=block.samples.byteLength;return n}
+const sourceBytes=slots=>slots.reduce((n,s)=>n+soundBytes(s),0);
+function clipboardBytes(){return state.clipboard?.samples.byteLength||0}
+function projectBytes(){return sourceBytes(state.slots)+sourceBytes(state.emptyRedo)+clipboardBytes()}
 /* Replacements keep the previous clip until decoding succeeds. Allow only a bounded
    temporary overlap, while still requiring the finished project to fit the normal budget. */
 function transactionBudget(replacedBytes=0){
-  const current=sourceBytes(state.slots);
+  const current=projectBytes();
   return Math.max(0,Math.min(MAX_SOURCE_BYTES-current+replacedBytes,MAX_TRANSIENT_SOURCE_BYTES-current));
 }
 const SYNC_PROCESS_COST=DEVICE.mobile?750000:3000000;
@@ -516,9 +609,9 @@ function newSound(audio,name,source=null){
   const length=audio.samples.length;
   return {...audio,name,gain:0,segments:[[0,length]],frames:length,fadeIn:0,fadeOut:0,revision:0,undo:[],redo:[],selection:[0,0],view:[0,length],envelope:null,cache:null,
     origin:source?{file:source,frames:length,rate:audio.rate,channels:audio.channels,bits:audio.bits}:null,
-    sourceMap:[[0,length]],matchStamp:null};
+    sourceMap:[[0,length]],matchStamp:null,patches:new Map(),nextPatch:0,pasteCreated:false};
 }
-const state={slots:Array(10).fill(null),selected:0,master:0,protect:true,preview:.8,follow:true,format:'44100:16',busy:false,dirty:false,fadeDefaults:{fadeIn:0,fadeOut:0},linkFades:false};
+const state={slots:Array(10).fill(null),selected:0,master:0,protect:true,preview:.8,follow:true,format:'44100:16',busy:false,dirty:false,fadeDefaults:{fadeIn:0,fadeOut:0},linkFades:false,clipboard:null,emptyRedo:Array(10).fill(null)};
 function profile(){const [rate,bits]=state.format.split(':').map(Number);return {rate,bits}}
 function audioDuration(s){return s.frames/s.rate}
 function clock(seconds){let ms=Math.max(0,Math.round(seconds*1000)),h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;const sec=Math.floor(ms/1000),pad=(x,n=2)=>String(x).padStart(n,'0');return (h?pad(h)+':':'')+pad(m)+':'+pad(sec)+'.'+pad(ms%1000,3)}
@@ -544,6 +637,7 @@ function currentSelection(s){return selectionRange(s,...s.selection)}
 function originalRanges(s,segments=s.segments){
   const out=[];let j=0,offset=0;
   for(const [a,b] of segments){
+    if(isPatch(a)){out.push([a,b]);continue}
     let pos=a;
     while(pos<b){
       while(j<s.sourceMap.length&&offset+s.sourceMap[j][1]-s.sourceMap[j][0]<=pos){offset+=s.sourceMap[j][1]-s.sourceMap[j][0];j++}
@@ -563,14 +657,24 @@ function pushHistory(list,item){
   const cost=x=>x.segments.length+(x.originSegments?.length||0);
   list.push(item);let total=list.reduce((n,x)=>n+cost(x),0);
   // Keep the newest edit; bound metadata even when each snapshot has thousands of joins.
-  while(list.length>MAX_HISTORY||(list.length>1&&total>MAX_HISTORY_RANGES))total-=cost(list.shift());
+  let dropped=false;
+  while(list.length>MAX_HISTORY||(list.length>1&&total>MAX_HISTORY_RANGES)){total-=cost(list.shift());dropped=true}
+  return dropped;
 }
-function clearCache(s){s.cache=null;s.timelineIndex=null;s.revision++}
+function recordHistory(s,list,item){if(pushHistory(list,item)&&list===s.undo)s.pasteCreated=false}
+function prunePatches(s){
+  if(!s.patches?.size)return;
+  const used=new Set(),scan=ranges=>{for(const [a] of ranges)if(isPatch(a))used.add(patchKey(a))};
+  scan(s.segments);for(const item of [...s.undo,...s.redo])scan(item.originSegments||item.segments);
+  for(const key of s.patches.keys())if(!used.has(key))s.patches.delete(key);
+}
+function clearCache(s){s.cache=null;s.timelineIndex=null;s.patchView=null;s.revision++}
 /* Map original-coordinate ranges to contiguous chunks in a resident buffer.
    All range lists are sorted, disjoint, and represent the same immutable source. */
 function residentRanges(map,ranges){
   const out=[];let j=0,offset=0;
   for(const [a,b] of ranges){
+    if(isPatch(a)){out.push([a,b]);continue}
     let pos=a;
     while(pos<b){
       while(j<map.length&&map[j][1]<=pos){offset+=map[j][1]-map[j][0];j++}
@@ -613,12 +717,12 @@ function applyCut(s,keep){
   const length=segments.reduce((n,[x,y])=>n+y-x,0);requireThat(length>0,'Cannot delete the entire sound. Use Remove sound to empty the slot.');requireThat(segments.length<=MAX_SEGMENTS&&(!s.origin||originalRanges(s,segments).length<=MAX_SEGMENTS),'Too many cut segments. Compact source to continue.');
   if(length===s.frames)return false;
   const nextView=cutViewport(s,a,b,keep,length);
-  pushHistory(s.undo,snapshot(s));s.redo=[];s.segments=segments;s.frames=length;s.selection=keep?[0,length]:[Math.min(a,length),Math.min(a,length)];s.view=nextView;s.matchStamp=null;clearCache(s);return true;
+  recordHistory(s,s.undo,snapshot(s));s.redo=[];s.segments=segments;s.frames=length;s.selection=keep?[0,length]:[Math.min(a,length),Math.min(a,length)];s.view=nextView;s.matchStamp=null;clearCache(s);prunePatches(s);return true;
 }
 function historyStep(s,redo=false){
   const from=redo?s.redo:s.undo,to=redo?s.undo:s.redo;if(!from.length)return false;
   const item=from[from.length-1];requireThat(resolveSnapshot(s,item)!==null,'Original samples need to be reloaded.');
-  const current=snapshot(s,'gain' in item);restoreSnapshot(s,item);from.pop();pushHistory(to,current);return true;
+  const current=snapshot(s,'gain' in item);restoreSnapshot(s,item);from.pop();recordHistory(s,to,current);prunePatches(s);return true;
 }
 /* At most 1 MiB per copy checkpoint, including highly fragmented excerpts. */
 function* copyRangesSteps(samples,ranges,frames=ranges.reduce((n,[a,b])=>n+b-a,0)){
@@ -629,22 +733,40 @@ function* copyRangesSteps(samples,ranges,frames=ranges.reduce((n,[a,b])=>n+b-a,0
   }
   requireThat(offset===frames,'Invalid timeline range.');return out;
 }
+function segmentData(s,a,b){
+  if(!isPatch(a)){requireThat(a>=0&&a<b&&b<=s.samples.length,'Invalid source segment.');return s.samples.subarray(a,b)}
+  const key=patchKey(a),block=s.patches.get(key);
+  requireThat(block&&b>a&&b-key<=block.samples.length,'Invalid edited segment.');
+  return block.samples.subarray(a-key,b-key);
+}
+function* copyTimelineSteps(s,a,b,transform=null){
+  const parts=segmentRange(s.segments,a,b),out=new Float32Array(b-a);let offset=0;
+  for(const [x,y] of parts){
+    const data=segmentData(s,x,y);
+    for(let p=0;p<data.length;p+=65536){
+      const end=Math.min(data.length,p+65536);
+      if(transform){for(let i=p;i<end;i++){const v=transform(data[i],offset+i);requireThat(Number.isFinite(v)&&Math.abs(v)<=MAX_LOCAL_AMPLITUDE,'Selection gain would exceed safe floating-point headroom. Use less gain.');out[offset+i]=v}}
+      else out.set(data.subarray(p,end),offset+p);
+      yield;
+    }
+    offset+=data.length;
+  }
+  requireThat(offset===out.length,'Invalid timeline range.');return out;
+}
 function* materializeRangeSteps(s,a=0,b=s.frames){
   const parts=segmentRange(s.segments,a,b);requireThat(parts.length&&b>a,'No playable audio in this range.');
-  if(parts.length===1)return s.samples.subarray(parts[0][0],parts[0][1]);
-  return yield* copyRangesSteps(s.samples,parts,b-a);
+  if(parts.length===1)return segmentData(s,parts[0][0],parts[0][1]);
+  return yield* copyTimelineSteps(s,a,b);
 }
 function materializeRange(s,a=0,b=s.frames){return runSteps(materializeRangeSteps(s,a,b))}
 function copyRanges(samples,ranges){return runSteps(copyRangesSteps(samples,ranges))}
-function* ownSamplesSteps(s){
-  const data=yield* materializeRangeSteps(s);
-  return data.buffer===s.samples.buffer?yield* copyRangesSteps(data,[[0,data.length]],data.length):data;
-}
+function* ownSamplesSteps(s){return yield* copyTimelineSteps(s,0,s.frames)}
+function baseFrames(ranges){return ranges.reduce((n,[a,b])=>n+(isPatch(a)?0:b-a),0)}
 function installResident(s,data,map){
   s.samples=data;s.sourceMap=map;s.envelope=null;s.envelopeError=null;clearCache(s);
 }
-function reclaimableBytes(s){return (s.samples.length-s.frames)*4}
-function residentWith(s){return sourceBytes(state.slots)+(state.slots.includes(s)?0:s.samples.byteLength)}
+function reclaimableBytes(s){return Math.max(0,s.samples.length-baseFrames(s.segments))*4}
+function residentWith(s){return projectBytes()+(state.slots.includes(s)||state.emptyRedo.includes(s)?0:soundBytes(s))}
 function canCopyResident(s,bytes,extra=0){return residentWith(s)+bytes+extra<=MAX_TRANSIENT_SOURCE_BYTES}
 function* sourceFingerprintSteps(samples){
   const words=new Uint32Array(samples.buffer,samples.byteOffset,samples.length);let h=2166136261,sum=0;
@@ -655,12 +777,12 @@ function sourceFingerprint(samples){return runSteps(sourceFingerprintSteps(sampl
 function* autoCompactSoundSteps(s,force=false){
   if(!s.origin||reclaimableBytes(s)<=0||(!force&&reclaimableBytes(s)<AUTO_COMPACT_BYTES))return 0;
   // Do not temporarily duplicate a near-limit project just to release a small portion.
-  if(!canCopyResident(s,s.frames*4))return 0;
-  const saved=reclaimableBytes(s),map=originalRanges(s);
+  const count=baseFrames(s.segments);if(!canCopyResident(s,count*4))return 0;
+  const saved=reclaimableBytes(s),original=originalRanges(s),map=original.filter(([a])=>!isPatch(a));
   if(!s.origin.fingerprint){requireThat(s.samples.length===s.origin.frames,'Original source checksum unavailable.');s.origin.fingerprint=yield* sourceFingerprintSteps(s.samples)}
-  const data=yield* ownSamplesSteps(s);
-  // Only commit after all data has been copied. No audio or history is lost on allocation failure.
-  installResident(s,data,map);s.segments=[[0,data.length]];return saved;
+  const data=yield* copyRangesSteps(s.samples,s.segments.filter(([a])=>!isPatch(a)),count),mapped=residentRanges(map,original);
+  requireThat(mapped!==null,'Unable to compact edited source.');
+  installResident(s,data,map);s.segments=mapped;return saved;
 }
 function autoCompactSound(s,force=false){return runSteps(autoCompactSoundSteps(s,force))}
 function* reclaimSourcesSteps(force=false,exclude=null){
@@ -673,10 +795,11 @@ function* reclaimSourcesSteps(force=false,exclude=null){
   return saved;
 }
 function* compactSoundSteps(s){
-  if(s.frames===s.samples.length&&!s.origin)return false;
-  requireThat(s.frames===s.samples.length||canCopyResident(s,s.frames*4),'Compaction would exceed the temporary memory budget. Remove another slot or keep a shorter excerpt first.');
-  const data=s.frames===s.samples.length?s.samples:yield* ownSamplesSteps(s);
-  installResident(s,data,[[0,data.length]]);s.segments=[[0,data.length]];s.frames=data.length;s.origin=null;s.undo=[];s.redo=[];return true;
+  const contiguous=!s.patches.size&&s.frames===s.samples.length&&s.segments.length===1&&s.segments[0][0]===0;
+  if(contiguous&&!s.origin)return false;
+  requireThat(contiguous||canCopyResident(s,s.frames*4),'Compaction would exceed the temporary memory budget. Remove another slot or keep a shorter excerpt first.');
+  const data=contiguous?s.samples:yield* ownSamplesSteps(s);
+  installResident(s,data,[[0,data.length]]);s.segments=[[0,data.length]];s.frames=data.length;s.origin=null;s.undo=[];s.redo=[];s.patches.clear();s.nextPatch=0;s.pasteCreated=false;return true;
 }
 function compactSound(s){return runSteps(compactSoundSteps(s))}
 /* Reload a snapshot only when its samples were dropped from RAM. The original File
@@ -691,8 +814,8 @@ async function loadResidentFor(s,item){
     const raw=await decodeFile(s.origin.file,budget);
     requireThat(raw.rate===s.origin.rate&&raw.samples.length===s.origin.frames&&raw.channels===s.origin.channels&&raw.bits===s.origin.bits,'Original source format or length changed.');
     requireThat(!s.origin.fingerprint||await runSliced(sourceFingerprintSteps(raw.samples))===s.origin.fingerprint,'Original source audio changed.');
-    const map=item.originSegments.map(x=>x.slice());
-    if(raw.samples.length*4-item.frames*4>=AUTO_COMPACT_BYTES&&canCopyResident(s,item.frames*4,raw.samples.byteLength)){const data=await runSliced(copyRangesSteps(raw.samples,map));requireThat(data.length===item.frames,'Original selection length mismatch.');return {data,map}}
+    const map=item.originSegments.filter(([a])=>!isPatch(a)).map(x=>x.slice()),count=baseFrames(map);
+    if(raw.samples.length*4-count*4>=AUTO_COMPACT_BYTES&&canCopyResident(s,count*4,raw.samples.byteLength)){const data=await runSliced(copyRangesSteps(raw.samples,map));requireThat(data.length===count,'Original selection length mismatch.');return {data,map}}
     return {data:raw.samples,map:[[0,raw.samples.length]]};
   }catch(e){throw new Error('Could not reload the original source: '+(e.message||e)+'. Current audio and history were preserved. Keep the original file accessible or free memory from other slots.')}
 }
@@ -700,7 +823,7 @@ async function historyStepBacked(s,redo=false){
   const from=redo?s.redo:s.undo,to=redo?s.undo:s.redo;if(!from.length)return false;
   const item=from[from.length-1],current=snapshot(s,'gain' in item),resident=await loadResidentFor(s,item);
   if(resident){requireThat(resolveSnapshot(s,item,resident.map)!==null,'Unable to restore this cut.');installResident(s,resident.data,resident.map)}
-  restoreSnapshot(s,item);from.pop();pushHistory(to,current);
+  restoreSnapshot(s,item);from.pop();recordHistory(s,to,current);prunePatches(s);
   try{await runSliced(autoCompactSoundSteps(s))}catch(e){console.warn('[RTS Studio] Undo restored; automatic compaction deferred:',e.message||e)}return true;
 }
 function resetTarget(s){
@@ -710,7 +833,48 @@ function resetTarget(s){
 async function resetBacked(s){
   const current=snapshot(s,true),target=resetTarget(s),resident=await loadResidentFor(s,target);
   if(resident){requireThat(resolveSnapshot(s,target,resident.map)!==null,'Unable to restore this source.');installResident(s,resident.data,resident.map)}
-  restoreSnapshot(s,target);pushHistory(s.undo,current);s.redo=[];
+  restoreSnapshot(s,target);recordHistory(s,s.undo,current);s.redo=[];prunePatches(s);
+}
+/* Selection edits: each new block is immutable and addressed independently of the
+   original file. Only the changed samples are copied; history retains references. */
+function* copySelectionSteps(s,a,b,budget){
+  checkSource(b-a,s.rate,budget);return yield* copyTimelineSteps(s,a,b);
+}
+function* transformSelectionSteps(s,a,b,kind,db=0){
+  requireThat(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b<=s.frames&&b>a,'Select a nonempty range first.');
+  requireThat(['in','out','gain'].includes(kind),'Unknown selection effect.');
+  requireThat(kind!=='gain'||Number.isFinite(db)&&db>=-60&&db<=60,'Selection gain must be between -60 and +60 dB.');
+  if(kind==='gain'&&db===0)return false;
+  const n=b-a,factor=dbGain(db);checkSource(n,s.rate,transactionBudget());
+  const data=yield* copyTimelineSteps(s,a,b,(x,i)=>x*(kind==='gain'?factor:n===1?0:kind==='in'?i/(n-1):(n-1-i)/(n-1)));
+  commitPatch(s,a,b,data,false);return true;
+}
+function commitPatch(s,a,b,data,insert){
+  requireThat(data instanceof Float32Array&&data.length>0&&data.length<PATCH_STRIDE,'Invalid edited audio block.');
+  requireThat(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&a<=b&&b<=s.frames,'Invalid edit range.');
+  const start=PATCH_BASE+s.nextPatch*PATCH_STRIDE,end=start+data.length;
+  requireThat(Number.isSafeInteger(end),'Edit history address limit reached. Compact source to continue.');
+  const n=s.frames-(b-a)+data.length;checkSource(n,s.rate);checkSource(data.length,s.rate,transactionBudget());
+  const parts=mergeSegments([...segmentRange(s.segments,0,a),[start,end],...segmentRange(s.segments,b,s.frames)]);
+  requireThat(parts.length<=MAX_SEGMENTS&&(!s.origin||originalRanges(s,parts).length<=MAX_SEGMENTS),'Too many edit segments. Compact source to continue.');
+  const before=snapshot(s),[v0,v1]=s.view,span=v1-v0;
+  const nextView=insert?viewBounds({rate:s.rate,frames:n},a<v0||a>v1?a:v0,span):s.view.slice();
+  s.patches.set(start,{samples:data,envelope:null});s.nextPatch++;
+  recordHistory(s,s.undo,before);s.redo=[];s.segments=parts;s.frames=n;s.selection=[a,a+data.length];s.view=nextView;s.matchStamp=null;s.envelopeError=null;clearCache(s);prunePatches(s);
+}
+function* pasteBlockSteps(s,a,clip){
+  requireThat(clip?.samples?.length,'Audio clipboard is empty.');
+  const rate=s?s.rate:clip.rate,n=Math.max(1,Math.round(clip.samples.length*rate/clip.rate));
+  checkSource(n,rate,transactionBudget());
+  if(s)checkSource(s.frames+n,rate);
+  const data=rate===clip.rate?yield* copyRangesSteps(clip.samples,[[0,clip.samples.length]]):yield* resampleSteps(clip.samples,clip.rate,rate);
+  requireThat(data.length===n,'Unexpected pasted sample count.');
+  if(rate!==clip.rate)for(let i=0;i<data.length;i++){
+    if(i&&!(i&65535))yield;
+    requireThat(Number.isFinite(data[i])&&Math.abs(data[i])<=MAX_LOCAL_AMPLITUDE,'Resampled audio exceeds safe floating-point headroom. Reduce selection gain and copy again.');
+  }
+  if(s){commitPatch(s,a,a,data,true);return s}
+  return newSound({samples:data,rate,channels:1,bits:16,codec:'Clipboard PCM'},'RTS'+(state.selected+1));
 }
 /* One envelope definition for the renderer and the visual fade guide.
    Overlapping linear fades use the lower gain, never amplify the source. */
@@ -1022,7 +1186,7 @@ async function openBank(file){
   if(state.busy){status('Please wait for the current audio operation to finish.','warn');return}if(!file||!confirmDiscard())return;
   await operation(async()=>{
     status('Reading and decoding '+file.name+'…');
-    await runSliced(reclaimSourcesSteps(true));const entries=await readRTSIndex(file),sounds=Array(SLOT_COUNT).fill(null);let budget=transactionBudget(sourceBytes(state.slots)),fillers=0,fillerProfile=null,renamed=0;
+    await runSliced(reclaimSourcesSteps(true));const entries=await readRTSIndex(file),sounds=Array(SLOT_COUNT).fill(null);let budget=transactionBudget(sourceBytes(state.slots)+sourceBytes(state.emptyRedo)),fillers=0,fillerProfile=null,renamed=0;
     for(const [i,e] of entries.entries()){
       const backing=file.slice(e.pos,e.pos+e.size);
       if(e.name===silenceName(i)&&e.size<=44144){const bytes=await readSlice(file,e.pos,e.pos+e.size),candidate={name:e.name,bytes};if(isSilentPlaceholder(candidate,i)){fillers++;const v=viewOf(bytes);fillerProfile=fillerProfile||v.getUint32(24,true)+':'+v.getUint16(34,true);continue}}
@@ -1031,7 +1195,7 @@ async function openBank(file){
       }catch(err){throw new Error('Slot '+(i+1)+' ('+e.name+'): '+err.message)}
     }
     const wasLinked=state.linkFades;
-    clearPreparedDownload();pickerEpoch++;state.slots=sounds;state.selected=Math.max(0,sounds.findIndex(Boolean));state.master=0;state.protect=true;state.dirty=false;
+    clearPreparedDownload();pickerEpoch++;state.slots=sounds;state.emptyRedo=Array(10).fill(null);state.selected=Math.max(0,sounds.findIndex(Boolean));state.master=0;state.protect=true;state.dirty=false;
     // The RTS stores the processed PCM, not editable fade metadata. Never
     // apply previously chosen fades a second time on opening an existing bank.
     state.linkFades=false;
@@ -1054,13 +1218,13 @@ async function importSounds(files,replaceIndex=null){
     return {fadeIn:settings.fadeIn,fadeOut:settings.fadeOut};
   });
   await operation(async()=>{
-    const saved=await runSliced(reclaimSourcesSteps(true));const sounds=[];let budget=transactionBudget(destinations.reduce((sum,i)=>sum+(state.slots[i]?.samples.byteLength||0),0));
+    const saved=await runSliced(reclaimSourcesSteps(true));const sounds=[];let budget=transactionBudget(destinations.reduce((sum,i)=>sum+soundBytes(state.slots[i])+soundBytes(state.emptyRedo[i]),0));
     for(const [n,f] of incoming.entries()){status('Decoding '+(n+1)+' / '+incoming.length+': '+f.name+'…');try{const sound=newSound(await decodeFile(f,budget),makeName(f.name,destinations[n]),f);Object.assign(sound,fadePlan[n]);sounds.push(sound);budget-=sound.samples.byteLength}catch(e){throw new Error(f.name+': '+e.message)}}
-    for(let i=0;i<sounds.length;i++)state.slots[destinations[i]]=sounds[i];
+    for(let i=0;i<sounds.length;i++){state.slots[destinations[i]]=sounds[i];state.emptyRedo[destinations[i]]=null}
     state.selected=destinations[0];markDirty();status('Imported '+sounds.length+' sound'+(sounds.length===1?'':'s')+'. '+state.slots.filter(Boolean).length+' / 10 slots filled.'+(saved?' Automatically released '+(saved/MiB).toFixed(1)+' MiB of discarded PCM; Undo remains available.':''),'good')
   })
 }
-function swapSlots(a,b){if(state.busy||!Number.isInteger(a)||!Number.isInteger(b)||a===b||a<0||b<0||a>=SLOT_COUNT||b>=SLOT_COUNT)return;cancelWheelZoom();stopPlayback(false);cancelMeter();[state.slots[a],state.slots[b]]=[state.slots[b],state.slots[a]];state.selected=b;markDirty();render()}
+function swapSlots(a,b){if(state.busy||!Number.isInteger(a)||!Number.isInteger(b)||a===b||a<0||b<0||a>=SLOT_COUNT||b>=SLOT_COUNT)return;cancelWheelZoom();stopPlayback(false);cancelMeter();[state.slots[a],state.slots[b]]=[state.slots[b],state.slots[a]];[state.emptyRedo[a],state.emptyRedo[b]]=[state.emptyRedo[b],state.emptyRedo[a]];state.selected=b;markDirty();render()}
 function createSlot(i,s){
   const row=document.createElement('div');row.className='slot'+(i===state.selected?' selected':'');row.tabIndex=0;row.setAttribute('role','group');row.setAttribute('aria-label',keyLabel(i)+', '+(s?s.name:'empty'));row.draggable=!!s&&!state.busy&&!DEVICE.mobile;
   const key=document.createElement('span');key.className='key';key.textContent=keyLabel(i);
@@ -1086,6 +1250,7 @@ function* buildEnvelopeSteps(s){
 }
 function buildEnvelope(s){return runSteps(buildEnvelopeSteps(s))}
 function sourcePeak(s,a,b){
+  if(isPatch(a)){const key=patchKey(a),block=s.patches.get(key);requireThat(block,'Missing edited waveform block.');return sourcePeak(block,a-key,b-key)}
   a=clamp(a,0,s.samples.length);b=clamp(b,a,s.samples.length);let min=0,max=0;
   const data=s.samples,left=Math.min(b,Math.ceil(a/PEAK_BLOCK)*PEAK_BLOCK),right=Math.max(left,Math.floor(b/PEAK_BLOCK)*PEAK_BLOCK);
   for(let i=a;i<left;i++){const x=data[i];if(x<min)min=x;if(x>max)max=x}
@@ -1113,19 +1278,31 @@ function timelinePeak(s,a,b){
 let waveCache=null,drag=null,envelopeJob=null,wheelZoom=null,wheelZoomFrame=null;
 const fitToggleMemory=new WeakMap();
 function cancelEnvelope(){if(envelopeJob){cancelWork(envelopeJob);envelopeJob=null}}
+const NO_PATCH_BLOCKS=Object.freeze([]);
+function activePatchBlocks(s){
+  if(!s.patches?.size)return NO_PATCH_BLOCKS;
+  if(s.patchView?.segments===s.segments)return s.patchView.blocks;
+  const blocks=new Set();for(const [a] of s.segments)if(isPatch(a))blocks.add(s.patches.get(patchKey(a)));
+  const list=[...blocks];s.patchView={segments:s.segments,blocks:list};return list;
+}
+function envelopeReady(s){return (!baseFrames(s.segments)||!!s.envelope)&&activePatchBlocks(s).every(b=>!!b.envelope)}
+function* buildSoundEnvelopeSteps(s){
+  if(baseFrames(s.segments)&&!s.envelope)yield* buildEnvelopeSteps(s);
+  for(const block of activePatchBlocks(s))if(!block.envelope)yield* buildEnvelopeSteps(block);
+}
 function prepareEnvelope(s){
-  if(envelopeJob&&(envelopeJob.sound!==s||envelopeJob.data!==s.samples))cancelEnvelope();
-  if(s.envelope)return true;
+  if(envelopeJob&&(envelopeJob.sound!==s||envelopeJob.data!==s.samples||envelopeJob.revision!==s.revision))cancelEnvelope();
+  if(envelopeReady(s))return true;
   if(s.envelopeError===s.samples)return false;
   if(!envelopeJob){
-    const job={cancelled:false,iterator:null,sound:s,data:s.samples};envelopeJob=job;
-    runSliced(buildEnvelopeSteps(s),job).then(()=>{
+    const job={cancelled:false,iterator:null,sound:s,data:s.samples,revision:s.revision};envelopeJob=job;
+    runSliced(buildSoundEnvelopeSteps(s),job).then(()=>{
       if(envelopeJob===job){envelopeJob=null;waveCache=null;drawWave()}
     },e=>{
       if(envelopeJob===job){envelopeJob=null;s.envelopeError=s.samples;waveCache=null;drawWave();console.warn('[RTS Studio] Waveform unavailable:',e.message||e)}
     });
   }
-  return !!s.envelope;
+  return envelopeReady(s);
 }
 function zoomBounds(s,view,factor,fraction){
   const [a,b]=view,len=b-a;
@@ -1176,16 +1353,23 @@ function updateTransportTime(t,position){
   const cls='transport-time'+(t?(paused?' paused':' active'):'');
   if(el.className!==cls)el.className=cls;
 }
+function refreshClipboardControls(s,range){
+  const busy=state.busy,clip=state.clipboard;
+  for(const id of ['copyRange','rangeFadeIn','rangeFadeOut','applyRangeGain','rangeGain'])$(id).disabled=busy||!range;
+  $('pasteRange').disabled=busy||!clip;$('clearClipboard').disabled=busy||!clip;
+  $('clipboardInfo').textContent=clip?'Clipboard: '+clock(clip.samples.length/clip.rate)+' · '+clip.rate.toLocaleString('en-US')+' Hz · '+(clip.samples.byteLength/MiB).toFixed(2)+' MiB':'Audio clipboard is empty.';
+}
 function updateTimeline(){
   const s=state.slots[state.selected],busy=state.busy,controls=['trimStart','trimEnd','applyRange','selectAll','clearRange','fitAll','fitSelection','zoomIn','zoomOut','panLeft','panRight','pan','undo','redo','keepRange','deleteRange','compactSource'];
   for(const id of controls)$(id).disabled=!s||busy;
-  if(!s){$('timeStart').textContent=$('timeEnd').textContent='00:00.000';$('timeMiddle').textContent='';$('trimStart').value=$('trimEnd').value='00:00.000';$('selectionInfo').textContent='No selection';$('editInfo').textContent='Cuts are non-destructive. Undo and redo preserve the original audio.';$('pan').value=0;drawWave();return}
+  refreshClipboardControls(s,!!s&&currentSelection(s)[1]>currentSelection(s)[0]);
+  if(!s){$('redo').disabled=busy||!state.emptyRedo[state.selected];$('timeStart').textContent=$('timeEnd').textContent='00:00.000';$('timeMiddle').textContent='';$('trimStart').value=$('trimEnd').value='00:00.000';$('selectionInfo').textContent='No selection';$('editInfo').textContent='Cuts are non-destructive. Undo and redo preserve the original audio.';$('pan').value=0;drawWave();return}
   const [a,b]=currentSelection(s),canCut=b>a;
   updateViewportControls(s);
   $('trimStart').value=clock(a/s.rate);$('trimEnd').value=clock(b/s.rate);
   $('selectionInfo').textContent=canCut?clock((b-a)/s.rate)+' selected':'Cursor '+clock(a/s.rate);
   $('keepRange').disabled=busy||!canCut||b-a===s.frames;$('deleteRange').disabled=busy||!canCut||b-a===s.frames;$('fitSelection').disabled=busy||!canCut;
-  $('undo').disabled=busy||!s.undo.length;$('redo').disabled=busy||!s.redo.length;$('compactSource').disabled=busy||(s.frames===s.samples.length&&(!s.origin||s.origin.frames===s.frames));
+  $('undo').disabled=busy||!s.undo.length&&!s.pasteCreated;$('redo').disabled=busy||!s.redo.length;$('compactSource').disabled=busy||(!s.patches.size&&s.frames===s.samples.length&&(!s.origin||s.origin.frames===s.frames));
   const ranges=s.origin?originalRanges(s):s.segments; $('editInfo').textContent='Output '+clock(audioDuration(s))+' · Original '+clock(originalFrames(s)/s.rate)+' · '+ranges.length+' segment'+(ranges.length===1?'':'s')+'. '+(s.origin?'File-backed Undo / Reset; discarded PCM can leave memory.':'Cuts are reversible within the bounded history until source compaction.');
   drawWave();
 }
@@ -1208,7 +1392,7 @@ function drawFadeGuide(c,w,h,v0,v1,ratio,full,fi,fo,dpr){
 function drawWave(){
   if(wheelZoom)applyWheelZoom();
   const s=state.slots[state.selected],t=transportHere(s),position=t?transportFrame(t):null;
-  if(envelopeJob&&(!s||envelopeJob.sound!==s||envelopeJob.data!==s.samples||state.busy))cancelEnvelope();
+  if(envelopeJob&&(!s||envelopeJob.sound!==s||envelopeJob.data!==s.samples||envelopeJob.revision!==s.revision||state.busy))cancelEnvelope();
   if(t)followPlaybackView(s,position);updateTransportTime(t,position);
   const canvas=$('wave'),rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
   const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
@@ -1219,14 +1403,15 @@ function drawWave(){
   const {fi,fo,full}=fadeSpec(s,rate),fadeKey=rate+':'+fi+':'+fo;
   // A wide view of a long PCM source may need millions of samples. Show a
   // truthful temporary label rather than blocking the main thread or faking peaks.
-  const needsEnvelope=s.samples.length>(DEVICE.mobile?750000:2000000)&&Math.ceil(len/w)+1>=PEAK_BLOCK;
-  const waiting=needsEnvelope&&!s.envelope&&(state.busy||!prepareEnvelope(s));
+  const threshold=DEVICE.mobile?750000:2000000;
+  const needsEnvelope=(s.samples.length>threshold||s.frames>threshold||activePatchBlocks(s).some(b=>b.samples.length>threshold))&&Math.ceil(len/w)+1>=PEAK_BLOCK;
+  const waiting=needsEnvelope&&!envelopeReady(s)&&(state.busy||!prepareEnvelope(s));
   if(!waveCache||waveCache.waiting!==waiting||waveCache.sound!==s||waveCache.revision!==s.revision||waveCache.fadeKey!==fadeKey||waveCache.v0!==v0||waveCache.v1!==v1||waveCache.w!==w||waveCache.h!==h){
     const base=document.createElement('canvas');base.width=w;base.height=h;const bc=base.getContext('2d');bc.fillStyle='#10151d';bc.fillRect(0,0,w,h);
     bc.strokeStyle='#303945';bc.lineWidth=dpr;bc.beginPath();for(let k=0;k<=4;k++){const x=k*w/4;bc.moveTo(x,0);bc.lineTo(x,h)}bc.moveTo(0,h/2);bc.lineTo(w,h/2);bc.stroke();
     if(waiting){bc.fillStyle='#a1adbd';bc.font=(12*dpr)+'px system-ui';bc.textAlign='center';bc.fillText(s.envelopeError===s.samples?'Waveform unavailable — zoom in to inspect':'Building waveform…',w/2,h/2)}
     else{bc.strokeStyle='#e3b668';bc.lineWidth=Math.max(1,dpr*.7);bc.beginPath();
-      for(let x=0;x<w;x++){const a=Math.min(v1-1,Math.floor(v0+x*len/w)),b=Math.min(v1,Math.max(a+1,Math.ceil(v0+(x+1)*len/w))),[min,max]=timelinePeak(s,a,b),fade=fi||fo?fadeBinWeight(a*ratio,b===s.frames?full-1:Math.max(a,b-1)*ratio,full,fi,fo):1;bc.moveTo(x,(1-max*fade*.9)*h/2);bc.lineTo(x,(1-min*fade*.9)*h/2)}bc.stroke();
+      for(let x=0;x<w;x++){const a=Math.min(v1-1,Math.floor(v0+x*len/w)),b=Math.min(v1,Math.max(a+1,Math.ceil(v0+(x+1)*len/w))),[min,max]=timelinePeak(s,a,b),fade=fi||fo?fadeBinWeight(a*ratio,b===s.frames?full-1:Math.max(a,b-1)*ratio,full,fi,fo):1;bc.moveTo(x,(1-clamp(max*fade,-1,1)*.9)*h/2);bc.lineTo(x,(1-clamp(min*fade,-1,1)*.9)*h/2)}bc.stroke();
     }
     let offset=0;bc.strokeStyle='#8bd4aa';bc.setLineDash([3*dpr,4*dpr]);bc.beginPath();for(const [a,b] of (s.origin?originalRanges(s):s.segments)){offset+=b-a;if(offset>v0&&offset<v1){const x=(offset-v0)*w/len;bc.moveTo(x,0);bc.lineTo(x,h)}}bc.stroke();bc.setLineDash([]);
     drawFadeGuide(bc,w,h,v0,v1,ratio,full,fi,fo,dpr);
@@ -1298,7 +1483,7 @@ function render(){
   cancelWheelZoom();
   if(waveCache&&!state.slots.includes(waveCache.sound))waveCache=null;
   if(drag)discardWaveDrag(false);
-  $('memoryInfo').textContent='Source memory: '+(sourceBytes(state.slots)/MiB).toFixed(1)+' / '+DEVICE.source+' MiB · file-backed cuts automatically free discarded PCM';
+  $('memoryInfo').textContent='Audio memory (sources, edits, clipboard): '+(projectBytes()/MiB).toFixed(1)+' / '+DEVICE.source+' MiB · file-backed cuts automatically free discarded PCM';
   refreshPrepared();
   const count=state.slots.filter(Boolean).length;$('slots').replaceChildren(...state.slots.map((s,i)=>createSlot(i,s)));$('count').textContent=count+' / 10 loaded';$('progress').style.width=count*10+'%';
   const {rate,bits}=profile();$('bankInfo').textContent='IWAD · '+(count?12:0)+' entries · PCM '+rate.toLocaleString('en-US')+' Hz / '+bits+'-bit';
@@ -1339,8 +1524,8 @@ function normalizeSlots(all){
     commitNormalization(runSteps(iterator),candidates,all,key,mode,target);
   }catch(e){status(e.message,'error')}
 }
-function resetEdits(s){const target=resetTarget(s);requireThat(resolveSnapshot(s,target)!==null,'Original samples need to be reloaded.');const before=snapshot(s,true);restoreSnapshot(s,target);pushHistory(s.undo,before);s.redo=[]}
-$('newProject').onclick=()=>{if(state.busy||!confirmDiscard())return;cancelWheelZoom();stopPlayback(false);cancelMeter();clearPreparedDownload();pickerEpoch++;state.slots=Array(10).fill(null);state.selected=0;state.master=0;state.format='44100:16';state.protect=true;state.dirty=false;$('bankName').value='custom.rts';$('masterGain').value=0;$('format').value=state.format;$('protect').checked=true;render();status('New empty bank. Add one to ten audio files to get started.')};
+function resetEdits(s){const target=resetTarget(s);requireThat(resolveSnapshot(s,target)!==null,'Original samples need to be reloaded.');const before=snapshot(s,true);restoreSnapshot(s,target);recordHistory(s,s.undo,before);s.redo=[];prunePatches(s)}
+$('newProject').onclick=()=>{if(state.busy||!confirmDiscard())return;cancelWheelZoom();stopPlayback(false);cancelMeter();clearPreparedDownload();pickerEpoch++;state.slots=Array(10).fill(null);state.emptyRedo=Array(10).fill(null);state.selected=0;state.master=0;state.format='44100:16';state.protect=true;state.dirty=false;$('bankName').value='custom.rts';$('masterGain').value=0;$('format').value=state.format;$('protect').checked=true;render();status('New empty bank. Add one to ten audio files to get started.')};
 /* All seven routes use native file inputs and the same transactional importer.
    Direct native clicks remain intact; keyboard shortcuts use a synchronous picker request.
    In particular, Android document providers can report RTS/VOC as generic binary. */
@@ -1510,7 +1695,7 @@ function selectTimeFields(reveal=true){
 }
 function rangeFieldsChanged(s){const [a,b]=currentSelection(s);return $('trimStart').value!==clock(a/s.rate)||$('trimEnd').value!==clock(b/s.rate)}
 function finishEditWithCompaction(s,message,cut=false){
-  if(!s.origin||reclaimableBytes(s)<AUTO_COMPACT_BYTES||!canCopyResident(s,s.frames*4)){
+  if(!s.origin||reclaimableBytes(s)<AUTO_COMPACT_BYTES||!canCopyResident(s,baseFrames(s.segments)*4)){
     render();status(message,'good');return;
   }
   return operation(async()=>{
@@ -1527,12 +1712,50 @@ function changeCut(keep){
   catch(e){status(e.message,'error');updateMeter(s)}
 }
 function undoCut(redo=false){
-  const s=selectedSound();if(!s)return;const history=redo?s.redo:s.undo,item=history[history.length-1];if(!item)return;
+  if(state.busy)return;
+  const i=state.selected,s=state.slots[i];
+  if(!s){
+    if(redo&&state.emptyRedo[i]){stopPlayback(false);cancelMeter();state.slots[i]=state.emptyRedo[i];state.emptyRedo[i]=null;if(state.linkFades){Object.assign(state.slots[i],state.fadeDefaults);state.slots[i].cache=null;state.slots[i].matchStamp=null}markDirty();render();status('Pasted sound restored.','good')}
+    return;
+  }
+  if(!redo&&!s.undo.length&&s.pasteCreated){stopPlayback(false);cancelMeter();s.cache=null;s.envelope=null;for(const block of s.patches.values())block.envelope=null;state.emptyRedo[i]=s;state.slots[i]=null;markDirty();render();status('Paste undone. Redo restores the sound.','good');return}const history=redo?s.redo:s.undo,item=history[history.length-1];if(!item)return;
   const message=redo?'Redo applied.':'Previous edit restored.';
   if(resolveSnapshot(s,item)===null)return operation(async()=>{status('Reloading original samples for '+(redo?'Redo':'Undo')+'…');await historyStepBacked(s,redo);markDirty();status(message,'good')});
   try{stopPlayback(false);cancelMeter();if(historyStep(s,redo)){markDirty();return finishEditWithCompaction(s,message)}}
   catch(e){status(e.message||String(e),'error');updateMeter(s)}
 }
+function selectionForEdit(s){
+  if(!s||state.busy)return null;
+  if(rangeFieldsChanged(s)&&!selectTimeFields(false))return null;
+  const [a,b]=currentSelection(s);return b>a?[a,b]:null;
+}
+$('copyRange').onclick=()=>{
+  const s=selectedSound(),range=selectionForEdit(s);if(!range)return;
+  return operation(async()=>{status('Copying selected audio…');const data=await runSliced(copySelectionSteps(s,...range,transactionBudget(clipboardBytes())));state.clipboard={samples:data,rate:s.rate};status('Copied '+clock(data.length/s.rate)+' to the audio clipboard.','good')});
+};
+$('clearClipboard').onclick=()=>{if(state.busy)return;state.clipboard=null;render();status('Audio clipboard cleared. Sound bank unchanged.','good')};
+$('pasteRange').onclick=()=>{
+  if(state.busy||!state.clipboard)return;
+  const i=state.selected,s=state.slots[i],clip=state.clipboard;
+  if(s&&rangeFieldsChanged(s)&&!selectTimeFields(false))return;
+  const a=s?currentSelection(s)[0]:0;
+  return operation(async()=>{
+    status('Pasting audio at the edit cursor…');const result=await runSliced(pasteBlockSteps(s,a,clip));
+    if(!s){Object.assign(result,state.fadeDefaults);result.pasteCreated=true;result.selection=[0,result.frames];state.slots[i]=result;state.emptyRedo[i]=null}
+    markDirty();status('Pasted '+clock((s?result.selection[1]-result.selection[0]:result.frames)/result.rate)+'. Existing audio preserved. Undo is available.','good');
+  });
+};
+function applySelectionEffect(kind){
+  const s=selectedSound(),range=selectionForEdit(s);if(!range)return;
+  const raw=$('rangeGain').value.trim(),db=Number(raw);
+  if(kind==='gain'&&(!raw||!Number.isFinite(db)||db< -60||db>60)){status('Selection gain must be between -60 and +60 dB.','error');return}
+  if(kind==='gain'&&db===0){status('Selection gain is already 0 dB. No change made.');return}
+  return operation(async()=>{
+    status('Processing selected audio…');if(await runSliced(transformSelectionSteps(s,...range,kind,db))){markDirty();status((kind==='gain'?'Selection gain applied ('+gainLabel(db)+').':kind==='in'?'Fade in applied to selection.':'Fade out applied to selection.')+' Undo is available.','good')}
+  });
+}
+$('rangeFadeIn').onclick=()=>applySelectionEffect('in');$('rangeFadeOut').onclick=()=>applySelectionEffect('out');$('applyRangeGain').onclick=()=>applySelectionEffect('gain');
+$('rangeGain').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!e.repeat)return applySelectionEffect('gain')}};
 $('applyRange').onclick=selectTimeFields;for(const id of ['trimStart','trimEnd'])$(id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();selectTimeFields()}};
 $('selectAll').onclick=()=>{const s=selectedSound();if(s){s.selection=[0,s.frames];commitEditCursor(s);updateTimeline()}};
 $('clearRange').onclick=()=>{const s=selectedSound();if(s){const a=currentSelection(s)[0];s.selection=[a,a];commitEditCursor(s);updateTimeline()}};
@@ -1680,7 +1903,7 @@ function toggleShortcutCheck(id){
   const element=$(id);if(element.disabled)return;
   element.checked=!element.checked;return element.onchange?.({target:element});
 }
-const SHORTCUT_FORMAT='RTS Studio Shortcuts',SHORTCUT_VERSION=2,SHORTCUT_LIMIT=65536,SHORTCUT_STORAGE='RTSStudio.shortcuts.v1';
+const SHORTCUT_FORMAT='RTS Studio Shortcuts',SHORTCUT_VERSION=3,SHORTCUT_LIMIT=65536,SHORTCUT_STORAGE='RTSStudio.shortcuts.v1';
 const shortcutActions=new Map();
 function shortcutAction(id,label,group,key,run,control=null){shortcutActions.set(id,{id,label,group,key,run,control})}
 function buttonAction(id,label,group,key=null,control=id){shortcutAction(id,label,group,key,()=>clickShortcutControl(control),control)}
@@ -1728,6 +1951,13 @@ buttonAction('selectAll','Select all','Editing');
 buttonAction('clearRange','Clear selection','Editing');
 buttonAction('keepRange','Keep selection','Editing','K');
 buttonAction('deleteRange','Delete selection','Editing','Delete');
+buttonAction('copyRange','Copy selection','Editing','Ctrl+C');
+buttonAction('pasteRange','Paste at cursor','Editing','Ctrl+V');
+buttonAction('clearClipboard','Clear audio clipboard','Editing');
+buttonAction('rangeFadeIn','Fade in selection','Editing');
+buttonAction('rangeFadeOut','Fade out selection','Editing');
+buttonAction('applyRangeGain','Apply selection gain','Editing');
+focusAction('focusRangeGain','Focus selection gain','Controls','rangeGain');
 buttonAction('undo','Undo','Editing','Ctrl+Z');
 buttonAction('redo','Redo','Editing');
 buttonAction('remove','Remove sound','Editing');
@@ -1806,14 +2036,13 @@ function keyboardShortcut(e){
 function defaultShortcuts(){return Object.fromEntries([...shortcutActions].map(([id,a])=>[id,a.key]))}
 function validShortcutObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value)}
 function validateShortcutConfig(value){
-  requireThat(validShortcutObject(value)&&value.format===SHORTCUT_FORMAT&&(value.version===1||value.version===SHORTCUT_VERSION)&&validShortcutObject(value.bindings),'Invalid shortcut JSON format or version.');
+  requireThat(validShortcutObject(value)&&value.format===SHORTCUT_FORMAT&&([1,2,SHORTCUT_VERSION].includes(value.version))&&validShortcutObject(value.bindings),'Invalid shortcut JSON format or version.');
   for(const key of Object.keys(value))requireThat(['format','version','bindings'].includes(key),'Unknown shortcut JSON field: '+key);
   const result=defaultShortcuts(),seen=new Map();
   // v1 did not assign Delete or Undo by default. Validate the old mapping
   // exactly as it was used before adding defaults to available keys.
-  const legacy=value.version===1;
-  const newDefaults=['deleteRange','undo'];
-  if(legacy)for(const id of newDefaults)result[id]=null;
+  const newDefaults=value.version===1?['deleteRange','undo','copyRange','pasteRange']:value.version===2?['copyRange','pasteRange']:[];
+  for(const id of newDefaults)result[id]=null;
   for(const [id,binding] of Object.entries(value.bindings)){
     requireThat(shortcutActions.has(id),'Unknown shortcut action: '+id);
     result[id]=normalizeShortcut(binding);
@@ -1823,7 +2052,7 @@ function validateShortcutConfig(value){
     requireThat(!seen.has(key),'Shortcut conflict: '+key+' is assigned to '+(shortcutActions.get(seen.get(key))?.label||'another action')+' and '+shortcutActions.get(id).label+'.');
     seen.set(key,id);
   }
-  if(legacy)for(const id of newDefaults){
+  for(const id of newDefaults){
     const key=shortcutActions.get(id).key;
     if(!result[id]&&!seen.has(key)){result[id]=key;seen.set(key,id)}
   }
@@ -1841,12 +2070,12 @@ function refreshShortcutIndex(){shortcutIndex=new Map(Object.entries(activeShort
 function shortcutNotice(message,kind=''){const el=$('shortcutStatus');el.textContent=message;el.className='status'+(kind?' '+kind:'')}
 function readStoredShortcuts(){
   let legacy=false;
-  try{const stored=window.localStorage?.getItem(SHORTCUT_STORAGE);if(stored)activeShortcuts=parseShortcutJSON(stored,version=>{legacy=version===1})}
+  try{const stored=window.localStorage?.getItem(SHORTCUT_STORAGE);if(stored)activeShortcuts=parseShortcutJSON(stored,version=>{legacy=version<SHORTCUT_VERSION})}
   catch(e){shortcutNotice('Saved shortcut settings could not be read. Defaults are active. Load your JSON backup if needed.','warn')}
   shortcutDraft={...activeShortcuts};refreshShortcutIndex();
   if(legacy){
     const persisted=writeStoredShortcuts();
-    shortcutNotice('Shortcut settings upgraded. Delete and Undo defaults were added where available. '+(persisted?'Saved in this browser.':'Download a JSON backup to preserve the upgraded settings.'),'good');
+    shortcutNotice('Shortcut settings upgraded. New editing defaults were added where available. '+(persisted?'Saved in this browser.':'Download a JSON backup to preserve the upgraded settings.'),'good');
   }
 }
 function writeStoredShortcuts(){
@@ -1857,7 +2086,7 @@ function setShortcutHint(element,key){
   if(key)element.setAttribute('aria-keyshortcuts',key.replace(/^Ctrl(?=\+)/,'Control'));else element.removeAttribute('aria-keyshortcuts');
 }
 function refreshShortcutHints(){
-  $('shortcutSummary').textContent=[['Slots',Array.from({length:SLOT_COUNT},(_,i)=>activeShortcuts['slot'+(i+1)]===String((i+1)%10)).every(Boolean)?'1–9, 0':'Custom'],['Play',activeShortcuts.play],['Add',activeShortcuts.addAudio],['Fit',activeShortcuts.fitToggle],['Keep',activeShortcuts.keepRange],['Delete',activeShortcuts.deleteRange],['Undo',activeShortcuts.undo],['Match',activeShortcuts.normalize]].filter(([,key])=>key).map(([label,key])=>label+': '+key).join(' · ');
+  $('shortcutSummary').textContent=[['Slots',Array.from({length:SLOT_COUNT},(_,i)=>activeShortcuts['slot'+(i+1)]===String((i+1)%10)).every(Boolean)?'1–9, 0':'Custom'],['Play',activeShortcuts.play],['Add',activeShortcuts.addAudio],['Fit',activeShortcuts.fitToggle],['Keep',activeShortcuts.keepRange],['Delete',activeShortcuts.deleteRange],['Undo',activeShortcuts.undo],['Copy',activeShortcuts.copyRange],['Paste',activeShortcuts.pasteRange],['Match',activeShortcuts.normalize]].filter(([,key])=>key).map(([label,key])=>label+': '+key).join(' · ');
   for(const [id,action] of shortcutActions)if(action.control)setShortcutHint($(action.control),activeShortcuts[id]);
   $('deleteRange').title='Delete the selected range'+(activeShortcuts.deleteRange?' ('+activeShortcuts.deleteRange+')':'');
   $('undo').title='Undo last edit'+(activeShortcuts.undo?' ('+activeShortcuts.undo+')':'');
@@ -1932,7 +2161,7 @@ async function loadShortcutFile(file){
     requireThat(Number.isInteger(file.size)&&file.size>0&&file.size<=SHORTCUT_LIMIT,'Shortcut JSON must be no larger than 64 KiB.');
     const buffer=await readBlobBuffer(file);if(token!==shortcutLoadToken)return;
     requireThat(buffer.byteLength===file.size&&buffer.byteLength<=SHORTCUT_LIMIT,'Invalid shortcut file size.');
-    let legacy=false;const valid=parseShortcutJSON(new TextDecoder('utf-8',{fatal:true}).decode(buffer),version=>{legacy=version===1});
+    let legacy=false;const valid=parseShortcutJSON(new TextDecoder('utf-8',{fatal:true}).decode(buffer),version=>{legacy=version<SHORTCUT_VERSION});
     if(shortcutDraftChanged()&&!window.confirm('Discard the unapplied shortcut draft and load this JSON?')){shortcutNotice('Shortcut import cancelled. Your settings are unchanged.','warn');return}
     commitShortcuts(valid,legacy?'Shortcut JSON upgraded and loaded. New editing defaults were added where available.':'Shortcut JSON loaded.');
   }catch(e){if(token===shortcutLoadToken)shortcutNotice((e.message||String(e))+' Your active shortcuts are unchanged.','error')}
@@ -1956,6 +2185,8 @@ function dispatchShortcut(e){
   if(e.defaultPrevented||e.cancelable===false||nativeShortcutControl(e.target))return;
   const key=keyboardShortcut(e);if(!key)return;
   const id=shortcutIndex.get(key);if(!id)return;
+  // Keep ordinary browser text copying available outside the waveform editor.
+  if(id==='copyRange'&&window.getSelection?.()?.toString())return;
   const identity=keyIdentity(e),held=handledKeys.has(identity);
   handledKeys.add(identity);e.preventDefault();
   if(held||e.repeat||state.busy||drag||document.hidden)return;
@@ -1971,7 +2202,7 @@ $('followPlayhead').onchange=e=>{state.follow=e.target.checked;drawWave()};
 $('play').onclick=()=>playSound(state.selected);
 $('playSelection').onclick=()=>{const s=selectedSound(),t=transportHere(s);if(s&&(!t||t.phase==='playing')&&((t&&t.selection)||!rangeFieldsChanged(s)||selectTimeFields()))return playSound(state.selected,true)};
 $('pause').onclick=()=>togglePause();$('stop').onclick=stopPlayback;
-$('remove').onclick=()=>{if(state.busy||!state.slots[state.selected])return;cancelWheelZoom();stopPlayback(false);cancelMeter();state.slots[state.selected]=null;markDirty();render();status('Sound removed. This key will contain a valid silent WAV on export.')};
+$('remove').onclick=()=>{if(state.busy||!state.slots[state.selected])return;cancelWheelZoom();stopPlayback(false);cancelMeter();state.slots[state.selected]=null;state.emptyRedo[state.selected]=null;markDirty();render();status('Sound removed. This key will contain a valid silent WAV on export.')};
 $('moveUp').onclick=()=>swapSlots(state.selected,state.selected-1);$('moveDown').onclick=()=>swapSlots(state.selected,state.selected+1);
 $('exportWav').onclick=()=>operation(async()=>{
   clearPreparedDownload();const s=state.slots[state.selected],{rate,bits}=profile(),size=limitFrames(s,rate)*bits/8;
