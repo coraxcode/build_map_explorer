@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>RTS Studio 2.9.3 | Remote Ridicule Sound Editor</title>
+<title>RTS Studio 2.9.4 | Remote Ridicule Sound Editor</title>
 <style>
 :root{--phi:1.618;--bg:#0e1116;--surface:#171c24;--surface2:#1c232e;--line:#303945;--text:#e9edf4;--muted:#a1adbd;--accent:#e3b668;--accent2:#f7d59c;--good:#8bd4aa;--bad:#ff9e9e;--u:8px;--r:13px;--shadow:0 12px 32px #0003;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button,input,select{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text)}button{cursor:pointer;padding:9px 13px;font-weight:650;transition:background .15s,border .15s;white-space:normal}button:hover:not(:disabled){border-color:var(--accent);background:#30313a}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#16120c;border-color:var(--accent)}button.primary:hover:not(:disabled){background:var(--accent2)}button.quiet{background:transparent}button.danger{color:var(--bad)}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0;cursor:pointer}input[type=text],input[type=number],select{padding:9px 10px;width:100%;min-width:0}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle}label{font-size:.84rem;color:var(--muted)}output,.numeric{font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.118rem);letter-spacing:-.05em;line-height:1.1}h2{font-size:1.12rem;letter-spacing:-.02em}h3{font-size:.94rem}p,.hint{font-size:.82rem;color:var(--muted);line-height:1.6}.eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:750}.shell{max-width:1510px;margin:auto;padding:21px 21px 34px}.header{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;margin:0 0 21px}.brand{display:flex;gap:13px;align-items:center}.logo{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;color:var(--accent);background:#27251f;border:1px solid #635031}.logo svg{width:31px;height:31px}.actions{display:flex;flex-wrap:wrap;gap:8px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}.project{padding:21px;margin-bottom:13px}.project .spread{flex-wrap:wrap}.project .spread .hint{overflow-wrap:anywhere}.project-top{display:grid;grid-template-columns:1fr minmax(240px,.618fr);gap:21px;align-items:end}.field{display:grid;gap:5px}.field > span:first-child{color:var(--muted);font-size:.82rem}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{color:var(--good);font-size:.82rem;font-weight:700;white-space:nowrap}.progress{height:5px;border-radius:8px;background:#303945;overflow:hidden;margin-top:13px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:13px;align-items:start}.left,.right{display:grid;gap:13px;min-width:0}.cardhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cardbody{padding:18px}.slots{display:grid;gap:6px;padding:10px}.slot{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid transparent;border-radius:9px;background:#11161e;cursor:pointer;min-width:0;text-align:left}.slot:hover{border-color:#536171}.slot.selected{border-color:var(--accent);background:#29271f}.slot.drop{border:2px dashed var(--accent);padding:8px}.key{font-size:.75rem;font-weight:750;letter-spacing:.02em;color:var(--accent);white-space:nowrap}.slottext{min-width:0}.slottext b,.slottext span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slottext b{font-size:.88rem}.slottext span{font-size:.72rem;color:var(--muted);margin-top:2px}.slot button{padding:4px;width:34px;height:35px;display:grid;place-items:center}.slot-actions{display:flex;gap:4px}.slot-actions button{flex:none}.transport-options{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}.transport-time{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}.transport-time.active{color:var(--text)}.transport-time.paused{color:var(--accent2)}.empty{color:#8490a0;font-weight:500!important}.dropzone{margin:0 10px 10px;padding:13px;border:1px dashed #536171;border-radius:9px;text-align:center;cursor:pointer}.dropzone:hover,.dropzone.drop{border-color:var(--accent);background:#29271f}.editor-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:13px;margin-bottom:13px}.wave{position:relative;height:194px;border:1px solid var(--line);border-radius:9px;background:#10151d;overflow:hidden}.wave canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none}.wave canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.wave-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}.wave-tools button{padding:7px 10px;font-size:.8rem}.wave-tools .spacer{flex:1}.selection-panel{background:#10151d;border:1px solid var(--line);border-radius:9px;padding:10px;display:grid;gap:9px;margin:0 0 13px}.selection-panel .field{min-width:0}.selection-panel input{font-variant-numeric:tabular-nums}.select-info{color:var(--accent2);font-size:.8rem;font-variant-numeric:tabular-nums}.navigation{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:4px 0}.navigation input{margin:0}.navigation button{padding:5px 10px}.timeline span{font-variant-numeric:tabular-nums;white-space:nowrap}.timeline .middle{color:var(--accent);text-align:center}.wave-hint{margin-bottom:8px}.small{font-size:.76rem}.memory-bar{margin-top:8px;font-size:.75rem;color:var(--muted)}.timeline{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:7px 0 13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}.metergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.metric{background:#10151d;border-radius:9px;padding:10px;min-width:0}.metric span{display:block;color:var(--muted);font-size:.73rem}.metric strong{display:block;font-size:clamp(.88rem,2vw,1.15rem);font-variant-numeric:tabular-nums;white-space:nowrap}.separator{height:1px;background:var(--line);margin:16px 0}.section{display:grid;gap:10px}.rowbuttons{display:flex;gap:7px;flex-wrap:wrap}.status{border-radius:9px;padding:11px 13px;border:1px solid var(--line);background:#151b24;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}.top-status{position:sticky;top:8px;z-index:9;margin-bottom:13px;box-shadow:0 4px 16px #0005;overflow-wrap:anywhere}.status.good{color:var(--good);border-color:#355947}.status.error{color:var(--bad);border-color:#764343}.status.warn{color:var(--accent2);border-color:#675333}.checkbox{display:flex;align-items:center;gap:7px;color:var(--text)}.footer{margin-top:13px;display:grid;gap:13px}.footer details{padding:13px 18px}.footer summary{cursor:pointer;font-size:.88rem;font-weight:650}.footer details p,.footer details ul{font-size:.82rem;line-height:1.65;color:var(--muted)}.footer details p{margin:8px 0}.footer details a{color:var(--accent2)}.footer details li{margin-bottom:4px}.mono{font-family:ui-monospace,Consolas,monospace}.hidden{display:none!important}.busy{cursor:progress}.badge{font-size:.72rem;color:var(--good);border:1px solid #355947;border-radius:99px;padding:4px 9px;white-space:nowrap}.badge.warn{color:var(--accent);border-color:#675333}
@@ -413,7 +413,7 @@ body[data-density=compact][data-fit-layout=desktop] #shortcutPanel[open]>summary
 <body>
 <div class="shell" id="studioShell">
 <header class="header">
-  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 16h4m3-7v14m6-20v26m6-22v18m6-13v8"/></svg></div><div><div class="eyebrow">Remote Ridicule Sound</div><h1>RTS Studio</h1><div class="hint" style="font-size:.72rem">Version 2.9.3</div></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 16h4m3-7v14m6-20v26m6-22v18m6-13v8"/></svg></div><div><div class="eyebrow">Remote Ridicule Sound</div><h1>RTS Studio</h1><div class="hint" style="font-size:.72rem">Version 2.9.4</div></div></div>
   <div class="actions"><button id="densityToggle" type="button" aria-pressed="false" title="Switch between comfortable and compact layouts">Compact view</button><button id="densityFit" type="button" title="Fit the compact workspace to the available browser window">Fit screen</button><button id="newProject" class="quiet">New bank</button><button id="openShortcuts" class="quiet" aria-controls="shortcutPanel">Shortcuts</button><label id="openRts" class="file-pick" for="rtsFile"><span>Open RTS</span><input id="rtsFile" type="file" aria-label="Open RTS bank"></label><span id="densityValidateMount"></span><button id="saveRts" class="primary">Export RTS</button></div>
 </header>
 <section class="card project" aria-label="Sound bank">
@@ -470,10 +470,10 @@ body[data-density=compact][data-fit-layout=desktop] #shortcutPanel[open]>summary
         <div class="spread"><label for="previewVolume">Preview volume (speakers only)</label><output id="previewValue">80%</output></div>
         <input id="previewVolume" type="range" min="0" max="100" value="80"></div></div>
         <div class="separator" style="margin:3px 0"></div>
-        <div class="controls"><div class="field"><label for="normMode">Match loudness using</label><select id="normMode"><option value="rms">RMS level (average)</option><option value="peak">Peak level</option></select></div><div class="field"><label for="target">Target level (dBFS)</label><input id="target" inputmode="text" type="number" min="-40" max="-1" step=".5" value="-10"></div></div>
+        <div class="controls"><div class="field"><label for="normMode">Match loudness using</label><select id="normMode"><option value="rms">RMS + smart limiter</option><option value="rms-linear">RMS (preserve dynamics)</option><option value="peak">Peak level</option></select></div><div class="field"><label for="target">Target level (dBFS)</label><input id="target" inputmode="text" type="number" min="-40" max="-1" step=".5" value="-10"></div></div>
         <div class="rowbuttons"><button class="primary" id="normalize">Match all sounds</button><button id="resetGains">Reset all gains</button></div>
         <label class="checkbox"><input id="protect" type="checkbox" checked> Prevent clipping automatically</label>
-        <p class="density-note">Matching adjusts individual gains without changing the original audio. Peak protection may reduce a sound below the requested average level.</p>
+        <p class="density-note">RMS + smart limiter matches the edited audio and gently limits isolated peaks. RMS (preserve dynamics) keeps linear gain only. Peak protection stays on; unreachable targets are reported before export. Original audio is unchanged.</p>
       </div>
     </section>
   </div>
@@ -861,7 +861,7 @@ function newSound(audio,name,source=null){
   const length=audio.samples.length;
   return {...audio,name,gain:0,segments:[[0,length]],frames:length,fadeIn:0,fadeOut:0,revision:0,undo:[],redo:[],selection:[0,0],view:[0,length],envelope:null,cache:null,
     origin:source?{file:source,frames:length,rate:audio.rate,channels:audio.channels,bits:audio.bits}:null,
-    sourceMap:[[0,length]],matchStamp:null,patches:new Map(),nextPatch:0,pasteCreated:false};
+    sourceMap:[[0,length]],matchStamp:null,smartLimiter:false,patches:new Map(),nextPatch:0,pasteCreated:false};
 }
 const state={slots:Array(10).fill(null),selected:0,master:0,protect:true,preview:.8,follow:true,format:'44100:16',busy:false,dirty:false,fadeDefaults:{fadeIn:0,fadeOut:0},linkFades:false,clipboard:null,emptyRedo:Array(10).fill(null)};
 function profile(){const [rate,bits]=state.format.split(':').map(Number);return {rate,bits}}
@@ -903,7 +903,7 @@ function originalFrames(s){return s.origin?s.origin.frames:s.samples.length}
 function snapshot(s,all=false){
   const snap={segments:s.segments.map(x=>x.slice()),frames:s.frames,selection:s.selection.slice(),view:s.view.slice()};
   if(s.origin)snap.originSegments=originalRanges(s);
-  if(all)Object.assign(snap,{gain:s.gain,fadeIn:s.fadeIn,fadeOut:s.fadeOut});return snap;
+  if(all)Object.assign(snap,{gain:s.gain,fadeIn:s.fadeIn,fadeOut:s.fadeOut,smartLimiter:!!s.smartLimiter});return snap;
 }
 function pushHistory(list,item){
   const cost=x=>x.segments.length+(x.originSegments?.length||0);
@@ -942,7 +942,7 @@ function restoreSnapshot(s,item){
   requireThat(mapped!==null,'Original samples need to be reloaded.');
   s.segments=mapped;s.frames=item.frames;s.selection=item.selection.slice();s.view=item.view.slice();
   if('gain' in item){
-    s.gain=item.gain;
+    s.gain=item.gain;s.smartLimiter=!!item.smartLimiter;
     // Per-sound history must not break an explicitly linked bank-wide fade.
     if(state.linkFades){s.fadeIn=state.fadeDefaults.fadeIn;s.fadeOut=state.fadeDefaults.fadeOut}
     else{s.fadeIn=item.fadeIn;s.fadeOut=item.fadeOut}
@@ -1079,7 +1079,7 @@ async function historyStepBacked(s,redo=false){
   try{await runSliced(autoCompactSoundSteps(s))}catch(e){console.warn('[RTS Studio] Undo restored; automatic compaction deferred:',e.message||e)}return true;
 }
 function resetTarget(s){
-  const n=originalFrames(s),item={segments:[[0,n]],frames:n,selection:[0,0],view:[0,n],gain:0,fadeIn:0,fadeOut:0};
+  const n=originalFrames(s),item={segments:[[0,n]],frames:n,selection:[0,0],view:[0,n],gain:0,fadeIn:0,fadeOut:0,smartLimiter:false};
   if(s.origin)item.originSegments=[[0,n]];return item;
 }
 async function resetBacked(s){
@@ -1152,35 +1152,142 @@ function* prepareSteps(s,rate,a=0,b=s.frames){
   return s.cache={key,data,peak,positive,negative,rms:Math.sqrt(power/data.length)};
 }
 function prepare(s,rate,a=0,b=s.frames){return runSteps(prepareSteps(s,rate,a,b))}
+
+/* Non-destructive look-ahead peak limiting for the recommended RMS match.
+   5 ms blocks, 45 ms release, -1 dBFS sample ceiling. A boundary gain is
+   constrained by the peaks on BOTH sides, so interpolation can never exceed
+   the safe gain within a block. Limit worst-case drive to 24 dB above the
+   linear peak-safe drive; extreme or mostly silent clips are reported.
+   Block power moments make target search independent of PCM length per probe.
+   Only a compact statistics/envelope array is retained with the one render
+   cache; the source, edits, clipboard and export format remain unchanged. */
+const MATCH_CEILING=dbGain(-1),MATCH_MAX_REDUCTION=24,MATCH_TOLERANCE=.15,MATCH_SILENT=1e-8;
+function limiterCeiling(bits){const unit=bits===8?128:32768;return Math.floor(MATCH_CEILING*unit)/unit}
+function* limiterStatsSteps(p,rate){
+  if(p.limiterStats?.rate===rate)return p.limiterStats;
+  const block=Math.max(1,Math.round(rate*.005)),n=p.data.length,count=Math.ceil(n/block);
+  // Four moments per block: max |sample|, sum x², sum x²t, sum x²t².
+  const stats=new Float64Array(count*4);
+  for(let k=0;k<count;k++){
+    if(k&&!(k&63))yield;
+    const start=k*block,len=Math.min(block,n-start);let peak=0,power=0,first=0,second=0;
+    for(let j=0;j<len;j++){const x=p.data[start+j],q=x*x,t=j/len;peak=Math.max(peak,Math.abs(x));power+=q;first+=q*t;second+=q*t*t}
+    const i=k*4;stats[i]=peak;stats[i+1]=power;stats[i+2]=first;stats[i+3]=second;
+  }
+  return p.limiterStats={rate,block,n,count,stats,release:-Math.expm1(-block/(rate*.045))};
+}
+function limiterCap(stats,k,ceiling){
+  if(k<0||k>=stats.count)return Infinity;
+  const peak=stats.stats[k*4];return peak>0?ceiling/peak:Infinity;
+}
+function* limiterPassSteps(stats,drive,ceiling,makeEnvelope=false){
+  const env=makeEnvelope?new Float64Array(stats.count+1):null;
+  let current=Math.min(drive,limiterCap(stats,0,ceiling)),power=0,lowest=current;
+  if(env)env[0]=current;
+  for(let k=0;k<stats.count;k++){
+    if(k&&!(k&4095))yield;
+    const cap=Math.min(drive,limiterCap(stats,k,ceiling),limiterCap(stats,k+1,ceiling));
+    const next=Math.min(cap,current+(drive-current)*stats.release),d=next-current,i=k*4;
+    power+=current*current*stats.stats[i+1]+2*current*d*stats.stats[i+2]+d*d*stats.stats[i+3];
+    if(env)env[k+1]=next;lowest=Math.min(lowest,next);current=next;
+  }
+  return {envelope:env,rms:Math.sqrt(Math.max(0,power)/stats.n),reduction:drive>0&&lowest>0?Math.max(0,toDb(drive/lowest)):0};
+}
+function linearPeakSafe(p,bits){
+  const ceiling=bits===8?127/128:32767/32768;
+  return Math.min(p.positive>0?ceiling/p.positive:Infinity,p.negative>0?1/p.negative:Infinity);
+}
+function* gainPlanSteps(s,p,mode,target,rate,bits){
+  const metric=mode==='peak'?p.peak:p.rms;
+  if(metric<MATCH_SILENT)return {gain:s.gain,smartLimiter:false,achieved:-Infinity,silent:true,limited:true,reduction:0};
+  const linear=clamp(target-toDb(metric)-state.master,-60,60),requested=dbGain(linear+state.master);
+  const ceiling=limiterCeiling(bits),smart=mode==='rms'&&state.protect&&p.peak*requested>ceiling;
+  if(!smart)return yield* verifiedGainPlanSteps(p,rate,bits,mode,target,linear,false);
+  const stats=yield* limiterStatsSteps(p,rate),targetAmp=dbGain(target);
+  const cap=Math.min(dbGain(60+state.master),ceiling/p.peak*dbGain(MATCH_MAX_REDUCTION));
+  // Gain is limited to the existing +/-60 dB control. A positive minimum
+  // is needed for logarithms even for very loud local floating-point edits.
+  const minimum=Math.min(dbGain(-60+state.master),cap),upper=cap;
+  let lo=minimum,hi=upper,best=yield* limiterPassSteps(stats,hi,ceiling),drive=hi;
+  const bottom=yield* limiterPassSteps(stats,lo,ceiling);
+  if(bottom.rms>=targetAmp){drive=lo;best=bottom}
+  else if(best.rms>=targetAmp){
+    // The envelope and its RMS are monotone in drive. Search in dB; no
+    // repeated processing/allocation of full audio buffers.
+    for(let i=0;i<13;i++){
+      const mid=Math.sqrt(lo*hi),pass=yield* limiterPassSteps(stats,mid,ceiling);
+      if(pass.rms<targetAmp)lo=mid;else{hi=mid;best=pass;drive=mid}
+    }
+  }
+  const gain=clamp(toDb(drive)-state.master,-60,60);
+  return yield* verifiedGainPlanSteps(p,rate,bits,mode,target,gain,true);
+}
+function* preparedLevelsSteps(p,rate,bits,gain,smartLimiter){
+  const requested=dbGain(gain+state.master),ceiling=limiterCeiling(bits);
+  if(state.protect&&smartLimiter&&p.peak*requested>ceiling){
+    const stats=yield* limiterStatsSteps(p,rate);
+    const factor=Math.min(requested,ceiling/p.peak*dbGain(MATCH_MAX_REDUCTION));
+    const pass=yield* limiterPassSteps(stats,factor,ceiling,true);
+    return {p,factor,limited:factor<requested-1e-9,clipping:false,dynamic:true,block:stats.block,envelope:pass.envelope,reduction:pass.reduction,ceiling};
+  }
+  const factor=state.protect?Math.min(requested,linearPeakSafe(p,bits)):requested;
+  return {p,factor,limited:factor<requested-1e-9,clipping:p.positive*factor>1||p.negative*factor>1,dynamic:false};
+}
 function* levelsSteps(s,rate,a=0,b=s.frames){
-  const p=yield* prepareSteps(s,rate,a,b);const requested=dbGain(s.gain+state.master),ceiling=profile().bits===8?127/128:32767/32768;
-  const factor=state.protect?Math.min(requested,p.positive>0?ceiling/p.positive:Infinity,p.negative>0?1/p.negative:Infinity):requested;
-  return {p,factor,limited:factor<requested-1e-9,clipping:p.positive*factor>1||p.negative*factor>1};
+  return yield* preparedLevelsSteps(yield* prepareSteps(s,rate,a,b),rate,profile().bits,s.gain,s.smartLimiter);
 }
 function levels(s,rate,a=0,b=s.frames){return runSteps(levelsSteps(s,rate,a,b))}
+function renderedSample(l,data,index){
+  if(!l.dynamic)return clamp(data*l.factor,-1,1);
+  const k=Math.floor(index/l.block),offset=index-k*l.block,len=Math.min(l.block,l.p.data.length-k*l.block);
+  const gain=l.envelope[k]+(l.envelope[k+1]-l.envelope[k])*(offset/len);
+  // Numerical safety only: the interpolated envelope already enforces this
+  // ceiling. No hard clipping is used to achieve the requested loudness.
+  return clamp(data*gain,-l.ceiling,l.ceiling);
+}
+/* Verify the exact quantized sample values that encodeWavSteps writes.
+   Render uses Float32 before integer quantization; preserve this rounding
+   order (especially for the 8-bit legacy format). */
+function pcmSample(x,bits){
+  x=Math.fround(x);
+  return bits===8?(clamp(Math.round(x*128+128),0,255)-128)/128:clamp(Math.round(x*32768),-32768,32767)/32768;
+}
+function* pcmLevelSteps(l,bits){
+  let peak=0,power=0;
+  for(let i=0;i<l.p.data.length;i++){
+    if(i&&!(i&65535))yield;
+    const x=pcmSample(renderedSample(l,l.p.data[i],i),bits);
+    peak=Math.max(peak,Math.abs(x));power+=x*x;
+  }
+  return {peak,rms:Math.sqrt(power/l.p.data.length)};
+}
+function* verifiedGainPlanSteps(p,rate,bits,mode,target,gain,smartLimiter){
+  const l=yield* preparedLevelsSteps(p,rate,bits,gain,smartLimiter),q=yield* pcmLevelSteps(l,bits);
+  const achieved=toDb(mode==='peak'?q.peak:q.rms);
+  return {gain,smartLimiter,achieved,silent:false,limited:Math.abs(achieved-target)>MATCH_TOLERANCE,reduction:l.reduction||0};
+}
 function* processSoundSteps(s,rate,a=0,b=s.frames,exactSelection=false){
-  // For a renderable full sound, selection preview uses the same resampling, fades
-  // and peak-protection factor as the exported bank, then takes its exact PCM range.
+  // A renderable selection uses exactly the same absolute envelope positions
+  // as the whole exported sound. Partial long-source previews are bounded.
   const whole=exactSelection&&(a!==0||b!==s.frames)&&canRender(s,rate);
   const l=whole?yield* levelsSteps(s,rate):yield* levelsSteps(s,rate,a,b);
-  let data=l.p.data;
-  if(whole){const start=clamp(Math.round(a*rate/s.rate),0,data.length-1),end=clamp(Math.round(b*rate/s.rate),start+1,data.length);data=data.subarray(start,end)}
+  let data=l.p.data,offset=0;
+  if(whole){const start=clamp(Math.round(a*rate/s.rate),0,data.length-1),end=clamp(Math.round(b*rate/s.rate),start+1,data.length);data=data.subarray(start,end);offset=start}
   const out=new Float32Array(data.length);let peak=0,power=0;
-  for(let i=0;i<out.length;i++){if(i&&!(i&65535))yield;const x=clamp(data[i]*l.factor,-1,1);out[i]=x;peak=Math.max(peak,Math.abs(x));power+=x*x}
+  for(let i=0;i<out.length;i++){if(i&&!(i&65535))yield;const x=renderedSample(l,data[i],i+offset);out[i]=x;peak=Math.max(peak,Math.abs(x));power+=x*x}
   return {...l,out,peak,rms:Math.sqrt(power/out.length)};
 }
 function processSound(s,rate,a=0,b=s.frames){return runSteps(processSoundSteps(s,rate,a,b))}
 function* measureSoundSteps(s,rate){
-  const l=yield* levelsSteps(s,rate);
-  if(!l.clipping)return {...l,peak:l.p.peak*l.factor,rms:l.p.rms*l.factor};
-  let peak=0,power=0;for(let i=0;i<l.p.data.length;i++){if(i&&!(i&65535))yield;const v=clamp(l.p.data[i]*l.factor,-1,1);peak=Math.max(peak,Math.abs(v));power+=v*v}return {...l,peak,rms:Math.sqrt(power/l.p.data.length)};
+  const l=yield* levelsSteps(s,rate),q=yield* pcmLevelSteps(l,profile().bits);
+  return {...l,...q};
 }
 function measureSound(s,rate){return runSteps(measureSoundSteps(s,rate))}
 function processingCost(s,rate){
   const n=Math.max(1,Math.round(s.frames*rate/s.rate)),cutoff=Math.min(1,rate/s.rate);
   return s.cache&&s.cache.key===[rate,s.revision,0,s.frames,s.fadeIn,s.fadeOut].join(':')?n:s.frames+n*(rate===s.rate?3:2*Math.min(256,Math.ceil(12/cutoff)));
 }
-function matchSound(s,mode,target){const p=prepare(s,profile().rate),metric=mode==='peak'?p.peak:p.rms;if(metric<1e-8)return false;s.gain=clamp(target-toDb(metric)-state.master,-60,60);return true}
+function matchSound(s,mode,target){const {rate,bits}=profile(),p=prepare(s,rate),plan=runSteps(gainPlanSteps(s,p,mode,target,rate,bits));if(plan.silent)return false;s.gain=plan.gain;s.smartLimiter=plan.smartLimiter;return true}
 function verifyOutput(b,expected,rate,bits){
   const entries=parseRTS(b);requireThat(entries.length===SLOT_COUNT,'Compatibility check failed: expected ten audio entries.');
   if(expected)requireThat(entries.length===expected.length,'Output sound count mismatch.');
@@ -1682,8 +1789,8 @@ function drawWave(){
 }
 function cancelMeter(){if(meterJob){cancelWork(meterJob);meterJob=null}}
 function showMeasuredLevels(r,s){
-  $('peak').textContent=fmtDb(r.peak);$('rms').textContent=fmtDb(r.rms);
-  $('soundHint').textContent=r.limited?'Peak protection reduced effective gain by '+(toDb(dbGain(s.gain+state.master))-toDb(r.factor)).toFixed(1)+' dB.':r.clipping?'Warning: output exceeds full scale and will clip.':'Edits affect the exported audio. Green dashed lines indicate cut joins.';
+  $('peak').textContent=fmtDb(toDb(r.peak));$('rms').textContent=fmtDb(toDb(r.rms));
+  $('soundHint').textContent=r.dynamic?'Smart limiter: peak reduction up to '+r.reduction.toFixed(1)+' dB.'+(r.limited?' Drive capped for safety.':'')+' Output levels shown above.':r.limited?'Peak protection reduced effective gain by '+(toDb(dbGain(s.gain+state.master))-toDb(r.factor)).toFixed(1)+' dB.':r.clipping?'Warning: output exceeds full scale and will clip.':'Edits affect the exported audio. Green dashed lines indicate cut joins.';
 }
 function updateMeter(s){
   cancelMeter();$('peak').textContent=$('rms').textContent='—';
@@ -1713,21 +1820,26 @@ function updateEditor(){
    playback and other output-neutral operations do not invalidate a stamp. */
 function matchSettings(){
   const raw=$('target').value.trim(),target=Number(raw),mode=$('normMode').value;
-  if(!raw||!Number.isFinite(target)||target< -40||target> -1||!['rms','peak'].includes(mode))return null;
+  if(!raw||!Number.isFinite(target)||target< -40||target> -1||!['rms','rms-linear','peak'].includes(mode))return null;
   return {mode,target,key:JSON.stringify([mode,target,state.format,state.master,state.protect])};
 }
 function pendingMatches(settings=matchSettings()){
   return filledSlots().filter(({sound:s})=>{
     const stamp=s.matchStamp;
-    return !settings||!stamp||stamp.key!==settings.key||stamp.gain!==s.gain||stamp.fadeIn!==s.fadeIn||stamp.fadeOut!==s.fadeOut;
+    return !settings||!stamp||stamp.key!==settings.key||stamp.gain!==s.gain||stamp.fadeIn!==s.fadeIn||stamp.fadeOut!==s.fadeOut||stamp.smartLimiter!==!!s.smartLimiter;
   });
 }
+function limitedMatches(settings=matchSettings()){
+  const stale=new Set(pendingMatches(settings).map(e=>e.sound));
+  return filledSlots().filter(({sound:s})=>!stale.has(s)&&s.matchStamp?.limited);
+}
 function updateMatchStatus(){
-  const el=$('matchStatus'),count=filledSlots().length,pending=pendingMatches().length;
+  const el=$('matchStatus'),count=filledSlots().length,pending=pendingMatches().length,limited=limitedMatches().length;
   const message=!count?'Normalization: add audio to get started.':
     pending?'Normalization pending: '+pending+' of '+count+' loaded sounds. Use Match all sounds before export.':
+    limited?'Normalization reviewed: '+limited+' of '+count+' sounds could not reach the target. Check output levels before export.':
     'Normalization: Match all sounds completed for all '+count+' loaded '+(count===1?'sound.':'sounds.');
-  const cls='match-status'+(count?(pending?' warn':' good'):'');
+  const cls='match-status'+(count?(pending||limited?' warn':' good'):'');
   if(el.textContent!==message)el.textContent=message;
   el.className=cls;
 }
@@ -1751,20 +1863,26 @@ function render(){
 function editSelected(fn){const s=state.slots[state.selected];if(!s||state.busy)return;stopPlayback(false);cancelMeter();try{fn(s);markDirty()}catch(e){status(e.message,'error')}render()}
 function match(){const settings=matchSettings();requireThat(settings,'Choose a matching mode and enter a target between -40 and -1 dBFS.');return settings}
 function* normalizationSteps(candidates,mode,target,rate,bits){
-  const plan=[];let silent=0,limited=0;
+  const plan=[];let silent=0,limited=0,dynamic=0;
   for(const s of candidates){
-    const p=yield* prepareSteps(s,rate),metric=mode==='peak'?p.peak:p.rms;
-    if(metric<1e-8){silent++;continue}
-    const gain=clamp(target-toDb(metric)-state.master,-60,60),requested=dbGain(gain+state.master),ceiling=bits===8?127/128:32767/32768,factor=state.protect?Math.min(requested,p.positive>0?ceiling/p.positive:Infinity,p.negative>0?1/p.negative:Infinity):requested;
-    if(factor<requested-1e-9||Math.abs(toDb(metric*factor)-target)>.15)limited++;plan.push([s,gain]);yield;
+    const p=yield* prepareSteps(s,rate),result=yield* gainPlanSteps(s,p,mode,target,rate,bits);
+    if(result.silent)silent++;else if(result.limited)limited++;
+    if(result.smartLimiter)dynamic++;
+    plan.push([s,result]);yield;
   }
-  return {plan,silent,limited};
+  return {plan,silent,limited,dynamic};
 }
 function commitNormalization(result,candidates,all,key,mode,target){
-  const {plan,silent,limited}=result;for(const [s,gain] of plan)s.gain=gain;
-  if(all)for(const s of candidates)s.matchStamp={key,gain:s.gain,fadeIn:s.fadeIn,fadeOut:s.fadeOut};
-  const changed=plan.length;if(changed)markDirty();render();
-  status('Matched '+changed+' sound'+(changed===1?'':'s')+' to '+target+' dBFS ('+mode.toUpperCase()+').'+(silent?' '+silent+' silent sound(s) skipped.':'')+(limited?' '+limited+' sound(s) could not reach the exact target because of gain limits or peak protection.':''),limited||silent?'warn':'good');
+  const {plan,silent,limited,dynamic}=result;
+  for(const [s,r] of plan){
+    s.gain=r.gain;s.smartLimiter=r.smartLimiter;
+    if(all)s.matchStamp={key,gain:s.gain,fadeIn:s.fadeIn,fadeOut:s.fadeOut,smartLimiter:!!s.smartLimiter,limited:r.limited,achieved:r.achieved,silent:r.silent};
+    else s.matchStamp=null;
+  }
+  const changed=plan.length-silent;
+  if(plan.length)markDirty();render();
+  const label=mode==='peak'?'peak':mode==='rms-linear'?'linear RMS':'RMS';
+  status('Matched '+(changed-limited)+' of '+plan.length+' sounds to '+target+' dBFS ('+label+').'+(dynamic?' Smart limiter used on '+dynamic+' sound(s).':'')+(silent?' '+silent+' silent or near-silent sound(s) skipped.':'')+(limited?' '+limited+' sound(s) could not reach the exact target; inspect output RMS/peak.':''),limited||silent?'warn':'good');
 }
 function normalizeSlots(all){
   if(state.busy)return;
@@ -1844,7 +1962,7 @@ $('previewVolume').oninput=e=>{if(state.busy)return;state.preview=readSlider(e.t
 $('protect').onchange=e=>{if(state.busy)return;stopPlayback(false);cancelMeter();state.protect=e.target.checked;markDirty();render()};
 $('target').oninput=updateMatchStatus;$('target').onchange=updateMatchStatus;$('normMode').onchange=updateMatchStatus;
 $('normalize').onclick=()=>normalizeSlots(true);$('normalizeOne').onclick=()=>normalizeSlots(false);
-$('resetGains').onclick=()=>{if(state.busy)return;stopPlayback(false);cancelMeter();for(const s of state.slots)if(s){s.gain=0;s.matchStamp=null}state.master=0;$('masterGain').value=0;markDirty();render();status('Individual and bank gains reset.','good')};
+$('resetGains').onclick=()=>{if(state.busy)return;stopPlayback(false);cancelMeter();for(const s of state.slots)if(s){s.gain=0;s.smartLimiter=false;s.matchStamp=null}state.master=0;$('masterGain').value=0;markDirty();render();status('Individual and bank gains reset.','good')};
 $('lumpName').onchange=e=>{
   const s=selectedSound();if(!s)return;const name=e.target.value.trim();
   if(!validName(name)||reservedSilenceName(name)){e.target.value=s.name;status('Use 1–8 printable ASCII characters; boundary and silent filler names are reserved.','error');return}
@@ -2472,6 +2590,11 @@ function requestRTSExport(){
     const keys=pending.map(({index})=>'Alt+F'+exportKey(index)).join(', ');
     const message='You have not run Match all sounds for the current audio and settings in '+pending.length+' '+(pending.length===1?'slot':'slots')+' ('+keys+').\n\nIf you are sure the levels are even, click OK to export as they are. Otherwise click Cancel, then use Match all sounds and export again.';
     if(!window.confirm(message)){status('Export cancelled. Use Match all sounds to review levels, then export again.','warn');return;}
+  }
+  const misses=limitedMatches();
+  if(misses.length){
+    const settings=matchSettings(),details=misses.map(({sound:s,index})=>'Alt+F'+exportKey(index)+': '+(s.matchStamp.silent?'silent / near-silent':fmtDb(s.matchStamp.achieved))).join('\n');
+    if(!window.confirm('Some sounds could not reach '+settings.target+' dBFS ('+(settings.mode==='peak'?'peak':'RMS')+').\n\n'+details+'\n\nExport these actual levels? Choose Cancel to review them.')){status('Export cancelled. Review sounds that could not reach the target.','warn');return}
   }
   return operation(async()=>{clearPreparedDownload();status('Building and validating the RTS…');assertDownloadCapacity(estimateBankSize());const b=await runSliced(exportBankSteps()),name=bankFilename(),count=filledSlots().length;if(DEVICE.mobile){stageDownload(b,name,'application/octet-stream','rts',count);return}download(b,name,'application/octet-stream');$('bankName').value=name;state.dirty=false;status('Exported '+name+' — 10 valid WAV entries ('+count+' loaded, '+(SLOT_COUNT-count)+' silent). All key positions preserved. '+b.length.toLocaleString('en-US')+' bytes.','good')});
 }
